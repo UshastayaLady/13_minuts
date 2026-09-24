@@ -1,13 +1,17 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class MovePlayer : MonoBehaviour
+public class TransformPlayer : MonoBehaviour
 {
+    [Header("Скорость")]
     [SerializeField] private float _speed;
-    private InputPlayerAction _inputMove;
-    private Vector2 _inputDirection;
-    private Vector3 _direction;
+
     private Rigidbody _rigidbody;
+    private InputPlayerAction _inputMove;
+    private Vector2 _directionMove;
+    private Vector3 _direction;
+    private float _directionRotation;
+    private float _angleRotation;
 
     void Awake()
     {
@@ -21,7 +25,9 @@ public class MovePlayer : MonoBehaviour
     }
     private void Update()
     {
-        _inputDirection = _inputMove.PlayerTransform.Move.ReadValue<Vector2>();
+        Rotation();
+        _directionMove = _inputMove.PlayerTransform.Move.ReadValue<Vector2>();
+        _directionRotation = _inputMove.PlayerTransform.RotationCapsul.ReadValue<float>();
     }
 
     void FixedUpdate()
@@ -31,9 +37,15 @@ public class MovePlayer : MonoBehaviour
 
     private void Move()
     {
-        _direction = new Vector3(_inputDirection.x, 0, _inputDirection.y).normalized;
-
+        _direction = new Vector3(_directionMove.x, 0, _directionMove.y).normalized;
         _rigidbody.MovePosition(_rigidbody.position + _direction * _speed * Time.fixedDeltaTime);
+    }
+
+    private void Rotation()
+    {
+        _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity();
+        transform.localRotation = Quaternion.Euler(0, _angleRotation, 0);
+
     }
 
     private void OnDisable()
@@ -44,4 +56,7 @@ public class MovePlayer : MonoBehaviour
     {
         _inputMove.Dispose();
     }
+
+    
+    
 }
