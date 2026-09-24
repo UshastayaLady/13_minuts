@@ -93,7 +93,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
             ""id"": ""7407aa81-bbc6-4162-833c-5d593c78a214"",
             ""actions"": [
                 {
-                    ""name"": ""WASD"",
+                    ""name"": ""2D Vector"",
                     ""type"": ""Value"",
                     ""id"": ""015caaa3-7611-4b11-b20a-017d983b2faf"",
                     ""expectedControlType"": """",
@@ -105,13 +105,13 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
             ],
             ""bindings"": [
                 {
-                    ""name"": ""2D Vector"",
+                    ""name"": ""WASD"",
                     ""id"": ""758f85e6-6a1f-493e-899e-21b3520ce576"",
                     ""path"": ""2DVector"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""WASD"",
+                    ""action"": ""2D Vector"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -122,7 +122,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""WASD"",
+                    ""action"": ""2D Vector"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -133,7 +133,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""WASD"",
+                    ""action"": ""2D Vector"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -144,7 +144,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""WASD"",
+                    ""action"": ""2D Vector"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -155,9 +155,20 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""WASD"",
+                    ""action"": ""2D Vector"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e443540-52d5-43d8-94cb-d02eb4fa6cdd"",
+                    ""path"": ""<Gamepad>/leftStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""2D Vector"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -166,7 +177,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
 }");
         // Move
         m_Move = asset.FindActionMap("Move", throwIfNotFound: true);
-        m_Move_WASD = m_Move.FindAction("WASD", throwIfNotFound: true);
+        m_Move__2DVector = m_Move.FindAction("2D Vector", throwIfNotFound: true);
     }
 
     ~@MovePlayerAction()
@@ -247,7 +258,7 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
     // Move
     private readonly InputActionMap m_Move;
     private List<IMoveActions> m_MoveActionsCallbackInterfaces = new List<IMoveActions>();
-    private readonly InputAction m_Move_WASD;
+    private readonly InputAction m_Move__2DVector;
     /// <summary>
     /// Provides access to input actions defined in input action map "Move".
     /// </summary>
@@ -260,9 +271,9 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
         /// </summary>
         public MoveActions(@MovePlayerAction wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "Move/WASD".
+        /// Provides access to the underlying input action "Move/_2DVector".
         /// </summary>
-        public InputAction @WASD => m_Wrapper.m_Move_WASD;
+        public InputAction @_2DVector => m_Wrapper.m_Move__2DVector;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -289,9 +300,9 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_MoveActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_MoveActionsCallbackInterfaces.Add(instance);
-            @WASD.started += instance.OnWASD;
-            @WASD.performed += instance.OnWASD;
-            @WASD.canceled += instance.OnWASD;
+            @_2DVector.started += instance.On_2DVector;
+            @_2DVector.performed += instance.On_2DVector;
+            @_2DVector.canceled += instance.On_2DVector;
         }
 
         /// <summary>
@@ -303,9 +314,9 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="MoveActions" />
         private void UnregisterCallbacks(IMoveActions instance)
         {
-            @WASD.started -= instance.OnWASD;
-            @WASD.performed -= instance.OnWASD;
-            @WASD.canceled -= instance.OnWASD;
+            @_2DVector.started -= instance.On_2DVector;
+            @_2DVector.performed -= instance.On_2DVector;
+            @_2DVector.canceled -= instance.On_2DVector;
         }
 
         /// <summary>
@@ -347,11 +358,11 @@ public partial class @MovePlayerAction: IInputActionCollection2, IDisposable
     public interface IMoveActions
     {
         /// <summary>
-        /// Method invoked when associated input action "WASD" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "2D Vector" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnWASD(InputAction.CallbackContext context);
+        void On_2DVector(InputAction.CallbackContext context);
     }
 }

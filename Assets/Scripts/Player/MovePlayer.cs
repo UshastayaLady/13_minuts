@@ -19,7 +19,7 @@ public class MovePlayer : MonoBehaviour
 
     private void Update()
     {
-        _inputDirection = _inputMove.Move.WASD.ReadValue<Vector2>();
+        _inputDirection = _inputMove.Move._2DVector.ReadValue<Vector2>();
     }
 
     void FixedUpdate()

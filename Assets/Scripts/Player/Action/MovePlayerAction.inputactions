@@ -7,7 +7,7 @@
             "id": "7407aa81-bbc6-4162-833c-5d593c78a214",
             "actions": [
                 {
-                    "name": "WASD",
+                    "name": "2D Vector",
                     "type": "Value",
                     "id": "015caaa3-7611-4b11-b20a-017d983b2faf",
                     "expectedControlType": "",
@@ -19,13 +19,13 @@
             ],
             "bindings": [
                 {
-                    "name": "2D Vector",
+                    "name": "WASD",
                     "id": "758f85e6-6a1f-493e-899e-21b3520ce576",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "WASD",
+                    "action": "2D Vector",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -36,7 +36,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "WASD",
+                    "action": "2D Vector",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -47,7 +47,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "WASD",
+                    "action": "2D Vector",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -58,7 +58,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "WASD",
+                    "action": "2D Vector",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -69,9 +69,20 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "WASD",
+                    "action": "2D Vector",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "7e443540-52d5-43d8-94cb-d02eb4fa6cdd",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "2D Vector",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }
