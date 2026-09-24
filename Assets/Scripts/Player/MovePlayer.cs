@@ -4,22 +4,24 @@ using UnityEngine;
 public class MovePlayer : MonoBehaviour
 {
     [SerializeField] private float _speed;
-    private MovePlayerAction _inputMove;
+    private InputPlayerAction _inputMove;
     private Vector2 _inputDirection;
     private Vector3 _direction;
     private Rigidbody _rigidbody;
 
     void Awake()
     {
-        _inputMove = new MovePlayerAction();
-        _inputMove.Enable();
+        _inputMove = new InputPlayerAction();      
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
     }
-
+    private void OnEnable()
+    {
+        _inputMove.Enable();
+    }
     private void Update()
     {
-        _inputDirection = _inputMove.Move._2DVector.ReadValue<Vector2>();
+        _inputDirection = _inputMove.PlayerTransform.Move.ReadValue<Vector2>();
     }
 
     void FixedUpdate()
@@ -37,5 +39,9 @@ public class MovePlayer : MonoBehaviour
     private void OnDisable()
     {
         _inputMove.Disable();
+    }
+    private void OnDestroy()
+    {
+        _inputMove.Dispose();
     }
 }
