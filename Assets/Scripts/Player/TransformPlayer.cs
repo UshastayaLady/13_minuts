@@ -25,9 +25,8 @@ public class TransformPlayer : MonoBehaviour
     }
     private void Update()
     {
-        Rotation();
-        _directionMove = _inputMove.PlayerTransform.Move.ReadValue<Vector2>();
-        _directionRotation = _inputMove.PlayerTransform.RotationCapsul.ReadValue<float>();
+        TakeInputData();
+        Rotation();        
     }
 
     void FixedUpdate()
@@ -35,9 +34,15 @@ public class TransformPlayer : MonoBehaviour
         Move();        
     }
 
+    private void TakeInputData()
+    {
+        _directionMove = _inputMove.PlayerTransform.Move.ReadValue<Vector2>();
+        _directionRotation = _inputMove.PlayerTransform.RotationCapsul.ReadValue<float>();
+    }
+
     private void Move()
     {
-        _direction = new Vector3(_directionMove.x, 0, _directionMove.y).normalized;
+        _direction = (transform.right * _directionMove.x + transform.forward * _directionMove.y).normalized;
         _rigidbody.MovePosition(_rigidbody.position + _direction * _speed * Time.fixedDeltaTime);
     }
 
