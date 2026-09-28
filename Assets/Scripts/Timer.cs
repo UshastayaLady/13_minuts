@@ -10,7 +10,7 @@ public class Timer : MonoBehaviour
     private double _remaining;
     private bool _isRunning;
 
-    public event Action _timeUp;
+    public event Action TimeUp;
 
     public static Timer Instance;
     private void Awake()
@@ -59,11 +59,15 @@ public class Timer : MonoBehaviour
     {
         _isRunning = false;
     }
+    private void TimerGo()
+    {
+        _isRunning = true;
+    }
 
     private void TimerEnd()
     {
         TimerStop();
-        _timeUp?.Invoke();
+        TimeUp?.Invoke();
         Debug.Log("Время вышло!");
     }
 
