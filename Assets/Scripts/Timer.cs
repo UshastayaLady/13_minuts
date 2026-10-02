@@ -1,7 +1,7 @@
-using JetBrains.Annotations;
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(-1)]
 public class Timer : MonoBehaviour
 {
     private double _timeGame = 13*60;
