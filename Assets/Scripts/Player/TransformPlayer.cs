@@ -15,12 +15,12 @@ public class TransformPlayer : MonoBehaviour
 
     void Awake()
     {
-        _inputMove = new InputPlayerAction();      
+        _inputMove = new InputPlayerAction();
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
     }
     private void OnEnable()
-    {
+    {        
         _inputMove.Enable();
     }
     private void Update()
