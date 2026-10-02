@@ -4,7 +4,8 @@ using UnityEngine;
 [DefaultExecutionOrder(-1)]
 public class Timer : MonoBehaviour
 {
-    private double _timeGame = 13*60;
+    [SerializeField] private double _timeMinuts = 13;
+    private double _timeGame;
     private double _timeStart;
     private double _nextLogTome;
     private double _remaining;
@@ -12,9 +13,10 @@ public class Timer : MonoBehaviour
 
     public event Action TimeUp;
 
-    public static Timer Instance;
+    public static Timer Instance { get; private set; }
     private void Awake()
     {
+        _timeGame = 60 * _timeMinuts;
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -81,5 +83,10 @@ public class Timer : MonoBehaviour
     public int GetTime()
     {
         return (int)System.Math.Ceiling(_remaining);
+    }
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

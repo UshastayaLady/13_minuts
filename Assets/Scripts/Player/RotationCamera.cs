@@ -12,13 +12,14 @@ public class RotationCamera : MonoBehaviour
     private float _inputDiraction;
     private float _angleRotation;
 
-    void Awake()
+    private void Awake()
     {
-        _inputRotation = new InputPlayerAction();       
+        _inputRotation = new InputPlayerAction();
     }
 
+
     private void OnEnable()
-    {
+    {        
         _inputRotation.Enable();
         transform.localRotation = Quaternion.Euler(0, 0, 0);
     }
