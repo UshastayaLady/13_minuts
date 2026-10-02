@@ -1,10 +1,15 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MouseManager : MonoBehaviour
 {
     [Header("Чувствительность мышки")]
     [SerializeField] private float _sensitivity = 0.1f;
+    
+    [Header("Дистанция для взаимодействия")]
+    [SerializeField] private float _checkDistance;
 
+    
     public static MouseManager Instance { get; private set; }
 
     private void Awake()
@@ -16,14 +21,46 @@ public class MouseManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+
+        Cursor.lockState = CursorLockMode.Locked;        
+    }
+    private void OnEnable()
+    {        
+        transform.localRotation = Quaternion.Euler(0, 0, 0);
+    }
+
+    private void Update()
+    {
+        CheckObject();       
+    }
+
+    private void CheckObject()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        RaycastHit hit;
+
+        Debug.DrawRay(ray.origin, ray.direction, Color.red, _checkDistance);
+
+        if (Physics.Raycast(ray, out hit, _checkDistance))
+        {
+            LaunchingInteractive(hit);                      
+        }
+    }
+
+    private void LaunchingInteractive(RaycastHit hit)
+    {
+        if (hit.collider.gameObject.TryGetComponent<IInteractive>(out IInteractive interactiv))
+        {
+            interactiv.ShowInteractive();
+            interactiv.LaunchingInteractive();
+        }
     }
 
     public float GetSensitivity()
     {
         return _sensitivity;
     }
-
     private void OnDestroy()
     {
         if (Instance == this)
