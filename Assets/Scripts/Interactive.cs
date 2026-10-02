@@ -24,6 +24,7 @@ public abstract class Interactive : MonoBehaviour, IInteractive
         _outline.OutlineMode = _outlineMode;
         _outline.OutlineColor = _colorLine;
         _outline.OutlineWidth = _outlineWidth;
+        DisableLine();
     }
     private void OnEnable()
     {
@@ -44,6 +45,10 @@ public abstract class Interactive : MonoBehaviour, IInteractive
     {
         EnableLine();
     }
+    public void HideInteractive()
+    {
+        DisableLine();
+    }
 
     private void OnDisable()
     {
@@ -52,5 +57,5 @@ public abstract class Interactive : MonoBehaviour, IInteractive
     private void OnDestroy()
     {
         _inputMouse.Dispose();
-    }    
+    }
 }

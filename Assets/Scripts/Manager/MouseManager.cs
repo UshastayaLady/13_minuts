@@ -9,8 +9,10 @@ public class MouseManager : MonoBehaviour
     [Header("Дистанция для взаимодействия")]
     [SerializeField] private float _checkDistance;
 
+    private IInteractive _currentInteractive;
     
     public static MouseManager Instance { get; private set; }
+
 
     private void Awake()
     {
@@ -24,6 +26,7 @@ public class MouseManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;        
     }
+
     private void OnEnable()
     {        
         transform.localRotation = Quaternion.Euler(0, 0, 0);
@@ -42,19 +45,38 @@ public class MouseManager : MonoBehaviour
 
         Debug.DrawRay(ray.origin, ray.direction, Color.red, _checkDistance);
 
+        IInteractive nextInteractive = null;
+
         if (Physics.Raycast(ray, out hit, _checkDistance))
         {
-            LaunchingInteractive(hit);                      
+            hit.collider.gameObject.TryGetComponent<IInteractive>(out nextInteractive);
         }
+
+        WorkWithInteractive(nextInteractive);
     }
 
-    private void LaunchingInteractive(RaycastHit hit)
+    private void WorkWithInteractive(IInteractive nextInteractive)
     {
-        if (hit.collider.gameObject.TryGetComponent<IInteractive>(out IInteractive interactiv))
+        if (_currentInteractive != nextInteractive)
         {
-            interactiv.ShowInteractive();
-            interactiv.LaunchingInteractive();
+            HideCurrentInterative();
+
+            _currentInteractive = nextInteractive;
+            _currentInteractive?.ShowInteractive();
         }
+
+        _currentInteractive?.LaunchingInteractive();
+    }
+
+    private void HideCurrentInterative()
+    {
+        //Проверяем, что Unity-объект ещё не уничтожен
+        if (_currentInteractive is UnityEngine.Object previous && previous != null)
+        {
+            _currentInteractive.HideInteractive();
+        }
+
+        _currentInteractive = null;
     }
 
     public float GetSensitivity()
