@@ -3,9 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class GameOver : MonoBehaviour
 {
+    private Timer timer;
     private void OnEnable()
     {
-        Timer.Instance.TimeUp += GameEnd;
+        timer = Timer.Instance;
+        timer.TimeUp += GameEnd;
     }
     private void GameEnd()
     {
@@ -14,7 +16,10 @@ public class GameOver : MonoBehaviour
 
     private void OnDisable()
     {
-        Timer.Instance.TimeUp -= GameEnd;
+        if (!ReferenceEquals(timer, null))
+            timer.TimeUp -= GameEnd;
+
+        timer = null;
     }
 
 }
