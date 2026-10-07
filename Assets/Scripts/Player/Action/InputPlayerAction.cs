@@ -329,9 +329,19 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
             ""id"": ""1922d7eb-91a6-4531-9ebb-0896dd4ef02d"",
             ""actions"": [
                 {
-                    ""name"": ""MouseDown"",
+                    ""name"": ""Inspect"",
                     ""type"": ""Button"",
                     ""id"": ""0a1c3196-de7a-4ed6-b525-b16cebc4d5ce"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CancelInspect"",
+                    ""type"": ""Button"",
+                    ""id"": ""52ad4a3a-18de-4312-ab5b-0154c728819e"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -347,7 +357,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""MouseDown"",
+                    ""action"": ""Inspect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -358,7 +368,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""MouseDown"",
+                    ""action"": ""CancelInspect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -374,7 +384,8 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         m_PlayerTransform_RotationCamera = m_PlayerTransform.FindAction("RotationCamera", throwIfNotFound: true);
         // PlayerInteractive
         m_PlayerInteractive = asset.FindActionMap("PlayerInteractive", throwIfNotFound: true);
-        m_PlayerInteractive_MouseDown = m_PlayerInteractive.FindAction("MouseDown", throwIfNotFound: true);
+        m_PlayerInteractive_Inspect = m_PlayerInteractive.FindAction("Inspect", throwIfNotFound: true);
+        m_PlayerInteractive_CancelInspect = m_PlayerInteractive.FindAction("CancelInspect", throwIfNotFound: true);
     }
 
     ~@InputPlayerAction()
@@ -574,7 +585,8 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     // PlayerInteractive
     private readonly InputActionMap m_PlayerInteractive;
     private List<IPlayerInteractiveActions> m_PlayerInteractiveActionsCallbackInterfaces = new List<IPlayerInteractiveActions>();
-    private readonly InputAction m_PlayerInteractive_MouseDown;
+    private readonly InputAction m_PlayerInteractive_Inspect;
+    private readonly InputAction m_PlayerInteractive_CancelInspect;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerInteractive".
     /// </summary>
@@ -587,9 +599,13 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// </summary>
         public PlayerInteractiveActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "PlayerInteractive/MouseDown".
+        /// Provides access to the underlying input action "PlayerInteractive/Inspect".
         /// </summary>
-        public InputAction @MouseDown => m_Wrapper.m_PlayerInteractive_MouseDown;
+        public InputAction @Inspect => m_Wrapper.m_PlayerInteractive_Inspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/CancelInspect".
+        /// </summary>
+        public InputAction @CancelInspect => m_Wrapper.m_PlayerInteractive_CancelInspect;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -616,9 +632,12 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Add(instance);
-            @MouseDown.started += instance.OnMouseDown;
-            @MouseDown.performed += instance.OnMouseDown;
-            @MouseDown.canceled += instance.OnMouseDown;
+            @Inspect.started += instance.OnInspect;
+            @Inspect.performed += instance.OnInspect;
+            @Inspect.canceled += instance.OnInspect;
+            @CancelInspect.started += instance.OnCancelInspect;
+            @CancelInspect.performed += instance.OnCancelInspect;
+            @CancelInspect.canceled += instance.OnCancelInspect;
         }
 
         /// <summary>
@@ -630,9 +649,12 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="PlayerInteractiveActions" />
         private void UnregisterCallbacks(IPlayerInteractiveActions instance)
         {
-            @MouseDown.started -= instance.OnMouseDown;
-            @MouseDown.performed -= instance.OnMouseDown;
-            @MouseDown.canceled -= instance.OnMouseDown;
+            @Inspect.started -= instance.OnInspect;
+            @Inspect.performed -= instance.OnInspect;
+            @Inspect.canceled -= instance.OnInspect;
+            @CancelInspect.started -= instance.OnCancelInspect;
+            @CancelInspect.performed -= instance.OnCancelInspect;
+            @CancelInspect.canceled -= instance.OnCancelInspect;
         }
 
         /// <summary>
@@ -703,11 +725,18 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     public interface IPlayerInteractiveActions
     {
         /// <summary>
-        /// Method invoked when associated input action "MouseDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Inspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMouseDown(InputAction.CallbackContext context);
+        void OnInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CancelInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCancelInspect(InputAction.CallbackContext context);
     }
 }

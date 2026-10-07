@@ -40,7 +40,16 @@ public abstract class Interactive : MonoBehaviour, IInteractive
         _outline.enabled = false;
     }
 
-    public abstract void LaunchingInteractive();
+    public void LaunchingInteractive()
+    {
+        if (_inputMouse.PlayerInteractive.Inspect.WasPressedThisFrame())
+        {
+            StartInteractive();
+        }
+    }
+
+    protected abstract void StartInteractive();
+
     public virtual void ShowInteractive()
     {
         EnableLine();

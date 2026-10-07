@@ -3,20 +3,20 @@ using UnityEngine.InputSystem;
 
 public class InspectionObjectInteractive : Interactive
 {
+    [Header("Дистанция для просмотра объекта")]
     [SerializeField] private float _distanseForViewObject;
     private Vector3 _pointForViewObject;    
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
     private bool _isInspecting;
       
-    public override void LaunchingInteractive()
+    protected override void StartInteractive()
     {
         if (_isInspecting || _pointForViewObject == null)
             return;
 
-        if (Mouse.current == null ||
-            !Mouse.current.leftButton.wasPressedThisFrame)
-            return;
+        //if (!_inputMouse.PlayerInteractive.Inspect.WasPressedThisFrame())
+        //    return;
 
         InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
         HideInteractive();
@@ -51,7 +51,7 @@ public class InspectionObjectInteractive : Interactive
 
     private void CloseInteractive()
     {      
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (_inputMouse.PlayerInteractive.CancelInspect.WasPressedThisFrame())
         {
             transform.SetPositionAndRotation(
                 _originalPosition,
@@ -66,7 +66,7 @@ public class InspectionObjectInteractive : Interactive
 
     private void RotationObject()
     {
-        if (Mouse.current.leftButton.isPressed)
+        if (_inputMouse.PlayerInteractive.Inspect.inProgress)
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 

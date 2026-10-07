@@ -243,9 +243,19 @@
             "id": "1922d7eb-91a6-4531-9ebb-0896dd4ef02d",
             "actions": [
                 {
-                    "name": "MouseDown",
+                    "name": "Inspect",
                     "type": "Button",
                     "id": "0a1c3196-de7a-4ed6-b525-b16cebc4d5ce",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "CancelInspect",
+                    "type": "Button",
+                    "id": "52ad4a3a-18de-4312-ab5b-0154c728819e",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -261,7 +271,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MouseDown",
+                    "action": "Inspect",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -272,7 +282,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MouseDown",
+                    "action": "CancelInspect",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

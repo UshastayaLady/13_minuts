@@ -81,6 +81,7 @@ public class MouseManager : MonoBehaviour
     {
         return _sensitivity;
     }
+        
     private void OnDestroy()
     {
         if (Instance == this)

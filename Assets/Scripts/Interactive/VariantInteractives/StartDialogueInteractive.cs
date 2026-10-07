@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class StartDialogueInteractive : Interactive
 {
-    public override void LaunchingInteractive()
+    protected override void StartInteractive()
     {
-        if (_inputMouse.PlayerInteractive.MouseDown.WasPressedThisFrame())
-        {
-            Debug.Log("Я начинаю диалог");
-        }
+        //if (!_inputMouse.PlayerInteractive.Inspect.WasPressedThisFrame())
+        //    return;
+
+        Debug.Log("Я начинаю диалог");
     }
 }
