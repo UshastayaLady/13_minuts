@@ -7,6 +7,13 @@ public class StartAnimationInteractive : Interactive
     [Header("Анимация для прогирыша")]
     [SerializeField] private Animator _animator;
     [SerializeField] private AnimationClip _animation;
+
+    [Header("Чек, если нужно вернуть движение игроку по окончанию")]
+    [SerializeField] private bool _returmMovePlayer;
+
+    [Header("Чек, если анимация многоразовая")]
+    [SerializeField] private bool _loop;
+
     private bool _isShowAnimation;
     protected override void StartInteractive()
     {
@@ -46,10 +53,15 @@ public class StartAnimationInteractive : Interactive
 
         if (stateInfo.IsName(_animation.name) && stateInfo.normalizedTime >= 1f)
         {
-            InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
+            if (_returmMovePlayer)
+                InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
 
             Debug.Log("Анимация закончилась");
-            this.enabled = false;
+
+            if(!_loop)
+                this.enabled = false;
+            else
+                _isShowAnimation = false;
         }
     }
 }
