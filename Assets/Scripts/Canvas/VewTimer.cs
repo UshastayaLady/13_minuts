@@ -20,7 +20,7 @@ public class VewTimer : MonoBehaviour
 
     private void TakeTimer()
     {
-        int totalSeconds = Timer.Instance.GetTime();
+        int totalSeconds = TimerManager.Instance.GetTime();
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;       
 
