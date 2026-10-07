@@ -104,22 +104,22 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""RotationCapsul"",
-                    ""type"": ""Button"",
+                    ""type"": ""Value"",
                     ""id"": ""80482749-914a-4731-a007-bca31096dd4e"",
-                    ""expectedControlType"": """",
+                    ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": false,
+                    ""initialStateCheck"": true,
                     ""priority"": 0
                 },
                 {
                     ""name"": ""RotationCamera"",
-                    ""type"": ""Button"",
+                    ""type"": ""Value"",
                     ""id"": ""e62ed99c-f25a-4a59-b1f2-ae5851303335"",
-                    ""expectedControlType"": """",
+                    ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": false,
+                    ""initialStateCheck"": true,
                     ""priority"": 0
                 }
             ],
@@ -357,6 +357,16 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ZoomInspect"",
+                    ""type"": ""Value"",
+                    ""id"": ""279925e1-d8ec-4ed0-9057-e41fa2575516"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -425,6 +435,72 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""action"": ""RotateInspect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Mouse"",
+                    ""id"": ""4d36725d-9703-497f-b363-c945e235591c"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""e13da801-81c5-4934-8564-e76a7b4272fc"",
+                    ""path"": ""<Mouse>/scroll/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""37c27f20-8455-4dc6-888d-a08bad60db7c"",
+                    ""path"": ""<Mouse>/scroll/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Gamepad"",
+                    ""id"": ""c96cdf36-88e9-43f0-832f-098cececa193"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""a1c7b4d1-dadd-49e6-a3ff-69487022e761"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""b3a5c375-6b50-4d30-9213-170df2e01fe2"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }
@@ -441,6 +517,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         m_PlayerInteractive_Inspect = m_PlayerInteractive.FindAction("Inspect", throwIfNotFound: true);
         m_PlayerInteractive_CancelInspect = m_PlayerInteractive.FindAction("CancelInspect", throwIfNotFound: true);
         m_PlayerInteractive_RotateInspect = m_PlayerInteractive.FindAction("RotateInspect", throwIfNotFound: true);
+        m_PlayerInteractive_ZoomInspect = m_PlayerInteractive.FindAction("ZoomInspect", throwIfNotFound: true);
     }
 
     ~@InputPlayerAction()
@@ -643,6 +720,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerInteractive_Inspect;
     private readonly InputAction m_PlayerInteractive_CancelInspect;
     private readonly InputAction m_PlayerInteractive_RotateInspect;
+    private readonly InputAction m_PlayerInteractive_ZoomInspect;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerInteractive".
     /// </summary>
@@ -666,6 +744,10 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerInteractive/RotateInspect".
         /// </summary>
         public InputAction @RotateInspect => m_Wrapper.m_PlayerInteractive_RotateInspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/ZoomInspect".
+        /// </summary>
+        public InputAction @ZoomInspect => m_Wrapper.m_PlayerInteractive_ZoomInspect;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -701,6 +783,9 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
             @RotateInspect.started += instance.OnRotateInspect;
             @RotateInspect.performed += instance.OnRotateInspect;
             @RotateInspect.canceled += instance.OnRotateInspect;
+            @ZoomInspect.started += instance.OnZoomInspect;
+            @ZoomInspect.performed += instance.OnZoomInspect;
+            @ZoomInspect.canceled += instance.OnZoomInspect;
         }
 
         /// <summary>
@@ -721,6 +806,9 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
             @RotateInspect.started -= instance.OnRotateInspect;
             @RotateInspect.performed -= instance.OnRotateInspect;
             @RotateInspect.canceled -= instance.OnRotateInspect;
+            @ZoomInspect.started -= instance.OnZoomInspect;
+            @ZoomInspect.performed -= instance.OnZoomInspect;
+            @ZoomInspect.canceled -= instance.OnZoomInspect;
         }
 
         /// <summary>
@@ -811,5 +899,12 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRotateInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ZoomInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnZoomInspect(InputAction.CallbackContext context);
     }
 }

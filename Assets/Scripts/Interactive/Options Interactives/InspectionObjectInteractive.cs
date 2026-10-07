@@ -6,9 +6,13 @@ public class InspectionObjectInteractive : Interactive
 {
     [Header("Дистанция для просмотра объекта")]
     [SerializeField] private float _distanseForViewObject;
+    [SerializeField] private float _minDistanseForZoom;
+    [SerializeField] private float _maxDistanseForZoom;
+
     private Vector3 _pointForViewObject;    
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
+    private float _currentInspectDistance;
     private bool _isInspecting;
       
     protected override void StartInteractive()
@@ -20,6 +24,8 @@ public class InspectionObjectInteractive : Interactive
         HideInteractive();
 
         _pointForViewObject = Camera.main.transform.position + Camera.main.transform.forward * _distanseForViewObject;
+
+        _currentInspectDistance = Mathf.Clamp(_distanseForViewObject, _minDistanseForZoom, _maxDistanseForZoom);
 
         _originalPosition = transform.position;
         _originalRotation = transform.rotation;
@@ -45,7 +51,10 @@ public class InspectionObjectInteractive : Interactive
         CloseInteractive();
 
         if (_isInspecting)
+        {
             RotationObject();
+            ZoomObject();
+        }
 
     }
 
@@ -75,6 +84,19 @@ public class InspectionObjectInteractive : Interactive
 
             transform.Rotate(Vector3.up, rotationY, Space.World);
             transform.Rotate(Vector3.right, rotationX, Space.World);
+        }
+    }
+
+    private void ZoomObject()
+    {
+        if (_inputMouse.PlayerInteractive.Inspect.inProgress)
+        {
+            var action = _inputMouse.PlayerInteractive.ZoomInspect;
+            float input = action.ReadValue<float>();
+
+            _currentInspectDistance = Mathf.Clamp(_currentInspectDistance - input * MouseManager.Instance.GetZoomSensitivity(action), _minDistanseForZoom, _maxDistanseForZoom);
+
+            transform.position = Camera.main.transform.position + Camera.main.transform.forward * _currentInspectDistance;
         }
     }
 }

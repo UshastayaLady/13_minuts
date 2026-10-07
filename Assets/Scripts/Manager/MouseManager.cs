@@ -4,10 +4,12 @@ using UnityEngine.InputSystem;
 public class MouseManager : MonoBehaviour
 {
     [Header("Чувствительность мышки")]
-    [SerializeField] private float _sensitivity = 0.1f;
+    [SerializeField] private float __mouseSensitivity = 0.1f;
+    [SerializeField, Min(0f)] private float _mouseZoomSensitivity = 0.1f;
 
     [Header("Чувствительность геймпада")]
-    [SerializeField, Min(0f)] private float _gamepadSensitivity = 120f;
+    [SerializeField, Min(0f)] private float _gamepadSensitivity = 120f;    
+    [SerializeField, Min(0f)] private float _gamepadZoomSensitivity = 1f;
 
     [Header("Дистанция для взаимодействия")]
     [SerializeField] private float _checkDistance;
@@ -88,9 +90,16 @@ public class MouseManager : MonoBehaviour
         if (action.activeControl?.device is Gamepad)
             return _gamepadSensitivity * Time.deltaTime;
 
-        return _sensitivity;
+        return __mouseSensitivity;
     }
-    
+    public float GetZoomSensitivity(InputAction action)
+    {
+        if (action.activeControl?.device is Gamepad)
+            return _gamepadZoomSensitivity * Time.deltaTime;
+
+        return _mouseZoomSensitivity;
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)

@@ -348,8 +348,8 @@ GameObject:
   - component: {fileID: 734506868}
   - component: {fileID: 734506867}
   - component: {fileID: 734506866}
-  - component: {fileID: 734506865}
   - component: {fileID: 734506864}
+  - component: {fileID: 734506865}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -384,7 +384,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed4cf55acf85eac419ee4b5fb1a522e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
-  _distanseForViewObject: 0
+  _distanseForViewObject: 4
+  _minDistanseForZoom: 4
+  _maxDistanseForZoom: 5
 --- !u!114 &734506865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,6 +933,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
   _distanseForViewObject: 3
+  _minDistanseForZoom: 2
+  _maxDistanseForZoom: 5
 --- !u!1 &1199516317
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,7 +1087,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fae5ecc748bbbf47a2ea8444f4144da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseManager
-  _sensitivity: 0.1
+  __mouseSensitivity: 0.1
+  _mouseZoomSensitivity: 0.1
+  _gamepadSensitivity: 120
+  _gamepadZoomSensitivity: 1
   _checkDistance: 2
 --- !u!4 &1529436694
 Transform:
