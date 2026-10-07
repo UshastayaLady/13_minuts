@@ -43,8 +43,6 @@ public class MouseManager : MonoBehaviour
 
         RaycastHit hit;
 
-        Debug.DrawRay(ray.origin, ray.direction, Color.red, _checkDistance);
-
         IInteractive nextInteractive = null;
 
         if (Physics.Raycast(ray, out hit, _checkDistance))

@@ -18,6 +18,9 @@ public class InspectionObjectInteractive : Interactive
             !Mouse.current.leftButton.wasPressedThisFrame)
             return;
 
+        InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
+        HideInteractive();
+
         _pointForViewObject = Camera.main.transform.position + Camera.main.transform.forward * _distanseForViewObject;
 
         _originalPosition = transform.position;
@@ -27,6 +30,13 @@ public class InspectionObjectInteractive : Interactive
         transform.position = _pointForViewObject;
         Debug.Log("Я осматриваю объект");
                 
+    }
+    public override void ShowInteractive()
+    {
+        if (_isInspecting)
+            return;
+
+        base.ShowInteractive();
     }
 
     private void Update()
@@ -49,6 +59,8 @@ public class InspectionObjectInteractive : Interactive
             );
 
             _isInspecting = false;
+            InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
+            ShowInteractive();
         }
     }
 

@@ -41,7 +41,7 @@ public abstract class Interactive : MonoBehaviour, IInteractive
     }
 
     public abstract void LaunchingInteractive();
-    public void ShowInteractive()
+    public virtual void ShowInteractive()
     {
         EnableLine();
     }
