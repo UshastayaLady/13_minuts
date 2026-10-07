@@ -122,7 +122,8 @@ Material:
     - _LightThreshold: 0.45
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _PaintVariation: 0.35
+    - _PaintDirVariation: -0.024
+    - _PaintVariation: 0.661
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -133,6 +134,8 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _TerminatorMax: 0.213
+    - _TerminatorMin: 0.052
     - _TriplanarTiling: 0.2
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
@@ -145,12 +148,12 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _LightColor: {r: 0.65881985, g: 0.990566, b: 0.78265536, a: 1}
     - _LightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
-    - _PaintInk: {r: 0.44197223, g: 0.48336565, b: 0.49056602, a: 1}
-    - _PaintLight: {r: 0.8773585, g: 0.7640782, b: 0.6166341, a: 1}
+    - _PaintInk: {r: 0.6, g: 0.58431375, b: 0.49803922, a: 1}
+    - _PaintLight: {r: 0.64705884, g: 0.6313726, b: 0.5411765, a: 1}
     - _PaintLightDir: {r: 0.78, g: 0.73, b: -0.08, a: 0}
     - _PaintLightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
-    - _PaintMid: {r: 0.6981132, g: 0.6026166, b: 0.4774831, a: 1}
-    - _PaintShadow: {r: 0.5943396, g: 0.51053005, b: 0.39529192, a: 1}
+    - _PaintMid: {r: 0.5686275, g: 0.5568628, b: 0.4745098, a: 1}
+    - _PaintShadow: {r: 0.47058824, g: 0.46666667, b: 0.3952919, a: 1}
     - _ShadowColor: {r: 0.24313727, g: 0.3529412, b: 0.17254902, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
