@@ -14,10 +14,6 @@ public class StartAnimationInteractive : Interactive
         if (_isShowAnimation)
             return;
 
-        //if (!_inputMouse.PlayerInteractive.Inspect.WasPressedThisFrame())
-        //    return;
-
-
         InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
         HideInteractive();
 
@@ -25,6 +21,14 @@ public class StartAnimationInteractive : Interactive
         _animator.Play(_animation.name);
 
         Debug.Log("Я начинаю анимацию");
+    }
+
+    public override void ShowInteractive()
+    {
+        if (_isShowAnimation)
+            return;
+
+        base.ShowInteractive();
     }
 
     private void Update()
@@ -43,11 +47,10 @@ public class StartAnimationInteractive : Interactive
 
         if (stateInfo.IsName(_animation.name) && stateInfo.normalizedTime >= 1f)
         {
-            this.enabled = false;
-
             InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
 
             Debug.Log("Анимация закончилась");
+            this.enabled = false;
         }
     }
 }

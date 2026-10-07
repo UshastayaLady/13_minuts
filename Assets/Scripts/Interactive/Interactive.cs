@@ -61,8 +61,10 @@ public abstract class Interactive : MonoBehaviour, IInteractive
 
     private void OnDisable()
     {
+        DisableLine();
         _inputMouse.Disable();
     }
+
     private void OnDestroy()
     {
         _inputMouse.Dispose();

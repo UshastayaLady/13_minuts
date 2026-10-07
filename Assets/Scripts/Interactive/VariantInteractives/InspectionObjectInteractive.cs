@@ -12,11 +12,8 @@ public class InspectionObjectInteractive : Interactive
       
     protected override void StartInteractive()
     {
-        if (_isInspecting || _pointForViewObject == null)
+        if (_isInspecting)
             return;
-
-        //if (!_inputMouse.PlayerInteractive.Inspect.WasPressedThisFrame())
-        //    return;
 
         InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
         HideInteractive();

@@ -48,6 +48,10 @@ public class MouseManager : MonoBehaviour
         if (Physics.Raycast(ray, out hit, _checkDistance))
         {
             hit.collider.gameObject.TryGetComponent<IInteractive>(out nextInteractive);
+            if (nextInteractive is Behaviour behaviour && !behaviour.isActiveAndEnabled)
+            {
+                nextInteractive = null;
+            }
         }
 
         WorkWithInteractive(nextInteractive);
