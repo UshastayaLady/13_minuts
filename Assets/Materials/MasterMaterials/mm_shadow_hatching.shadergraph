@@ -1365,7 +1365,7 @@
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": {
-        "x": 0.014999999664723874,
+        "x": 0.004000000189989805,
         "y": 1.0,
         "z": 1.0,
         "w": 1.0
@@ -1929,7 +1929,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 80.0,
+    "m_Value": 50.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -3059,7 +3059,7 @@
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": {
-        "x": 0.009999999776482582,
+        "x": 0.0020000000949949028,
         "y": 0.0,
         "z": 0.0,
         "w": 0.0

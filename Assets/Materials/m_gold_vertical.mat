@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: m_gold
+  m_Name: m_gold_vertical
   m_Shader: {fileID: -6465566751694194690, guid: 27c195b3bf2fa1144b1f978d3b144124, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -120,14 +120,14 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _LightThreshold: 0.45
-    - _Metallic: 0
+    - _Metallic: 0.9
     - _OcclusionStrength: 1
     - _PaintVariation: 0.35
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Smoothness: 0.5
+    - _Smoothness: 0.7
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -141,6 +141,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BrushTiling: {r: 2, g: 2, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Emission: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _LightColor: {r: 0.65881985, g: 0.990566, b: 0.78265536, a: 1}
     - _LightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
