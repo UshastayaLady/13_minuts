@@ -42,7 +42,9 @@ public class InspectionObjectInteractive : Interactive
             return;
 
         CloseInteractive();
-        RotationObject();
+
+        if (_isInspecting)
+            RotationObject();
 
     }
 
@@ -57,9 +59,6 @@ public class InspectionObjectInteractive : Interactive
 
             _isInspecting = false;
             InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
-
-            if (_isInspecting)
-                RotationObject();
         }
     }
 
