@@ -222,6 +222,38 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &95103261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 95103262}
+  m_Layer: 0
+  m_Name: ===PLAYER===
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &95103262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 95103261}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1821668462}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &257937025
 GameObject:
   m_ObjectHideFlags: 0
@@ -706,6 +738,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
   _colorLine: {r: 0.4751377, g: 0, b: 1, a: 1}
   _outlineWidth: 10
+  _distanseForViewObject: 3
 --- !u!1 &1199516317
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,7 +859,6 @@ Transform:
   - {fileID: 1648814630}
   - {fileID: 1968973040}
   - {fileID: 757854489}
-  - {fileID: 1821668462}
   - {fileID: 907643893}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1099,12 +1131,12 @@ Transform:
   m_GameObject: {fileID: 1821668458}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.21964, y: 1, z: -4.08672}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2102088903}
-  m_Father: {fileID: 1420592728}
+  m_Father: {fileID: 95103262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1821668463
 MonoBehaviour:
@@ -1433,3 +1465,4 @@ SceneRoots:
   - {fileID: 257937026}
   - {fileID: 1199516319}
   - {fileID: 73837096}
+  - {fileID: 95103262}

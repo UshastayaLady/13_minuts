@@ -354,7 +354,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""4176b823-6c8c-4070-972c-13e8f4601292"",
-                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""path"": ""<Mouse>/rightButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
