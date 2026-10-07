@@ -30,7 +30,10 @@ public class RotationCamera : MonoBehaviour
     private void Rotation()
     {
         _inputDiraction = _inputRotation.PlayerTransform.RotationCamera.ReadValue<float>();
-        _angleRotation += _inputDiraction * MouseManager.Instance.GetSensitivity();
+
+        var action = _inputRotation.PlayerTransform.RotationCamera;
+
+        _angleRotation += _inputDiraction * MouseManager.Instance.GetSensitivity(action);
 
         _angleRotation = Mathf.Clamp(_angleRotation, _minAngleRotation, _maxAngleRotation);
         transform.localRotation = Quaternion.Euler(_angleRotation, 0, 0);

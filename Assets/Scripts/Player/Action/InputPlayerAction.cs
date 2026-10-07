@@ -347,6 +347,16 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""RotateInspect"",
+                    ""type"": ""Value"",
+                    ""id"": ""37aa59cf-90d0-4daa-9e69-1ed5a4525765"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -354,6 +364,17 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""dab6674b-92c2-4c4b-9574-c300b995ee18"",
                     ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f4c9a07a-aec9-47b9-829f-e87b49c51023"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -371,6 +392,39 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""action"": ""CancelInspect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9cd61ae1-ecd0-4635-92c8-63796f37fa98"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""efbb294b-c30f-4e20-82cb-26e13ec3eace"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""06e4adfe-3704-434d-9119-08c4b8347c7b"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -386,6 +440,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         m_PlayerInteractive = asset.FindActionMap("PlayerInteractive", throwIfNotFound: true);
         m_PlayerInteractive_Inspect = m_PlayerInteractive.FindAction("Inspect", throwIfNotFound: true);
         m_PlayerInteractive_CancelInspect = m_PlayerInteractive.FindAction("CancelInspect", throwIfNotFound: true);
+        m_PlayerInteractive_RotateInspect = m_PlayerInteractive.FindAction("RotateInspect", throwIfNotFound: true);
     }
 
     ~@InputPlayerAction()
@@ -587,6 +642,7 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     private List<IPlayerInteractiveActions> m_PlayerInteractiveActionsCallbackInterfaces = new List<IPlayerInteractiveActions>();
     private readonly InputAction m_PlayerInteractive_Inspect;
     private readonly InputAction m_PlayerInteractive_CancelInspect;
+    private readonly InputAction m_PlayerInteractive_RotateInspect;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerInteractive".
     /// </summary>
@@ -606,6 +662,10 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerInteractive/CancelInspect".
         /// </summary>
         public InputAction @CancelInspect => m_Wrapper.m_PlayerInteractive_CancelInspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/RotateInspect".
+        /// </summary>
+        public InputAction @RotateInspect => m_Wrapper.m_PlayerInteractive_RotateInspect;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -638,6 +698,9 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
             @CancelInspect.started += instance.OnCancelInspect;
             @CancelInspect.performed += instance.OnCancelInspect;
             @CancelInspect.canceled += instance.OnCancelInspect;
+            @RotateInspect.started += instance.OnRotateInspect;
+            @RotateInspect.performed += instance.OnRotateInspect;
+            @RotateInspect.canceled += instance.OnRotateInspect;
         }
 
         /// <summary>
@@ -655,6 +718,9 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
             @CancelInspect.started -= instance.OnCancelInspect;
             @CancelInspect.performed -= instance.OnCancelInspect;
             @CancelInspect.canceled -= instance.OnCancelInspect;
+            @RotateInspect.started -= instance.OnRotateInspect;
+            @RotateInspect.performed -= instance.OnRotateInspect;
+            @RotateInspect.canceled -= instance.OnRotateInspect;
         }
 
         /// <summary>
@@ -738,5 +804,12 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCancelInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RotateInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRotateInspect(InputAction.CallbackContext context);
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.EventSystems.StandaloneInputModule;
 
 public class InspectionObjectInteractive : Interactive
 {
@@ -38,7 +39,7 @@ public class InspectionObjectInteractive : Interactive
 
     private void Update()
     {
-        if (!_isInspecting || Mouse.current == null)
+        if (!_isInspecting)
             return;
 
         CloseInteractive();
@@ -66,10 +67,11 @@ public class InspectionObjectInteractive : Interactive
     {
         if (_inputMouse.PlayerInteractive.Inspect.inProgress)
         {
-            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+            var action = _inputMouse.PlayerInteractive.RotateInspect;
+            Vector2 input = action.ReadValue<Vector2>();
 
-            float rotationX = mouseDelta.y * MouseManager.Instance.GetSensitivity();
-            float rotationY = -mouseDelta.x * MouseManager.Instance.GetSensitivity();
+            float rotationX = input.y * MouseManager.Instance.GetSensitivity(action);
+            float rotationY = -input.x * MouseManager.Instance.GetSensitivity(action);
 
             transform.Rotate(Vector3.up, rotationY, Space.World);
             transform.Rotate(Vector3.right, rotationX, Space.World);

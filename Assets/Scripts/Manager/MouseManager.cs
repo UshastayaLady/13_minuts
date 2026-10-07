@@ -5,7 +5,10 @@ public class MouseManager : MonoBehaviour
 {
     [Header("Чувствительность мышки")]
     [SerializeField] private float _sensitivity = 0.1f;
-    
+
+    [Header("Чувствительность геймпада")]
+    [SerializeField, Min(0f)] private float _gamepadSensitivity = 120f;
+
     [Header("Дистанция для взаимодействия")]
     [SerializeField] private float _checkDistance;
 
@@ -80,11 +83,14 @@ public class MouseManager : MonoBehaviour
         _currentInteractive = null;
     }
 
-    public float GetSensitivity()
+    public float GetSensitivity(InputAction action)
     {
+        if (action.activeControl?.device is Gamepad)
+            return _gamepadSensitivity * Time.deltaTime;
+
         return _sensitivity;
     }
-        
+    
     private void OnDestroy()
     {
         if (Instance == this)

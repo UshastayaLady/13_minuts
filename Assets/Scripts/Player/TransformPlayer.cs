@@ -48,7 +48,8 @@ public class TransformPlayer : MonoBehaviour
 
     private void Rotation()
     {
-        _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity();
+        var action = _inputMove.PlayerTransform.RotationCapsul;
+        _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity(action);
         transform.localRotation = Quaternion.Euler(0, _angleRotation, 0);
 
     }   
