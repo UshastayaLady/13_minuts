@@ -1,8 +1,7 @@
 using UnityEngine;
 
 
-//[ReplacementComponent(typeof(Animator))]
-//[ReplacementComponent(typeof(AnimationClip))]
+[RequireComponent(typeof(Animator))]
 public class StartAnimationInteractive : Interactive
 {
     [Header("Анимация для прогирыша")]

@@ -57,7 +57,9 @@ public class InspectionObjectInteractive : Interactive
 
             _isInspecting = false;
             InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
-            ShowInteractive();
+
+            if (_isInspecting)
+                RotationObject();
         }
     }
 

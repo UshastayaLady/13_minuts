@@ -62,11 +62,10 @@ public class MouseManager : MonoBehaviour
         if (_currentInteractive != nextInteractive)
         {
             HideCurrentInterative();
-
             _currentInteractive = nextInteractive;
-            _currentInteractive?.ShowInteractive();
         }
 
+        _currentInteractive?.ShowInteractive();
         _currentInteractive?.LaunchingInteractive();
     }
 
