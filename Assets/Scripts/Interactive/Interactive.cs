@@ -7,7 +7,7 @@ public abstract class Interactive : MonoBehaviour, IInteractive
 
     protected InputPlayerAction _inputMouse;
 
-    private void Awake()
+    protected void Awake()
     {
         _inputMouse = new InputPlayerAction();
         SettingsOutline();
@@ -21,7 +21,7 @@ public abstract class Interactive : MonoBehaviour, IInteractive
         _outline.OutlineWidth = OutLineManager.Instance.OutlineWidth;
         DisableLine();
     }
-    private void OnEnable()
+    protected void OnEnable()
     {
         _inputMouse.Enable();
     }
@@ -54,13 +54,13 @@ public abstract class Interactive : MonoBehaviour, IInteractive
         DisableLine();
     }
 
-    private void OnDisable()
+    protected void OnDisable()
     {
         DisableLine();
         _inputMouse.Disable();
     }
 
-    private void OnDestroy()
+    protected void OnDestroy()
     {
         _inputMouse.Dispose();
     }
