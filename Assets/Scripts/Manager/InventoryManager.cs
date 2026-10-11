@@ -1,14 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Progress;
 
-public class Inventory : MonoBehaviour
+public class InventoryManager : MonoBehaviour
 {
-    private List<ItemForInventory> _listObjectInInventory;
+    private List<ItemForInventory> _listObjectInInventory = new List<ItemForInventory>();
+   
+    public static InventoryManager Instance { get; private set; }
 
     private void Awake()
     {
-        _listObjectInInventory = new List<ItemForInventory>();
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
     }
 
     public void PutInIventory(ItemForInventory itemForInventory)
@@ -30,5 +37,16 @@ public class Inventory : MonoBehaviour
     public void Clear()
     {
         _listObjectInInventory.Clear();
+    }
+
+    public List<ItemForInventory> GetInventory()
+    {
+        return _listObjectInInventory;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

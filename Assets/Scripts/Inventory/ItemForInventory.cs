@@ -4,6 +4,6 @@ using UnityEngine;
 public class ItemForInventory : ScriptableObject
 {
     public string NameObject;
-    public Sprite icon;
-    public string AboutObject;
+    public Sprite Icon;
+    public string Description;
 }
