@@ -503,6 +503,78 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 }
             ]
+        },
+        {
+            ""name"": ""Windows"",
+            ""id"": ""69ede10c-945a-4022-8ff2-12996ba38bdd"",
+            ""actions"": [
+                {
+                    ""name"": ""Inventory"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa695685-d209-4f8c-8ea9-cde7400ad659"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Notebook"",
+                    ""type"": ""Button"",
+                    ""id"": ""bb07cd4b-ae05-42ba-88a4-f16a63fb9473"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""ea52fa31-4973-4054-a31d-8f5c048bd216"",
+                    ""path"": ""<Keyboard>/i"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inventory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""decbb5b3-8cbe-48f4-a401-67037930406d"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inventory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7b473a86-cd84-47a6-a77a-f299a849d960"",
+                    ""path"": ""<Keyboard>/n"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Notebook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8309bfe0-7570-4951-86c0-f64a4d67d790"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Notebook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -518,12 +590,17 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         m_PlayerInteractive_CancelInspect = m_PlayerInteractive.FindAction("CancelInspect", throwIfNotFound: true);
         m_PlayerInteractive_RotateInspect = m_PlayerInteractive.FindAction("RotateInspect", throwIfNotFound: true);
         m_PlayerInteractive_ZoomInspect = m_PlayerInteractive.FindAction("ZoomInspect", throwIfNotFound: true);
+        // Windows
+        m_Windows = asset.FindActionMap("Windows", throwIfNotFound: true);
+        m_Windows_Inventory = m_Windows.FindAction("Inventory", throwIfNotFound: true);
+        m_Windows_Notebook = m_Windows.FindAction("Notebook", throwIfNotFound: true);
     }
 
     ~@InputPlayerAction()
     {
         UnityEngine.Debug.Assert(!m_PlayerTransform.enabled, "This will cause a leak and performance issues, InputPlayerAction.PlayerTransform.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_PlayerInteractive.enabled, "This will cause a leak and performance issues, InputPlayerAction.PlayerInteractive.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Windows.enabled, "This will cause a leak and performance issues, InputPlayerAction.Windows.Disable() has not been called.");
     }
 
     /// <summary>
@@ -842,6 +919,113 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="PlayerInteractiveActions" /> instance referencing this action map.
     /// </summary>
     public PlayerInteractiveActions @PlayerInteractive => new PlayerInteractiveActions(this);
+
+    // Windows
+    private readonly InputActionMap m_Windows;
+    private List<IWindowsActions> m_WindowsActionsCallbackInterfaces = new List<IWindowsActions>();
+    private readonly InputAction m_Windows_Inventory;
+    private readonly InputAction m_Windows_Notebook;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Windows".
+    /// </summary>
+    public struct WindowsActions
+    {
+        private @InputPlayerAction m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public WindowsActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Windows/Inventory".
+        /// </summary>
+        public InputAction @Inventory => m_Wrapper.m_Windows_Inventory;
+        /// <summary>
+        /// Provides access to the underlying input action "Windows/Notebook".
+        /// </summary>
+        public InputAction @Notebook => m_Wrapper.m_Windows_Notebook;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Windows; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="WindowsActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(WindowsActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="WindowsActions" />
+        public void AddCallbacks(IWindowsActions instance)
+        {
+            if (instance == null || m_Wrapper.m_WindowsActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_WindowsActionsCallbackInterfaces.Add(instance);
+            @Inventory.started += instance.OnInventory;
+            @Inventory.performed += instance.OnInventory;
+            @Inventory.canceled += instance.OnInventory;
+            @Notebook.started += instance.OnNotebook;
+            @Notebook.performed += instance.OnNotebook;
+            @Notebook.canceled += instance.OnNotebook;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="WindowsActions" />
+        private void UnregisterCallbacks(IWindowsActions instance)
+        {
+            @Inventory.started -= instance.OnInventory;
+            @Inventory.performed -= instance.OnInventory;
+            @Inventory.canceled -= instance.OnInventory;
+            @Notebook.started -= instance.OnNotebook;
+            @Notebook.performed -= instance.OnNotebook;
+            @Notebook.canceled -= instance.OnNotebook;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="WindowsActions.UnregisterCallbacks(IWindowsActions)" />.
+        /// </summary>
+        /// <seealso cref="WindowsActions.UnregisterCallbacks(IWindowsActions)" />
+        public void RemoveCallbacks(IWindowsActions instance)
+        {
+            if (m_Wrapper.m_WindowsActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="WindowsActions.AddCallbacks(IWindowsActions)" />
+        /// <seealso cref="WindowsActions.RemoveCallbacks(IWindowsActions)" />
+        /// <seealso cref="WindowsActions.UnregisterCallbacks(IWindowsActions)" />
+        public void SetCallbacks(IWindowsActions instance)
+        {
+            foreach (var item in m_Wrapper.m_WindowsActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_WindowsActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="WindowsActions" /> instance referencing this action map.
+    /// </summary>
+    public WindowsActions @Windows => new WindowsActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "PlayerTransform" which allows adding and removing callbacks.
     /// </summary>
@@ -906,5 +1090,27 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnZoomInspect(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Windows" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="WindowsActions.AddCallbacks(IWindowsActions)" />
+    /// <seealso cref="WindowsActions.RemoveCallbacks(IWindowsActions)" />
+    public interface IWindowsActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Inventory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventory(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Notebook" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNotebook(InputAction.CallbackContext context);
     }
 }
