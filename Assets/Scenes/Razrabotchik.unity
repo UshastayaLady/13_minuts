@@ -289,6 +289,7 @@ Transform:
   - {fileID: 1274453998}
   - {fileID: 1847491848}
   - {fileID: 282954278}
+  - {fileID: 631066297}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &263176240
@@ -481,6 +482,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutLineManager
   _colorLine: {r: 0.47837096, g: 0.18752226, b: 0.8113208, a: 1}
   _outlineWidth: 10
+--- !u!1 &631066296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 631066297}
+  - component: {fileID: 631066299}
+  - component: {fileID: 631066298}
+  m_Layer: 0
+  m_Name: UIWindowsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &631066297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631066296}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 257937026}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &631066298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631066296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85e6018d74872cb46995bd6f4651d512, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIWindowsInput
+  _windowsManager: {fileID: 631066299}
+  _bindings:
+  - _action: {fileID: -8584979238766476069, guid: d434acdf8df8ebd4eac845d4a5136f2a, type: 3}
+    _window: {fileID: 1167527407}
+--- !u!114 &631066299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631066296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a5cf92602f5184cb177ffc1614e569, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIWindowsManager
+  _escapePanel: {fileID: 0}
 --- !u!1 &715204801
 GameObject:
   m_ObjectHideFlags: 0
@@ -1252,6 +1315,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed4cf55acf85eac419ee4b5fb1a522e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+--- !u!1 &1167527402 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4182922205598697348, guid: dbe9c2d21fb136c4e9ba52f7e03a5b4f, type: 3}
+  m_PrefabInstance: {fileID: 2732965303068787429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1167527407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167527402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094eec03f1719e34993fc0f64ccaeaee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIWindow
+  _panel: {fileID: 1167527402}
+  _behaviour: {fileID: 11400000, guid: 2d1cfb9157add3f448a42ecf9237c20b, type: 2}
+  _group: 0
+  _onOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  _onClosed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1199516317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2245,10 +2334,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Inventory
       objectReference: {fileID: 0}
+    - target: {fileID: 4182922205598697348, guid: dbe9c2d21fb136c4e9ba52f7e03a5b4f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4182922205598697348, guid: dbe9c2d21fb136c4e9ba52f7e03a5b4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1167527407}
   m_SourcePrefab: {fileID: 100100000, guid: dbe9c2d21fb136c4e9ba52f7e03a5b4f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
