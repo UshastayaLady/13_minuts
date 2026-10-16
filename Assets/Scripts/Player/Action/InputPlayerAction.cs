@@ -104,22 +104,22 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""RotationCapsul"",
-                    ""type"": ""Button"",
+                    ""type"": ""Value"",
                     ""id"": ""80482749-914a-4731-a007-bca31096dd4e"",
-                    ""expectedControlType"": """",
+                    ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": false,
+                    ""initialStateCheck"": true,
                     ""priority"": 0
                 },
                 {
                     ""name"": ""RotationCamera"",
-                    ""type"": ""Button"",
+                    ""type"": ""Value"",
                     ""id"": ""e62ed99c-f25a-4a59-b1f2-ae5851303335"",
-                    ""expectedControlType"": """",
+                    ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": false,
+                    ""initialStateCheck"": true,
                     ""priority"": 0
                 }
             ],
@@ -323,6 +323,316 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 }
             ]
+        },
+        {
+            ""name"": ""PlayerInteractive"",
+            ""id"": ""1922d7eb-91a6-4531-9ebb-0896dd4ef02d"",
+            ""actions"": [
+                {
+                    ""name"": ""Inspect"",
+                    ""type"": ""Button"",
+                    ""id"": ""0a1c3196-de7a-4ed6-b525-b16cebc4d5ce"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CancelInspect"",
+                    ""type"": ""Button"",
+                    ""id"": ""52ad4a3a-18de-4312-ab5b-0154c728819e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""RotateInspect"",
+                    ""type"": ""Value"",
+                    ""id"": ""37aa59cf-90d0-4daa-9e69-1ed5a4525765"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ZoomInspect"",
+                    ""type"": ""Value"",
+                    ""id"": ""279925e1-d8ec-4ed0-9057-e41fa2575516"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""dab6674b-92c2-4c4b-9574-c300b995ee18"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f4c9a07a-aec9-47b9-829f-e87b49c51023"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4176b823-6c8c-4070-972c-13e8f4601292"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9cd61ae1-ecd0-4635-92c8-63796f37fa98"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""efbb294b-c30f-4e20-82cb-26e13ec3eace"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""06e4adfe-3704-434d-9119-08c4b8347c7b"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Mouse"",
+                    ""id"": ""4d36725d-9703-497f-b363-c945e235591c"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""e13da801-81c5-4934-8564-e76a7b4272fc"",
+                    ""path"": ""<Mouse>/scroll/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""37c27f20-8455-4dc6-888d-a08bad60db7c"",
+                    ""path"": ""<Mouse>/scroll/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Gamepad"",
+                    ""id"": ""c96cdf36-88e9-43f0-832f-098cececa193"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""a1c7b4d1-dadd-49e6-a3ff-69487022e761"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""b3a5c375-6b50-4d30-9213-170df2e01fe2"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomInspect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                }
+            ]
+        },
+        {
+            ""name"": ""WindowsCommon"",
+            ""id"": ""69ede10c-945a-4022-8ff2-12996ba38bdd"",
+            ""actions"": [
+                {
+                    ""name"": ""Inventory"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa695685-d209-4f8c-8ea9-cde7400ad659"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Notebook"",
+                    ""type"": ""Button"",
+                    ""id"": ""bb07cd4b-ae05-42ba-88a4-f16a63fb9473"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""ea52fa31-4973-4054-a31d-8f5c048bd216"",
+                    ""path"": ""<Keyboard>/i"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inventory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""decbb5b3-8cbe-48f4-a401-67037930406d"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Inventory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7b473a86-cd84-47a6-a77a-f299a849d960"",
+                    ""path"": ""<Keyboard>/n"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Notebook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8309bfe0-7570-4951-86c0-f64a4d67d790"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Notebook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""WindowsModal"",
+            ""id"": ""45e983c8-8d21-404d-b8cc-8ad384c75529"",
+            ""actions"": [
+                {
+                    ""name"": ""Dialogui"",
+                    ""type"": ""Button"",
+                    ""id"": ""7e88065c-7ef0-4d2d-a9fc-49066223fb62"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""332e3484-f5ab-4f1a-a41a-f78f45d2a08d"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Dialogui"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""EscapeMap"",
+            ""id"": ""aedb6e78-5933-4e10-ba57-2c7e1f2fdf36"",
+            ""actions"": [
+                {
+                    ""name"": ""Escape"",
+                    ""type"": ""Button"",
+                    ""id"": ""e5b39b8c-184e-4b4c-b13d-80144128e687"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""705d99aa-3dd7-4170-bd2e-428af0c97214"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Escape"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -332,11 +642,31 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         m_PlayerTransform_Move = m_PlayerTransform.FindAction("Move", throwIfNotFound: true);
         m_PlayerTransform_RotationCapsul = m_PlayerTransform.FindAction("RotationCapsul", throwIfNotFound: true);
         m_PlayerTransform_RotationCamera = m_PlayerTransform.FindAction("RotationCamera", throwIfNotFound: true);
+        // PlayerInteractive
+        m_PlayerInteractive = asset.FindActionMap("PlayerInteractive", throwIfNotFound: true);
+        m_PlayerInteractive_Inspect = m_PlayerInteractive.FindAction("Inspect", throwIfNotFound: true);
+        m_PlayerInteractive_CancelInspect = m_PlayerInteractive.FindAction("CancelInspect", throwIfNotFound: true);
+        m_PlayerInteractive_RotateInspect = m_PlayerInteractive.FindAction("RotateInspect", throwIfNotFound: true);
+        m_PlayerInteractive_ZoomInspect = m_PlayerInteractive.FindAction("ZoomInspect", throwIfNotFound: true);
+        // WindowsCommon
+        m_WindowsCommon = asset.FindActionMap("WindowsCommon", throwIfNotFound: true);
+        m_WindowsCommon_Inventory = m_WindowsCommon.FindAction("Inventory", throwIfNotFound: true);
+        m_WindowsCommon_Notebook = m_WindowsCommon.FindAction("Notebook", throwIfNotFound: true);
+        // WindowsModal
+        m_WindowsModal = asset.FindActionMap("WindowsModal", throwIfNotFound: true);
+        m_WindowsModal_Dialogui = m_WindowsModal.FindAction("Dialogui", throwIfNotFound: true);
+        // EscapeMap
+        m_EscapeMap = asset.FindActionMap("EscapeMap", throwIfNotFound: true);
+        m_EscapeMap_Escape = m_EscapeMap.FindAction("Escape", throwIfNotFound: true);
     }
 
     ~@InputPlayerAction()
     {
         UnityEngine.Debug.Assert(!m_PlayerTransform.enabled, "This will cause a leak and performance issues, InputPlayerAction.PlayerTransform.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_PlayerInteractive.enabled, "This will cause a leak and performance issues, InputPlayerAction.PlayerInteractive.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_WindowsCommon.enabled, "This will cause a leak and performance issues, InputPlayerAction.WindowsCommon.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_WindowsModal.enabled, "This will cause a leak and performance issues, InputPlayerAction.WindowsModal.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_EscapeMap.enabled, "This will cause a leak and performance issues, InputPlayerAction.EscapeMap.Disable() has not been called.");
     }
 
     /// <summary>
@@ -526,6 +856,434 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="PlayerTransformActions" /> instance referencing this action map.
     /// </summary>
     public PlayerTransformActions @PlayerTransform => new PlayerTransformActions(this);
+
+    // PlayerInteractive
+    private readonly InputActionMap m_PlayerInteractive;
+    private List<IPlayerInteractiveActions> m_PlayerInteractiveActionsCallbackInterfaces = new List<IPlayerInteractiveActions>();
+    private readonly InputAction m_PlayerInteractive_Inspect;
+    private readonly InputAction m_PlayerInteractive_CancelInspect;
+    private readonly InputAction m_PlayerInteractive_RotateInspect;
+    private readonly InputAction m_PlayerInteractive_ZoomInspect;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "PlayerInteractive".
+    /// </summary>
+    public struct PlayerInteractiveActions
+    {
+        private @InputPlayerAction m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public PlayerInteractiveActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/Inspect".
+        /// </summary>
+        public InputAction @Inspect => m_Wrapper.m_PlayerInteractive_Inspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/CancelInspect".
+        /// </summary>
+        public InputAction @CancelInspect => m_Wrapper.m_PlayerInteractive_CancelInspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/RotateInspect".
+        /// </summary>
+        public InputAction @RotateInspect => m_Wrapper.m_PlayerInteractive_RotateInspect;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerInteractive/ZoomInspect".
+        /// </summary>
+        public InputAction @ZoomInspect => m_Wrapper.m_PlayerInteractive_ZoomInspect;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_PlayerInteractive; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="PlayerInteractiveActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(PlayerInteractiveActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="PlayerInteractiveActions" />
+        public void AddCallbacks(IPlayerInteractiveActions instance)
+        {
+            if (instance == null || m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Add(instance);
+            @Inspect.started += instance.OnInspect;
+            @Inspect.performed += instance.OnInspect;
+            @Inspect.canceled += instance.OnInspect;
+            @CancelInspect.started += instance.OnCancelInspect;
+            @CancelInspect.performed += instance.OnCancelInspect;
+            @CancelInspect.canceled += instance.OnCancelInspect;
+            @RotateInspect.started += instance.OnRotateInspect;
+            @RotateInspect.performed += instance.OnRotateInspect;
+            @RotateInspect.canceled += instance.OnRotateInspect;
+            @ZoomInspect.started += instance.OnZoomInspect;
+            @ZoomInspect.performed += instance.OnZoomInspect;
+            @ZoomInspect.canceled += instance.OnZoomInspect;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="PlayerInteractiveActions" />
+        private void UnregisterCallbacks(IPlayerInteractiveActions instance)
+        {
+            @Inspect.started -= instance.OnInspect;
+            @Inspect.performed -= instance.OnInspect;
+            @Inspect.canceled -= instance.OnInspect;
+            @CancelInspect.started -= instance.OnCancelInspect;
+            @CancelInspect.performed -= instance.OnCancelInspect;
+            @CancelInspect.canceled -= instance.OnCancelInspect;
+            @RotateInspect.started -= instance.OnRotateInspect;
+            @RotateInspect.performed -= instance.OnRotateInspect;
+            @RotateInspect.canceled -= instance.OnRotateInspect;
+            @ZoomInspect.started -= instance.OnZoomInspect;
+            @ZoomInspect.performed -= instance.OnZoomInspect;
+            @ZoomInspect.canceled -= instance.OnZoomInspect;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="PlayerInteractiveActions.UnregisterCallbacks(IPlayerInteractiveActions)" />.
+        /// </summary>
+        /// <seealso cref="PlayerInteractiveActions.UnregisterCallbacks(IPlayerInteractiveActions)" />
+        public void RemoveCallbacks(IPlayerInteractiveActions instance)
+        {
+            if (m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="PlayerInteractiveActions.AddCallbacks(IPlayerInteractiveActions)" />
+        /// <seealso cref="PlayerInteractiveActions.RemoveCallbacks(IPlayerInteractiveActions)" />
+        /// <seealso cref="PlayerInteractiveActions.UnregisterCallbacks(IPlayerInteractiveActions)" />
+        public void SetCallbacks(IPlayerInteractiveActions instance)
+        {
+            foreach (var item in m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_PlayerInteractiveActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="PlayerInteractiveActions" /> instance referencing this action map.
+    /// </summary>
+    public PlayerInteractiveActions @PlayerInteractive => new PlayerInteractiveActions(this);
+
+    // WindowsCommon
+    private readonly InputActionMap m_WindowsCommon;
+    private List<IWindowsCommonActions> m_WindowsCommonActionsCallbackInterfaces = new List<IWindowsCommonActions>();
+    private readonly InputAction m_WindowsCommon_Inventory;
+    private readonly InputAction m_WindowsCommon_Notebook;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "WindowsCommon".
+    /// </summary>
+    public struct WindowsCommonActions
+    {
+        private @InputPlayerAction m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public WindowsCommonActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "WindowsCommon/Inventory".
+        /// </summary>
+        public InputAction @Inventory => m_Wrapper.m_WindowsCommon_Inventory;
+        /// <summary>
+        /// Provides access to the underlying input action "WindowsCommon/Notebook".
+        /// </summary>
+        public InputAction @Notebook => m_Wrapper.m_WindowsCommon_Notebook;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_WindowsCommon; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="WindowsCommonActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(WindowsCommonActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="WindowsCommonActions" />
+        public void AddCallbacks(IWindowsCommonActions instance)
+        {
+            if (instance == null || m_Wrapper.m_WindowsCommonActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_WindowsCommonActionsCallbackInterfaces.Add(instance);
+            @Inventory.started += instance.OnInventory;
+            @Inventory.performed += instance.OnInventory;
+            @Inventory.canceled += instance.OnInventory;
+            @Notebook.started += instance.OnNotebook;
+            @Notebook.performed += instance.OnNotebook;
+            @Notebook.canceled += instance.OnNotebook;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="WindowsCommonActions" />
+        private void UnregisterCallbacks(IWindowsCommonActions instance)
+        {
+            @Inventory.started -= instance.OnInventory;
+            @Inventory.performed -= instance.OnInventory;
+            @Inventory.canceled -= instance.OnInventory;
+            @Notebook.started -= instance.OnNotebook;
+            @Notebook.performed -= instance.OnNotebook;
+            @Notebook.canceled -= instance.OnNotebook;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="WindowsCommonActions.UnregisterCallbacks(IWindowsCommonActions)" />.
+        /// </summary>
+        /// <seealso cref="WindowsCommonActions.UnregisterCallbacks(IWindowsCommonActions)" />
+        public void RemoveCallbacks(IWindowsCommonActions instance)
+        {
+            if (m_Wrapper.m_WindowsCommonActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="WindowsCommonActions.AddCallbacks(IWindowsCommonActions)" />
+        /// <seealso cref="WindowsCommonActions.RemoveCallbacks(IWindowsCommonActions)" />
+        /// <seealso cref="WindowsCommonActions.UnregisterCallbacks(IWindowsCommonActions)" />
+        public void SetCallbacks(IWindowsCommonActions instance)
+        {
+            foreach (var item in m_Wrapper.m_WindowsCommonActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_WindowsCommonActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="WindowsCommonActions" /> instance referencing this action map.
+    /// </summary>
+    public WindowsCommonActions @WindowsCommon => new WindowsCommonActions(this);
+
+    // WindowsModal
+    private readonly InputActionMap m_WindowsModal;
+    private List<IWindowsModalActions> m_WindowsModalActionsCallbackInterfaces = new List<IWindowsModalActions>();
+    private readonly InputAction m_WindowsModal_Dialogui;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "WindowsModal".
+    /// </summary>
+    public struct WindowsModalActions
+    {
+        private @InputPlayerAction m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public WindowsModalActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "WindowsModal/Dialogui".
+        /// </summary>
+        public InputAction @Dialogui => m_Wrapper.m_WindowsModal_Dialogui;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_WindowsModal; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="WindowsModalActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(WindowsModalActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="WindowsModalActions" />
+        public void AddCallbacks(IWindowsModalActions instance)
+        {
+            if (instance == null || m_Wrapper.m_WindowsModalActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_WindowsModalActionsCallbackInterfaces.Add(instance);
+            @Dialogui.started += instance.OnDialogui;
+            @Dialogui.performed += instance.OnDialogui;
+            @Dialogui.canceled += instance.OnDialogui;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="WindowsModalActions" />
+        private void UnregisterCallbacks(IWindowsModalActions instance)
+        {
+            @Dialogui.started -= instance.OnDialogui;
+            @Dialogui.performed -= instance.OnDialogui;
+            @Dialogui.canceled -= instance.OnDialogui;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="WindowsModalActions.UnregisterCallbacks(IWindowsModalActions)" />.
+        /// </summary>
+        /// <seealso cref="WindowsModalActions.UnregisterCallbacks(IWindowsModalActions)" />
+        public void RemoveCallbacks(IWindowsModalActions instance)
+        {
+            if (m_Wrapper.m_WindowsModalActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="WindowsModalActions.AddCallbacks(IWindowsModalActions)" />
+        /// <seealso cref="WindowsModalActions.RemoveCallbacks(IWindowsModalActions)" />
+        /// <seealso cref="WindowsModalActions.UnregisterCallbacks(IWindowsModalActions)" />
+        public void SetCallbacks(IWindowsModalActions instance)
+        {
+            foreach (var item in m_Wrapper.m_WindowsModalActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_WindowsModalActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="WindowsModalActions" /> instance referencing this action map.
+    /// </summary>
+    public WindowsModalActions @WindowsModal => new WindowsModalActions(this);
+
+    // EscapeMap
+    private readonly InputActionMap m_EscapeMap;
+    private List<IEscapeMapActions> m_EscapeMapActionsCallbackInterfaces = new List<IEscapeMapActions>();
+    private readonly InputAction m_EscapeMap_Escape;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "EscapeMap".
+    /// </summary>
+    public struct EscapeMapActions
+    {
+        private @InputPlayerAction m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public EscapeMapActions(@InputPlayerAction wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "EscapeMap/Escape".
+        /// </summary>
+        public InputAction @Escape => m_Wrapper.m_EscapeMap_Escape;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_EscapeMap; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="EscapeMapActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(EscapeMapActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="EscapeMapActions" />
+        public void AddCallbacks(IEscapeMapActions instance)
+        {
+            if (instance == null || m_Wrapper.m_EscapeMapActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_EscapeMapActionsCallbackInterfaces.Add(instance);
+            @Escape.started += instance.OnEscape;
+            @Escape.performed += instance.OnEscape;
+            @Escape.canceled += instance.OnEscape;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="EscapeMapActions" />
+        private void UnregisterCallbacks(IEscapeMapActions instance)
+        {
+            @Escape.started -= instance.OnEscape;
+            @Escape.performed -= instance.OnEscape;
+            @Escape.canceled -= instance.OnEscape;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="EscapeMapActions.UnregisterCallbacks(IEscapeMapActions)" />.
+        /// </summary>
+        /// <seealso cref="EscapeMapActions.UnregisterCallbacks(IEscapeMapActions)" />
+        public void RemoveCallbacks(IEscapeMapActions instance)
+        {
+            if (m_Wrapper.m_EscapeMapActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="EscapeMapActions.AddCallbacks(IEscapeMapActions)" />
+        /// <seealso cref="EscapeMapActions.RemoveCallbacks(IEscapeMapActions)" />
+        /// <seealso cref="EscapeMapActions.UnregisterCallbacks(IEscapeMapActions)" />
+        public void SetCallbacks(IEscapeMapActions instance)
+        {
+            foreach (var item in m_Wrapper.m_EscapeMapActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_EscapeMapActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="EscapeMapActions" /> instance referencing this action map.
+    /// </summary>
+    public EscapeMapActions @EscapeMap => new EscapeMapActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "PlayerTransform" which allows adding and removing callbacks.
     /// </summary>
@@ -554,5 +1312,93 @@ public partial class @InputPlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRotationCamera(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "PlayerInteractive" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="PlayerInteractiveActions.AddCallbacks(IPlayerInteractiveActions)" />
+    /// <seealso cref="PlayerInteractiveActions.RemoveCallbacks(IPlayerInteractiveActions)" />
+    public interface IPlayerInteractiveActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Inspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CancelInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCancelInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RotateInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRotateInspect(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ZoomInspect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnZoomInspect(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "WindowsCommon" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="WindowsCommonActions.AddCallbacks(IWindowsCommonActions)" />
+    /// <seealso cref="WindowsCommonActions.RemoveCallbacks(IWindowsCommonActions)" />
+    public interface IWindowsCommonActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Inventory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventory(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Notebook" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNotebook(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "WindowsModal" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="WindowsModalActions.AddCallbacks(IWindowsModalActions)" />
+    /// <seealso cref="WindowsModalActions.RemoveCallbacks(IWindowsModalActions)" />
+    public interface IWindowsModalActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Dialogui" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDialogui(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "EscapeMap" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="EscapeMapActions.AddCallbacks(IEscapeMapActions)" />
+    /// <seealso cref="EscapeMapActions.RemoveCallbacks(IEscapeMapActions)" />
+    public interface IEscapeMapActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Escape" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEscape(InputAction.CallbackContext context);
     }
 }

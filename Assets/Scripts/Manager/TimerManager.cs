@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [DefaultExecutionOrder(-1)]
-public class Timer : MonoBehaviour
+public class TimerManager : MonoBehaviour
 {
     [SerializeField] private double _timeMinuts = 13;
     private double _timeGame;
@@ -13,7 +13,7 @@ public class Timer : MonoBehaviour
 
     public event Action TimeUp;
 
-    public static Timer Instance { get; private set; }
+    public static TimerManager Instance { get; private set; }
     private void Awake()
     {
         _timeGame = 60 * _timeMinuts;

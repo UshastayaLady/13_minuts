@@ -12,15 +12,13 @@ public class RotationCamera : MonoBehaviour
     private float _inputDiraction;
     private float _angleRotation;
 
-    private void Awake()
+    private void Start()
     {
-        _inputRotation = new InputPlayerAction();
+        _inputRotation = InputManagerTransformPlayer.Instance.Actions;
     }
-
 
     private void OnEnable()
     {        
-        _inputRotation.Enable();
         transform.localRotation = Quaternion.Euler(0, 0, 0);
     }
 
@@ -32,18 +30,12 @@ public class RotationCamera : MonoBehaviour
     private void Rotation()
     {
         _inputDiraction = _inputRotation.PlayerTransform.RotationCamera.ReadValue<float>();
-        _angleRotation += _inputDiraction * MouseManager.Instance.GetSensitivity();
+
+        var action = _inputRotation.PlayerTransform.RotationCamera;
+
+        _angleRotation += _inputDiraction * MouseManager.Instance.GetSensitivity(action);
 
         _angleRotation = Mathf.Clamp(_angleRotation, _minAngleRotation, _maxAngleRotation);
         transform.localRotation = Quaternion.Euler(_angleRotation, 0, 0);
-    }
-
-    private void OnDisable()
-    {
-        _inputRotation.Disable();
-    }
-    private void OnDestroy()
-    {
-        _inputRotation.Dispose();
     }
 }

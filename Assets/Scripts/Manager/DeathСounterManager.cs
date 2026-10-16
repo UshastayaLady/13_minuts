@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class DeathСounter : MonoBehaviour
+public class DeathСounterManager : MonoBehaviour
 {
     private int _countDeath;
-    private Timer _timer;
-    public static DeathСounter Instance { get; private set; }
+    private TimerManager _timer;
+    public static DeathСounterManager Instance { get; private set; }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -33,7 +33,7 @@ public class DeathСounter : MonoBehaviour
     {
         UnbindTimer();
 
-        _timer = Timer.Instance;
+        _timer = TimerManager.Instance;
 
         if (_timer != null)
             _timer.TimeUp += GameEnd;
