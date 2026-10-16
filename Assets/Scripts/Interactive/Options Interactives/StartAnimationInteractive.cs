@@ -15,6 +15,9 @@ public class StartAnimationInteractive : Interactive
     [SerializeField] private bool _loop;
 
     private bool _isShowAnimation;
+
+    public override MouseVariant CursorVariant => MouseVariant.Interactive;
+
     protected override void StartInteractive()
     {
         if (_isShowAnimation)

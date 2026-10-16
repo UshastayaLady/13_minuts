@@ -7,6 +7,7 @@ public abstract class Interactive : MonoBehaviour, IInteractive
 
     protected InputPlayerAction _inputMouse;
 
+    public virtual MouseVariant CursorVariant => MouseVariant.Interactive;
     protected void Awake()
     {
         _inputMouse = new InputPlayerAction();

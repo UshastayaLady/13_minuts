@@ -5,6 +5,8 @@ public class StartInspectionObjectInteractive : Interactive
     //[Header("Oбъекта для просмотра")]   
     private InspectionObjectInteractive _gameInspectionObject;
 
+    public override MouseVariant CursorVariant => MouseVariant.Interactive;
+
     private void Start()
     {
         base.Start();

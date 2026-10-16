@@ -14,6 +14,11 @@ public class UIWindowsManager : MonoBehaviour
 
     public event Action StateChanged;
 
+    public bool IsAnyWindowOpen =>
+    _commonWindow != null ||
+    _modalWindow != null ||
+    _overlayWindow != null;
+
     public void HandleWindowInput(UIWindow window)
     {
         if (_isTransitioning ||

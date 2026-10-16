@@ -31,7 +31,6 @@ public class InspectionObjectInteractive : MonoBehaviour
     private void OnEnable()
     {
         _inputMouse.PlayerInteractive.Enable();
-        InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
 
         _pointForViewObject = Camera.main.transform.position + Camera.main.transform.forward * _distanseForViewObject;
 
@@ -42,6 +41,9 @@ public class InspectionObjectInteractive : MonoBehaviour
 
         //_isInspecting = true;
         transform.position = _pointForViewObject;
+
+        MouseManager.Instance.SetFreeCursor(true);
+
         Debug.Log("Я осматриваю объект");
     }
 
@@ -67,8 +69,6 @@ public class InspectionObjectInteractive : MonoBehaviour
             transform.SetPositionAndRotation(_originalPosition, _originalRotation);
 
             //_isInspecting = false;
-
-            InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
 
             _gameWorldObject.gameObject.SetActive(true);
             this.gameObject.SetActive(false);
@@ -104,6 +104,9 @@ public class InspectionObjectInteractive : MonoBehaviour
     }
     private void OnDisable()
     {
+        if (MouseManager.Instance != null)
+            MouseManager.Instance.SetFreeCursor(false);
+
         _inputMouse.PlayerInteractive.Disable();
     }
 
