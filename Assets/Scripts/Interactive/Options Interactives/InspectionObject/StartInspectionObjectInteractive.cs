@@ -7,6 +7,7 @@ public class StartInspectionObjectInteractive : Interactive
 
     private void Start()
     {
+        base.Start();
         _gameInspectionObject = transform.parent.GetComponentInChildren<InspectionObjectInteractive>(true);
         if (_gameInspectionObject == null)
             Debug.Log($"Ошибка! На объекте {this.gameObject.name} нет ссылки. У родителя должны быть два объекта: для мира и для осмотра с двумя разными скриптами");

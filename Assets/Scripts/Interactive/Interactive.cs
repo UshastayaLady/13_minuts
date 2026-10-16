@@ -10,6 +10,10 @@ public abstract class Interactive : MonoBehaviour, IInteractive
     protected void Awake()
     {
         _inputMouse = new InputPlayerAction();
+    }
+
+    protected void Start()
+    {
         SettingsOutline();
     }
 
