@@ -3,31 +3,37 @@ using UnityEngine;
 
 public class UIWindowsManager : MonoBehaviour
 {
-    [Header("Панель поверх остальных окон")]
-    [SerializeField] private GameObject _escapePanel;
-
     private UIWindow _commonWindow;
     private UIWindow _modalWindow;
+    private UIWindow _overlayWindow;
 
-    public bool IsEscapeOpen =>
-        _escapePanel != null && _escapePanel.activeSelf;
+    private bool _isTransitioning;
 
     public bool IsModalOpen => _modalWindow != null;
+    public bool IsOverlayOpen => _overlayWindow != null;
 
-    // Следующий компонент будет по этому событию обновлять карты ввода
     public event Action StateChanged;
 
-    private void Awake()
-    {
-        if (_escapePanel != null)
-            _escapePanel.SetActive(false);
-    }
-
-    // Вызывается при нажатии кнопки конкретного окна
     public void HandleWindowInput(UIWindow window)
     {
-        if (window == null || !window.IsConfigured || IsEscapeOpen)
+        if (_isTransitioning ||
+            window == null ||
+            !window.IsConfigured)
+        {
             return;
+        }
+
+        // Под верхним окном остальные кнопки окон не работают.
+        // Само верхнее окно может обработать свою кнопку.
+        if (IsOverlayOpen && window != _overlayWindow)
+            return;
+
+        if (IsModalOpen &&
+            window.Group != WindowGroup.Overlay &&
+            window != _modalWindow)
+        {
+            return;
+        }
 
         WindowInputRequest request = window.GetInputRequest();
 
@@ -38,30 +44,54 @@ public class UIWindowsManager : MonoBehaviour
                 break;
 
             case WindowInputRequest.Close:
-                TryClose(window, WindowCloseReason.RepeatedInput);
+                TryClose(
+                    window,
+                    WindowCloseReason.RepeatedInput);
                 break;
         }
     }
 
-    // Можно вызывать и из других скриптов
     public bool TryOpen(UIWindow window)
     {
-        if (window == null || !window.IsConfigured)
+        if (_isTransitioning ||
+            window == null ||
+            !window.IsConfigured ||
+            window.IsOpen)
+        {
+            return false;
+        }
+
+        // Если верхнее окно уже открыто,
+        // новое окно открыть нельзя даже через код.
+        if (IsOverlayOpen)
             return false;
 
-        if (IsEscapeOpen || IsModalOpen)
+        // Верхнее окно разрешено открывать поверх модального.
+        if (window.Group == WindowGroup.Overlay)
+        {
+            RunTransition(() =>
+            {
+                _overlayWindow = window;
+                window.Show();
+            });
+
+            return true;
+        }
+
+        if (IsModalOpen)
             return false;
 
-        if (window.IsOpen)
-            return false;
+        switch (window.Group)
+        {
+            case WindowGroup.Common:
+                return OpenCommon(window);
 
-        if (window.Group == WindowGroup.Common)
-            return OpenCommon(window);
+            case WindowGroup.Modal:
+                return OpenModal(window);
 
-        if (window.Group == WindowGroup.Modal)
-            return OpenModal(window);
-
-        return false;
+            default:
+                return false;
+        }
     }
 
     private bool OpenCommon(UIWindow window)
@@ -69,18 +99,22 @@ public class UIWindowsManager : MonoBehaviour
         UIWindow previous = _commonWindow;
 
         if (previous != null &&
-            !previous.CanClose(WindowCloseReason.GroupReplacement))
+            !previous.CanClose(
+                WindowCloseReason.GroupReplacement))
         {
             return false;
         }
 
-        // Сначала сохраняем новое состояние менеджера
-        _commonWindow = window;
+        RunTransition(() =>
+        {
+            _commonWindow = window;
 
-        previous?.Hide();
-        window.Show();
+            if (previous != null)
+                previous.Hide();
 
-        StateChanged?.Invoke();
+            window.Show();
+        });
+
         return true;
     }
 
@@ -88,14 +122,19 @@ public class UIWindowsManager : MonoBehaviour
     {
         UIWindow previous = _commonWindow;
 
-        _commonWindow = null;
-        _modalWindow = window;
+        RunTransition(() =>
+        {
+            _commonWindow = null;
+            _modalWindow = window;
 
-        // Модальная группа имеет приоритет над обычной
-        previous?.Hide();
-        window.Show();
+            // Модальное окно по правилам системы
+            // принудительно закрывает обычное.
+            if (previous != null)
+                previous.Hide();
 
-        StateChanged?.Invoke();
+            window.Show();
+        });
+
         return true;
     }
 
@@ -103,31 +142,36 @@ public class UIWindowsManager : MonoBehaviour
         UIWindow window,
         WindowCloseReason reason)
     {
-        if (window == null)
+        if (_isTransitioning || window == null)
             return false;
 
         bool isCommon = _commonWindow == window;
         bool isModal = _modalWindow == window;
+        bool isOverlay = _overlayWindow == window;
 
-        if (!isCommon && !isModal)
+        if (!isCommon && !isModal && !isOverlay)
             return false;
 
         if (!window.CanClose(reason))
             return false;
 
-        if (isCommon)
-            _commonWindow = null;
+        RunTransition(() =>
+        {
+            if (isCommon)
+                _commonWindow = null;
 
-        if (isModal)
-            _modalWindow = null;
+            if (isModal)
+                _modalWindow = null;
 
-        window.Hide();
+            if (isOverlay)
+                _overlayWindow = null;
 
-        StateChanged?.Invoke();
+            window.Hide();
+        });
+
         return true;
     }
 
-    // Вызывает система диалога, анимации и тп
     public bool Complete(UIWindow window)
     {
         return TryClose(
@@ -135,23 +179,19 @@ public class UIWindowsManager : MonoBehaviour
             WindowCloseReason.ExternalCompletion);
     }
 
-    public void OpenEscape()
+    private void RunTransition(Action transition)
     {
-        if (_escapePanel == null || IsEscapeOpen)
-            return;
+        _isTransitioning = true;
 
-        _escapePanel.SetActive(true);
+        try
+        {
+            transition();
+        }
+        finally
+        {
+            _isTransitioning = false;
 
-        StateChanged?.Invoke();
-    }
-
-    public void CloseEscape()
-    {
-        if (!IsEscapeOpen)
-            return;
-
-        _escapePanel.SetActive(false);
-
-        StateChanged?.Invoke();
+            StateChanged?.Invoke();
+        }
     }
 }

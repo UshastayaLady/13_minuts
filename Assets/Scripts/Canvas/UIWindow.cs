@@ -4,7 +4,8 @@ using UnityEngine.Events;
 public enum WindowGroup
 {
     Common,
-    Modal
+    Modal,
+    Overlay
 }
 
 public class UIWindow : MonoBehaviour

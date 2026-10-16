@@ -27,8 +27,7 @@ public class UIWindowsInput : MonoBehaviour
     [Header("Кнопки окон")]
     [SerializeField] private WindowBinding[] _bindings;
 
-    private readonly List<RuntimeBinding> _runtimeBindings =
-        new List<RuntimeBinding>();
+    private readonly List<RuntimeBinding> _runtimeBindings = new List<RuntimeBinding>();
 
     private InputPlayerAction _actions;
     private bool _initialized;
@@ -97,10 +96,7 @@ public class UIWindowsInput : MonoBehaviour
                 continue;
             }
 
-            InputActionMap expectedMap =
-                binding.Window.Group == WindowGroup.Common
-                    ? _actions.WindowsCommon.Get()
-                    : _actions.WindowsModal.Get();
+            InputActionMap expectedMap = GetMap(binding.Window.Group);
 
             if (action.actionMap != expectedMap)
             {
@@ -141,23 +137,15 @@ public class UIWindowsInput : MonoBehaviour
         foreach (RuntimeBinding binding in _runtimeBindings)
             binding.Action.performed += binding.Handler;
 
-        _actions.EscapeMap.Escape.performed += OnEscapePerformed;
-
         _windowsManager.StateChanged += UpdateActionMaps;
 
         UpdateActionMaps();
     }
 
-    private void OnEscapePerformed(
-        InputAction.CallbackContext context)
-    {
-        _windowsManager.OpenEscape();
-    }
-
     private void UpdateActionMaps()
     {
         bool canOpenWindows =
-            !_windowsManager.IsEscapeOpen &&
+            !_windowsManager.IsOverlayOpen &&
             !_windowsManager.IsModalOpen;
 
         if (canOpenWindows)
@@ -171,7 +159,30 @@ public class UIWindowsInput : MonoBehaviour
             _actions.WindowsModal.Disable();
         }
 
+        // Карта верхнего окна доступна всегда:
+        // и для открытия, и для повторного закрытия.
         _actions.EscapeMap.Enable();
+    }
+
+    private InputActionMap GetMap(WindowGroup group)
+    {
+        switch (group)
+        {
+            case WindowGroup.Common:
+                return _actions.WindowsCommon.Get();
+
+            case WindowGroup.Modal:
+                return _actions.WindowsModal.Get();
+
+            case WindowGroup.Overlay:
+                return _actions.EscapeMap.Get();
+
+            default:
+                throw new ArgumentOutOfRangeException(
+                    nameof(group),
+                    group,
+                    "Неизвестная группа окна.");
+        }
     }
 
     private void OnDisable()
@@ -183,8 +194,6 @@ public class UIWindowsInput : MonoBehaviour
 
         foreach (RuntimeBinding binding in _runtimeBindings)
             binding.Action.performed -= binding.Handler;
-
-        _actions.EscapeMap.Escape.performed -= OnEscapePerformed;
 
         if (_windowsManager != null)
             _windowsManager.StateChanged -= UpdateActionMaps;

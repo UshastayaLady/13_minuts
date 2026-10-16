@@ -11,5 +11,5 @@ public class ItemDetailsView : MonoBehaviour
     {
         _image.sprite = item.Icon;
         _description.text = item.Description;
-    }
+    }    
 }

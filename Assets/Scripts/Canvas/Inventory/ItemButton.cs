@@ -16,6 +16,7 @@ public class ItemButton : MonoBehaviour
     private void Awake()
     {
         _button = GetComponent<Button>();
+        _checkMark.gameObject.SetActive(false);
     }
     private void OnEnable()
     {

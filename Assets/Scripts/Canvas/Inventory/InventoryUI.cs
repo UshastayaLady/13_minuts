@@ -6,17 +6,31 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private ItemButton _itemButtonPrefab;
     [SerializeField] private Transform _buttonsParent;
     [SerializeField] private ItemDetailsView _detailsView;
-    
+    [SerializeField] private ItemForInventory _startViewItemsNull;
+
     private List<ItemButton> _buttons;
+    private bool _started;
 
     private void Awake()
     {
         _buttons = new List<ItemButton>();
     }
+    private void Start()
+    {
+        _started = true;
+        UpdateInventory();
+        if (_startViewItemsNull != null)
+            _detailsView.Show(_startViewItemsNull);
+    }
 
     private void OnEnable()
     {
-        UpdateInventory();
+        if (_started)
+        {
+            UpdateInventory();
+            if(_startViewItemsNull != null)
+                _detailsView.Show(_startViewItemsNull);
+        }                
     }
 
     private void UpdateInventory()

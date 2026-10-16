@@ -268,6 +268,7 @@ MonoBehaviour:
   _itemButtonPrefab: {fileID: 6736450605320060217, guid: a1d9f2b9f5046c445a2c0bd20b17eb5d, type: 3}
   _buttonsParent: {fileID: 7972434968614268226}
   _detailsView: {fileID: 6689201750961044041}
+  _startViewItemsNull: {fileID: 11400000, guid: 10547c7e54f2a594faca9dc7de9791dd, type: 2}
 --- !u!114 &6689201750961044041
 MonoBehaviour:
   m_ObjectHideFlags: 0

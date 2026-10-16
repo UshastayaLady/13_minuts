@@ -16,18 +16,20 @@ public class InputManagerTransformPlayer : MonoBehaviour
 
         Instance = this;
         Actions = new InputPlayerAction();
-    }  
+    }
 
     private void OnEnable()
     {
-        if (Instance == this)
-            Actions.Enable();
+        if (Instance != this)
+            return;
+
+        Actions.PlayerTransform.Enable();
     }
 
     private void OnDisable()
     {
         if (Instance == this)
-            Actions.Disable();
+            Actions.PlayerTransform.Disable();
     }
 
     private void OnDestroy()
