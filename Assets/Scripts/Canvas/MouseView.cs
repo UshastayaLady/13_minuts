@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class MouseView : MonoBehaviour
 {
-    [SerializeField] private Texture2D _cursorUsual;
     [SerializeField] private Texture2D _cursorPoint;
     [SerializeField] private Texture2D _cursorInteractive;
     [SerializeField] private Texture2D _cursorDialogue;
@@ -65,22 +64,24 @@ public class MouseView : MonoBehaviour
             MouseVariant.Dialogie => _cursorDialogue,
             MouseVariant.Interactive => _cursorInteractive,
             MouseVariant.TakeObject => _cursorTakeObject,
-            _ => _cursorUsual
+            _ => null
         };
 
         ChangeViewCursor(texture);
     }
 
-    public void ChangeViewCursor(Texture2D texture)
+    private void ChangeViewCursor(Texture2D texture)
     {
-        _currentTexture = texture != null ? texture
-            : (_isFree ? _cursorUsual : _cursorPoint);
+        _currentTexture = texture != null
+            ? texture
+            : (_isFree ? null : _cursorPoint);
 
         ApplyCursor();
     }
 
+
     public void ChangeViewCursorOnUsual()
     {
-        ChangeViewCursor(_isFree ? _cursorUsual : _cursorPoint);
+        ChangeViewCursor(_isFree ? null : _cursorPoint);
     }
 }

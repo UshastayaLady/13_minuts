@@ -1601,7 +1601,8 @@ MonoBehaviour:
   _mouseZoomSensitivity: 0.1
   _gamepadSensitivity: 120
   _gamepadZoomSensitivity: 1
-  _checkDistance: 2
+  _checkDistance: 3
+  _windowsManager: {fileID: 631066299}
 --- !u!4 &1529436694
 Transform:
   m_ObjectHideFlags: 0
