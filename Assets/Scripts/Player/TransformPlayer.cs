@@ -14,14 +14,14 @@ public class TransformPlayer : MonoBehaviour
     private float _angleRotation;
 
     void Awake()
-    {
-        _inputMove = new InputPlayerAction();
+    {        
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
     }
-    private void OnEnable()
-    {        
-        _inputMove.Enable();
+
+    private void Start()
+    {
+        _inputMove = InputManagerTransformPlayer.Instance.Actions;
     }
     private void Update()
     {
@@ -48,20 +48,10 @@ public class TransformPlayer : MonoBehaviour
 
     private void Rotation()
     {
-        _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity();
+        var action = _inputMove.PlayerTransform.RotationCapsul;
+        _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity(action);
         transform.localRotation = Quaternion.Euler(0, _angleRotation, 0);
 
-    }
-
-    private void OnDisable()
-    {
-        _inputMove.Disable();
-    }
-    private void OnDestroy()
-    {
-        _inputMove.Dispose();
-    }
-
-    
+    }   
     
 }

@@ -1,0 +1,25 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameOverManager : MonoBehaviour
+{
+    private TimerManager timer;
+    private void OnEnable()
+    {
+        timer = TimerManager.Instance;
+        timer.TimeUp += GameEnd;
+    }
+    private void GameEnd()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private void OnDisable()
+    {
+        if (!ReferenceEquals(timer, null))
+            timer.TimeUp -= GameEnd;
+
+        timer = null;
+    }
+
+}
