@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[RequireComponent (typeof(UIWindowsInput))]
 public class UIWindowsManager : MonoBehaviour
 {
     private UIWindow _commonWindow;
