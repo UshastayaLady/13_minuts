@@ -10,6 +10,8 @@ public class UIWindowsManager : MonoBehaviour
 
     private bool _isTransitioning;
 
+    public static UIWindowsManager Instance { get; private set; }
+
     public bool IsModalOpen => _modalWindow != null;
     public bool IsOverlayOpen => _overlayWindow != null;
 
@@ -19,6 +21,17 @@ public class UIWindowsManager : MonoBehaviour
     _commonWindow != null ||
     _modalWindow != null ||
     _overlayWindow != null;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     public void HandleWindowInput(UIWindow window)
     {
@@ -199,5 +212,11 @@ public class UIWindowsManager : MonoBehaviour
 
             StateChanged?.Invoke();
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

@@ -21,9 +21,6 @@ public class UIWindowsInput : MonoBehaviour
         public Action<InputAction.CallbackContext> Handler;
     }
 
-    [Header("Менеджер")]
-    [SerializeField] private UIWindowsManager _windowsManager;
-
     [Header("Кнопки окон")]
     [SerializeField] private WindowBinding[] _bindings;
 
@@ -33,14 +30,24 @@ public class UIWindowsInput : MonoBehaviour
     private bool _initialized;
     private bool _subscribed;
 
+    public static UIWindowsInput Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
     private void Start()
     {
-        if (_windowsManager == null ||
-            InputManagerTransformPlayer.Instance == null)
+        if (UIWindowsManager.Instance == null || InputManagerTransformPlayer.Instance == null)
         {
-            Debug.LogError(
-                "Не назначен менеджер окон или отсутствует менеджер ввода.",
-                this);
+            Debug.LogError("Не назначен отсутствует менеджер ввода или на сцене нет UIWindowsManager", this);
 
             enabled = false;
             return;
@@ -122,7 +129,7 @@ public class UIWindowsInput : MonoBehaviour
             {
                 Action = action,
                 Handler = context =>
-                    _windowsManager.HandleWindowInput(window)
+                    UIWindowsManager.Instance.HandleWindowInput(window)
             });
         }
     }
@@ -137,7 +144,7 @@ public class UIWindowsInput : MonoBehaviour
         foreach (RuntimeBinding binding in _runtimeBindings)
             binding.Action.performed += binding.Handler;
 
-        _windowsManager.StateChanged += UpdateActionMaps;
+        UIWindowsManager.Instance.StateChanged += UpdateActionMaps;
 
         UpdateActionMaps();
     }
@@ -145,8 +152,8 @@ public class UIWindowsInput : MonoBehaviour
     private void UpdateActionMaps()
     {
         bool canOpenWindows =
-            !_windowsManager.IsOverlayOpen &&
-            !_windowsManager.IsModalOpen;
+            !UIWindowsManager.Instance.IsOverlayOpen &&
+            !UIWindowsManager.Instance.IsModalOpen;
 
         if (canOpenWindows)
         {
@@ -185,6 +192,12 @@ public class UIWindowsInput : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
     private void OnDisable()
     {
         if (!_subscribed)
@@ -195,8 +208,8 @@ public class UIWindowsInput : MonoBehaviour
         foreach (RuntimeBinding binding in _runtimeBindings)
             binding.Action.performed -= binding.Handler;
 
-        if (_windowsManager != null)
-            _windowsManager.StateChanged -= UpdateActionMaps;
+        if (UIWindowsManager.Instance != null)
+            UIWindowsManager.Instance.StateChanged -= UpdateActionMaps;
 
         _actions.WindowsCommon.Disable();
         _actions.WindowsModal.Disable();
