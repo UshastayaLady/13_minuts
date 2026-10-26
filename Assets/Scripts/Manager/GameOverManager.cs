@@ -22,4 +22,9 @@ public class GameOverManager : MonoBehaviour
         timer = null;
     }
 
+    public void KillPlayer()
+    {
+        GameEnd();
+    }
+
 }
