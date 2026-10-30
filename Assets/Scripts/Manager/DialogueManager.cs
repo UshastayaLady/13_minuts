@@ -54,10 +54,10 @@ public class DialogueManager : MonoBehaviour
         switch (answer.Action)
         {
             case DialogueEndAction.ContinueDialogue:
-                
-                if (_currentDialogue.TryGetNode(
-                        answer.ToNode, out Node nextNode))
+
+                if (_currentDialogue.TryGetNode(answer.ToNode, out Node nextNode))
                 {
+                    ExecuteAnswerEvents(answer);
                     ShowNode(nextNode);
                 }
                 else
@@ -67,7 +67,8 @@ public class DialogueManager : MonoBehaviour
                 break;
 
             case DialogueEndAction.Finish:
-                FinishDialogue();
+                if (FinishDialogue())
+                    ExecuteAnswerEvents(answer);
                 break;
 
             case DialogueEndAction.FinishAndSetNext:
@@ -78,6 +79,7 @@ public class DialogueManager : MonoBehaviour
                     if (FinishDialogue())
                     {
                         NextDialogueRequested?.Invoke(npcId, nextDialogueId);
+                        ExecuteAnswerEvents(answer);
                     }
 
                     break;
@@ -126,12 +128,48 @@ public class DialogueManager : MonoBehaviour
         if (answer == null)
             return false;
 
-        if (answer.RequiredItem == null)
+        if (answer.RequiredItem != null && (InventoryManager.Instance == null || !InventoryManager.Instance.FindFromIventory(answer.RequiredItem)))
+            return false;
+
+        if (answer.RequiredEvent == null)
             return true;
 
-        return InventoryManager.Instance != null &&
-               InventoryManager.Instance.FindFromIventory(
-                   answer.RequiredItem);
+        var diary = DiaryPastEvents.Instance;
+
+        if (diary == null)
+            return false;
+
+        switch (answer.EventCheckScope)
+        {
+            case EventCheckScope.CurrentLoop:
+                return diary.TryGetStatus(answer.RequiredEvent, out var status) && status == IventPastEventStatus.Completed;
+
+            case EventCheckScope.EverCompleted:
+                return diary.WasEverCompleted(answer.RequiredEvent);
+
+            default:
+                return false;
+        }
+    }
+
+    private bool ExecuteAnswerEvents(Answer answer)
+    {
+        foreach (var action in answer.Events)
+        {
+            if (action == null)
+            {
+                Debug.LogError("В ответе не назначено действие.", this);
+                return false;
+            }
+
+            if (!action.Execute())
+            {
+                Debug.LogWarning($"Не удалось выполнить действие {action.name}.", action);
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public bool StartDialogue(Dialogue dialogue)

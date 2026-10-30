@@ -14,9 +14,7 @@ public class DialogueEntry
     public string Address => _address;
 }
 
-[CreateAssetMenu(
-    fileName = "DialogueDatabase",
-    menuName = "Game/Dialogue Database")]
+[CreateAssetMenu(fileName = "DialogueDatabase", menuName = "Game/Dialogue/Database Dialogue")]
 public class DatabaseDialogue : ScriptableObject
 {
     [SerializeField] private List<DialogueEntry> _entries = new();
