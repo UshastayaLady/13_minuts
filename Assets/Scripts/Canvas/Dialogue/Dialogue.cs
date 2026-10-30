@@ -1,6 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum EventCheckScope
+{
+    CurrentLoop,
+    EverCompleted
+}
+
 public enum DialogueEndAction
 {
     ContinueDialogue,  // Перейти к следующему ноду
@@ -12,20 +18,24 @@ public enum DialogueEndAction
 public class Answer
 {
     [Tooltip("Если есть условие, то пропиши его название из журнала действий, иначе оставляй пустым => условие не нужно")]
-    [SerializeField] private string _requiredActionId;
+    [SerializeField] private ItemPastEvent _requiredEvent;
+    [SerializeField] private EventCheckScope _eventCheckScope;
+
     [Tooltip("Предмет, необходимый для появления ответа. Пусто — не требуется.")]
     [SerializeField] private ItemForInventory _requiredItem;
+
     [SerializeField, TextArea] private string _text;
+
     [Header("Пока поле DialogueEvent оставляй пустым, так как он не реализован!")]
-    [SerializeReference] private List<EventDialogue> _events = new(); //SerializeReference - сохраняет конкретных наследников    
+    [SerializeField] private List<RealityAction> _events = new();  
     [SerializeField] private DialogueEndAction _action;
     [SerializeField] private string _nextDialogueId;
     [SerializeField] private int _toNode;
 
-    public string RequiredActionId => _requiredActionId;
+    public ItemPastEvent RequiredEvent => _requiredEvent;    public EventCheckScope EventCheckScope => _eventCheckScope;
     public ItemForInventory RequiredItem => _requiredItem;
     public string Text => _text;    
-    public IReadOnlyList<EventDialogue> Events => _events;
+    public IReadOnlyList<RealityAction> Events => _events;
     public DialogueEndAction Action => _action;
     public string NextDialogueId => _nextDialogueId;
     public int ToNode => _toNode;
@@ -45,7 +55,7 @@ public class Node
 
 
 
-[CreateAssetMenu(fileName = "Dialogue", menuName = "Game/Dialogue")]
+[CreateAssetMenu(fileName = "Dialogue", menuName = "Game/Dialogue/Dialogue")]
 public class Dialogue : ScriptableObject
 {
     [Tooltip("Ключ диалога должен быть уникальным в пределах одного NPC.")]
