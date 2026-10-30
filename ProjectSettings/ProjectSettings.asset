@@ -851,8 +851,8 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: 13_minuts
-  metroPackageVersion: 
+  metroPackageName: 13minuts
+  metroPackageVersion: 1.0.0.0
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
@@ -860,7 +860,7 @@ PlayerSettings:
   metroCertificateNotAfter: 0000000000000000
   metroApplicationDescription: 13_minuts
   wsaImages: {}
-  metroTileShortName: 
+  metroTileShortName: 13_minuts
   metroTileShowName: 0
   metroMediumTileShowName: 0
   metroLargeTileShowName: 0
