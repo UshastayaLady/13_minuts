@@ -27,8 +27,7 @@ public class NpcDialogue : MonoBehaviour
         if (string.IsNullOrWhiteSpace(dialogueId))
         {
             Debug.LogError(
-                $"NPC {_npcId}: не задан ключ диалога.",
-                this);
+                $"NPC {_npcId}: не задан ключ диалога.", this);
 
             return false;
         }
