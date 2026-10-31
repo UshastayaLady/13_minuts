@@ -13,58 +13,20 @@ MonoBehaviour:
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   _npcId: 0
-  _npsName: "\u0422\u0435\u0441\u0442"
+  _npsName: "\u041F\u0443\u0433\u0430\u0447"
   _dialogueId: "\u0422\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0434\u0438\u0430\u043B\u043E\u0433"
   _nodes:
   - _idNode: 0
-    _npsText: "\u042D\u0442\u043E \u0441\u0442\u0430\u0440\u0442\u043E\u0432\u044B\u0439
-      \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u043D\u043E\u0434 0."
+    _npsText: "\u0411\u0443\u0443\u0443\u0443\u0443\u0443\u0443\u0443\u0443\u0443\u0443\u0443!
+      \u0418\u0441\u043F\u0443\u0433\u0430\u043B\u0441\u044F! \u041D\u0435 \u0431\u043E\u0439\u0441\u044F.
+      \u0421 \u043F\u0440\u0430\u0437\u0434\u043D\u0438\u043A\u043E\u043C! "
     _answers:
-    - _requiredActionId: 
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
       _requiredItem: {fileID: 0}
-      _text: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043D\u0430 1 \u043D\u043E\u0434"
-      _events: []
-      _action: 0
-      _nextDialogueId: 
-      _toNode: 1
-  - _idNode: 1
-    _npsText: "\u042D\u0442\u043E \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439
-      \u043D\u043E\u0434 1."
-    _answers:
-    - _requiredActionId: 
-      _requiredItem: {fileID: 0}
-      _text: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043D\u0430 0 \u043D\u043E\u0434"
-      _events: []
-      _action: 0
-      _nextDialogueId: 
-      _toNode: 0
-    - _requiredActionId: 
-      _requiredItem: {fileID: 0}
-      _text: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043D\u0430 2 \u043D\u043E\u0434"
-      _events: []
-      _action: 0
-      _nextDialogueId: 
-      _toNode: 2
-  - _idNode: 2
-    _npsText: "\u042D\u0442\u043E \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439
-      \u043D\u043E\u0434 2."
-    _answers:
-    - _requiredActionId: 
-      _requiredItem: {fileID: 0}
-      _text: "\u0417\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u044C \u0434\u0438\u0430\u043B\u043E\u0433"
+      _text: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E..."
       _events: []
       _action: 1
       _nextDialogueId: 
       _toNode: 0
-    - _requiredActionId: 
-      _requiredItem: {fileID: 11400000, guid: 4f7c3972a0dab5844a1341a14cbf9cb2, type: 2}
-      _text: "\u0417\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u044C \u0434\u0438\u0430\u043B\u043E\u0433
-        \u043F\u043E\u043B\u043D\u043E\u0441\u0442\u044C\u044E"
-      _events: []
-      _action: 2
-      _nextDialogueId: 
-      _toNode: 0
   _startNodeId: 0
-  references:
-    version: 2
-    RefIds: []
