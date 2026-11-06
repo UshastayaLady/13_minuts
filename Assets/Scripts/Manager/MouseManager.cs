@@ -25,6 +25,8 @@ public class MouseManager : MonoBehaviour
 
     [SerializeField] private UIWindowsManager _windowsManager;
 
+    private const string SensitivitySaveKey = "Settings.MouseSensitivity";
+
     private MouseView _mouseView;
     private IInteractive _currentInteractive;
     private bool _isFreeCursor;
@@ -32,8 +34,8 @@ public class MouseManager : MonoBehaviour
     private bool _interactiveNeedsCursor;
 
     public static MouseManager Instance { get; private set; }
-
-
+    public float MouseSensitivity => _mouseSensitivity;
+        
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -43,6 +45,8 @@ public class MouseManager : MonoBehaviour
         }
 
         Instance = this;
+
+        _mouseSensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(SensitivitySaveKey, _mouseSensitivity), 0.01f, 0.5f);
 
         Cursor.lockState = CursorLockMode.Locked;
 
@@ -183,6 +187,12 @@ public class MouseManager : MonoBehaviour
     {
         _interactiveNeedsCursor = isFree;
         UpdateCursorMode();
+    }
+    public void SetMouseSensitivity(float sensitivity)
+    {
+        _mouseSensitivity = Mathf.Clamp(sensitivity, 0.01f, 0.5f);
+
+        PlayerPrefs.SetFloat(SensitivitySaveKey, _mouseSensitivity);
     }
 
     private void UpdateCursorMode()
