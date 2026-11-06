@@ -28,10 +28,10 @@ public class AnswerButtonDialogue : MonoBehaviour
         _button.onClick.RemoveListener(OnClick);
     }
 
-    public void Initialize(Answer answer)
+    public void Initialize(Answer answer, string translatedText)
     {
         _answer = answer;
-        _text.text = answer.Text;
+        _text.text = translatedText;
     }
 
     private void OnClick()
