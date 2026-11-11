@@ -15,7 +15,6 @@ public class MouseManager : MonoBehaviour
     [SerializeField] private float _mouseSensitivity = 0.1f;
     [SerializeField, Min(0f)] private float _mouseZoomSensitivity = 0.1f;
     
-
     [Header("Чувствительность геймпада")]
     [SerializeField, Min(0f)] private float _gamepadSensitivity = 120f;
     [SerializeField, Min(0f)] private float _gamepadZoomSensitivity = 1f;

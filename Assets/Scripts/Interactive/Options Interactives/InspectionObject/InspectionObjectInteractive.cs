@@ -5,6 +5,9 @@ public class InspectionObjectInteractive : MonoBehaviour
     [Header("Камера для просмотра объекта")]
     [SerializeField] private Camera _inspectionCamera;
 
+    [Header("Интерфейс осмотра")]
+    [SerializeField] private GameObject _inspectionUI;
+
     [Header("Дистанция для просмотра объекта")]
     [SerializeField] private float _distanseForViewObject;
     [SerializeField] private float _minDistanseForZoom;
@@ -51,6 +54,9 @@ public class InspectionObjectInteractive : MonoBehaviour
         transform.position = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
 
         MouseManager.Instance.BeginInspection(_inspectionCamera, transform);
+
+        if (_inspectionUI != null)
+            _inspectionUI.SetActive(true);
     }
 
     private void Update()
@@ -114,6 +120,9 @@ public class InspectionObjectInteractive : MonoBehaviour
     {
         if (MouseManager.Instance != null)
             MouseManager.Instance.EndInspection(transform);
+
+        if (_inspectionUI != null)
+            _inspectionUI.SetActive(false);
 
         _inputMouse.PlayerInteractive.Disable();
     }
