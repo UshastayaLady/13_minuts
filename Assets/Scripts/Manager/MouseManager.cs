@@ -33,6 +33,10 @@ public class MouseManager : MonoBehaviour
     private bool _restorePlayerMovement;
     private bool _interactiveNeedsCursor;
 
+    private Camera _inspectionCamera;
+    private Transform _inspectionRoot;
+    private bool _isInspecting;
+
     public static MouseManager Instance { get; private set; }
     public float MouseSensitivity => _mouseSensitivity;
         
@@ -86,18 +90,40 @@ public class MouseManager : MonoBehaviour
 
     private void CheckObject()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Camera rayCamera = _isInspecting ? _inspectionCamera : Camera.main;
 
-        RaycastHit hit;
+        if (rayCamera == null || Mouse.current == null || (_isInspecting && _inspectionRoot == null))
+        {
+            WorkWithInteractive(null);
+            return;
+        }
 
+        Ray ray = rayCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        float distance = _isInspecting ? rayCamera.farClipPlane : _checkDistance;
         IInteractive nextInteractive = null;
 
-        if (Physics.Raycast(ray, out hit, _checkDistance))
+        if (Physics.Raycast(ray, out RaycastHit hit, distance))
         {
-            hit.collider.gameObject.TryGetComponent<IInteractive>(out nextInteractive);
-            if (nextInteractive is Behaviour behaviour && !behaviour.isActiveAndEnabled)
+            Transform hitTransform = hit.collider.transform;
+            bool allowed = !_isInspecting || hitTransform == _inspectionRoot || hitTransform.IsChildOf(_inspectionRoot);
+
+            if (allowed)
             {
-                nextInteractive = null;
+                Transform current = hitTransform;
+
+                while (current != null)
+                {
+                    if (current.TryGetComponent<IInteractive>(out var interactive) && interactive is Behaviour behaviour && behaviour.isActiveAndEnabled)
+                    {
+                        nextInteractive = interactive;
+                        break;
+                    }
+
+                    if (_isInspecting && current == _inspectionRoot)
+                        break;
+
+                    current = current.parent;
+                }
             }
         }
 
@@ -193,6 +219,32 @@ public class MouseManager : MonoBehaviour
         _mouseSensitivity = Mathf.Clamp(sensitivity, 0.01f, 0.5f);
 
         PlayerPrefs.SetFloat(SensitivitySaveKey, _mouseSensitivity);
+    }
+
+    public void BeginInspection(Camera inspectionCamera, Transform inspectionRoot)
+    {
+        HideCurrentInterative();
+
+        _inspectionCamera = inspectionCamera;
+        _inspectionRoot = inspectionRoot;
+        _isInspecting = true;
+
+        SetFreeCursor(true);
+    }
+
+    public void EndInspection(Transform inspectionRoot)
+    {
+        // Закрыть режим может только предмет, который сейчас осматриваем
+        if (!_isInspecting || _inspectionRoot != inspectionRoot)
+            return;
+
+        HideCurrentInterative();
+
+        _isInspecting = false;
+        _inspectionCamera = null;
+        _inspectionRoot = null;
+
+        SetFreeCursor(false);
     }
 
     private void UpdateCursorMode()

@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class InspectionObjectInteractive : MonoBehaviour
 {
+    [Header("Камера для просмотра объекта")]
+    [SerializeField] private Camera _inspectionCamera;
+
     [Header("Дистанция для просмотра объекта")]
     [SerializeField] private float _distanseForViewObject;
     [SerializeField] private float _minDistanseForZoom;
@@ -30,21 +33,24 @@ public class InspectionObjectInteractive : MonoBehaviour
 
     private void OnEnable()
     {
+        if (_inspectionCamera == null)
+        {
+            Debug.LogError("Не назначена камера осмотра!", this);
+            return;
+        }
+
         _inputMouse.PlayerInteractive.Enable();
-
-        _pointForViewObject = Camera.main.transform.position + Camera.main.transform.forward * _distanseForViewObject;
-
-        _currentInspectDistance = Mathf.Clamp(_distanseForViewObject, _minDistanseForZoom, _maxDistanseForZoom);
-
+                
         _originalPosition = transform.position;
         _originalRotation = transform.rotation;
+                
+        _currentInspectDistance = Mathf.Clamp(_distanseForViewObject, _minDistanseForZoom, _maxDistanseForZoom);
 
-        //_isInspecting = true;
-        transform.position = _pointForViewObject;
+        Transform cameraTransform = _inspectionCamera.transform;
 
-        MouseManager.Instance.SetFreeCursor(true);
+        transform.position = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
 
-        Debug.Log("Я осматриваю объект");
+        MouseManager.Instance.BeginInspection(_inspectionCamera, transform);
     }
 
     private void Update()
@@ -92,20 +98,22 @@ public class InspectionObjectInteractive : MonoBehaviour
 
     private void ZoomObject()
     {
-        if (_inputMouse.PlayerInteractive.Inspect.inProgress)
-        {
-            var action = _inputMouse.PlayerInteractive.ZoomInspect;
-            float input = action.ReadValue<float>();
+        if (_inspectionCamera == null)
+            return;
 
-            _currentInspectDistance = Mathf.Clamp(_currentInspectDistance - input * MouseManager.Instance.GetZoomSensitivity(action), _minDistanseForZoom, _maxDistanseForZoom);
+        var action = _inputMouse.PlayerInteractive.ZoomInspect;
+        float input = action.ReadValue<float>();
 
-            transform.position = Camera.main.transform.position + Camera.main.transform.forward * _currentInspectDistance;
-        }
+        _currentInspectDistance = Mathf.Clamp(_currentInspectDistance + input * MouseManager.Instance.GetZoomSensitivity(action), _minDistanseForZoom, _maxDistanseForZoom);
+
+        Transform cameraTransform = _inspectionCamera.transform;
+
+        transform.position = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
     }
     private void OnDisable()
     {
         if (MouseManager.Instance != null)
-            MouseManager.Instance.SetFreeCursor(false);
+            MouseManager.Instance.EndInspection(transform);
 
         _inputMouse.PlayerInteractive.Disable();
     }
