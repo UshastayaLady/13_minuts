@@ -2137,26 +2137,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1990710782}
     m_Modifications:
-    - target: {fileID: 2430382702173956995, guid: f4017caec8d1a084ba84728b87679747, type: 3}
-      propertyPath: m_StaticShadowCaster
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3128752109143665246, guid: f4017caec8d1a084ba84728b87679747, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3128752109143665246, guid: f4017caec8d1a084ba84728b87679747, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3128752109143665246, guid: f4017caec8d1a084ba84728b87679747, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -6.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 3128752109143665246, guid: f4017caec8d1a084ba84728b87679747, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6135320447223087772, guid: f4017caec8d1a084ba84728b87679747, type: 3}
       propertyPath: m_Name
       value: prf_main_zone
