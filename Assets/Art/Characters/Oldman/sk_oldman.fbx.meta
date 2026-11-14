@@ -3,7 +3,22 @@ guid: 9c04021ecf6a74e4a98c2921ccf76295
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Body
+    second: {fileID: 2100000, guid: fef48ce7b423934458da49eaa121aa49, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cloth
+    second: {fileID: 2100000, guid: 2cd53a52eeb2f4e41a744db0382050da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hair
+    second: {fileID: 2100000, guid: 480d05ae5e108df4dab8c84cc3a51b67, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
