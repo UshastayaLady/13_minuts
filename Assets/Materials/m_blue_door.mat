@@ -104,7 +104,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BrushStrength: 0.12
+    - _BrushStrength: 0.084
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
@@ -142,7 +142,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BrushTiling: {r: 1, g: 0.1, b: 0, a: 0}
+    - _BrushTiling: {r: 1, g: 1, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -150,7 +150,7 @@ Material:
     - _LightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
     - _PaintInk: {r: 0.13725491, g: 0.17254902, b: 0.18823531, a: 1}
     - _PaintLight: {r: 0.34020114, g: 0.48313454, b: 0.5188679, a: 1}
-    - _PaintLightDir: {r: -1.18, g: 0.8, b: -1.35, a: 0}
+    - _PaintLightDir: {r: -1.32, g: 0.8, b: -1.49, a: 0}
     - _PaintLightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
     - _PaintMid: {r: 0.19793521, g: 0.27878642, b: 0.3018868, a: 1}
     - _PaintShadow: {r: 0.07058824, g: 0.098039225, b: 0.1254902, a: 1}
