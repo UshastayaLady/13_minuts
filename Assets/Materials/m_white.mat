@@ -122,7 +122,7 @@ Material:
     - _LightThreshold: 0.45
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _PaintDirVariation: -0.024
+    - _PaintDirVariation: -0.57
     - _PaintVariation: 0.661
     - _Parallax: 0.005
     - _QueueControl: 0
