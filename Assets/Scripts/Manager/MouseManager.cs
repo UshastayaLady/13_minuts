@@ -23,6 +23,7 @@ public class MouseManager : MonoBehaviour
     [SerializeField] private float _checkDistance;
 
     [SerializeField] private UIWindowsManager _windowsManager;
+    [SerializeField] private HintView _hintView;
 
     private const string SensitivitySaveKey = "Settings.MouseSensitivity";
 
@@ -138,9 +139,22 @@ public class MouseManager : MonoBehaviour
 
             if (_mouseView != null && _currentInteractive != null)
             {
-                _mouseView.ChangeViewCursor(
-                    _currentInteractive.CursorVariant);
+                _mouseView.ChangeViewCursor(_currentInteractive.CursorVariant);
             }
+        }
+
+        if (_hintView != null)
+        {
+            ObjectHint hint = null;
+
+            if (_currentInteractive is Behaviour target &&
+                target != null &&
+                target.isActiveAndEnabled)
+            {
+                hint = target.GetComponentInParent<ObjectHint>();
+            }
+
+            _hintView.Show(hint != null && hint.isActiveAndEnabled ? hint.Icon : null);
         }
 
         _currentInteractive?.ShowInteractive();
@@ -149,6 +163,9 @@ public class MouseManager : MonoBehaviour
 
     private void HideCurrentInterative()
     {
+        if (_hintView != null)
+            _hintView.Hide();
+
         //Проверяем, что Unity-объект ещё не уничтожен
         if (_currentInteractive is UnityEngine.Object previous && previous != null)
         {
