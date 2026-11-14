@@ -47,30 +47,32 @@ public class MouseSensitivitySlider : MonoBehaviour
     {
         MouseManager manager = MouseManager.Instance;
 
-        _slider.interactable = manager != null;
+        float sensitivity = manager != null ? manager.MouseSensitivity : PlayerPrefs.GetFloat("Settings.MouseSensitivity", BaseSensitivity);
 
-        if (manager == null)
-            return;
+        sensitivity = Mathf.Clamp(sensitivity, 0.01f, 0.5f);
 
-        float sliderValue =
-            manager.MouseSensitivity / BaseSensitivity;
-
-        _slider.SetValueWithoutNotify(sliderValue);
+        _slider.interactable = true;
+        _slider.SetValueWithoutNotify(sensitivity / BaseSensitivity);
 
         UpdateValueText(_slider.value);
     }
 
     private void OnValueChanged(float value)
     {
+        float sensitivity = Mathf.Clamp(value * BaseSensitivity, 0.01f, 0.5f);
+
         MouseManager manager = MouseManager.Instance;
 
-        if (manager == null)
-            return;
-
-        manager.SetMouseSensitivity(value * BaseSensitivity);
+        if (manager != null)
+        {
+            manager.SetMouseSensitivity(sensitivity);
+        }
+        else
+        {
+            PlayerPrefs.SetFloat("Settings.MouseSensitivity", sensitivity);
+        }
 
         _hasChanges = true;
-
         UpdateValueText(value);
     }
 
