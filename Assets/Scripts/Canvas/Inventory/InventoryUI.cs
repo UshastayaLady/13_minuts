@@ -8,68 +8,99 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private ItemDetailsView _detailsView;
     [SerializeField] private ItemForInventory _startViewItemsNull;
 
-    private List<ItemButton> _buttons;
+    private readonly List<ItemButton> _buttons =
+        new List<ItemButton>();
+
+    private readonly Dictionary<ItemButton, ItemForInventory> _items =
+        new Dictionary<ItemButton, ItemForInventory>();
+
     private bool _started;
 
-    private void Awake()
-    {
-        _buttons = new List<ItemButton>();
-    }
     private void Start()
     {
         _started = true;
         UpdateInventory();
-        if (_startViewItemsNull != null)
-            _detailsView.Show(_startViewItemsNull);
     }
 
     private void OnEnable()
     {
         if (_started)
-        {
             UpdateInventory();
-            if(_startViewItemsNull != null)
-                _detailsView.Show(_startViewItemsNull);
-        }                
     }
 
     private void UpdateInventory()
     {
-        foreach (var button in _buttons)
+        foreach (ItemButton button in _buttons)
         {
-            DisableButton(button);
+            button.SetSelected(false);
+            button.gameObject.SetActive(false);
         }
 
-        foreach (var item in InventoryManager.Instance.GetInventory())
+        _items.Clear();
+
+        ItemButton firstButton = null;
+
+        foreach (ItemForInventory item
+                 in InventoryManager.Instance.GetInventory())
         {
-            CreateButton(item);
+            if (item == null)
+                continue;
+
+            ItemButton button = CreateButton(item);
+
+            if (firstButton == null)
+                firstButton = button;
         }
+
+        if (firstButton != null)
+            SelectButton(firstButton);
+        else
+            _detailsView.Show(_startViewItemsNull);
     }
 
-    private void CreateButton(ItemForInventory item)
+    private ItemButton CreateButton(ItemForInventory item)
     {
-        foreach (var button in _buttons)
+        foreach (ItemButton button in _buttons)
         {
-            if (button.gameObject.activeSelf == false)
+            if (!button.gameObject.activeSelf)
             {
                 button.Initialize(item);
+                _items[button] = item;
                 button.gameObject.SetActive(true);
-                return;
+
+                return button;
             }
         }
-        ItemButton itemButton = Instantiate(_itemButtonPrefab, _buttonsParent);
-        itemButton.Initialize(item);
-        _buttons.Add(itemButton);
-        itemButton.Selected += OnItemSelected;
+
+        ItemButton newButton = Instantiate(
+            _itemButtonPrefab,
+            _buttonsParent);
+
+        newButton.Initialize(item);
+
+        _buttons.Add(newButton);
+        _items[newButton] = item;
+
+        // Запоминаем именно кнопку: даже если одинаковых
+        // предметов несколько, галочка будет только у одной.
+        newButton.Selected += _ => SelectButton(newButton);
+
+        newButton.gameObject.SetActive(true);
+
+        return newButton;
     }
 
-    private void DisableButton(ItemButton button)
+    private void SelectButton(ItemButton selectedButton)
     {
-        button.gameObject.SetActive(false);
-    }
+        if (!_items.TryGetValue(
+                selectedButton, out ItemForInventory item))
+        {
+            return;
+        }
 
-    private void OnItemSelected(ItemForInventory item)
-    {
+        foreach (ItemButton button in _buttons)
+            button.SetSelected(button == selectedButton);
+
         _detailsView.Show(item);
     }
 }

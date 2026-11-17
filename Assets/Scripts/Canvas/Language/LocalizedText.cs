@@ -1,4 +1,4 @@
-using TMPro;
+п»їusing TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(TMP_Text))]
@@ -8,6 +8,7 @@ public class LocalizedText : MonoBehaviour
     [SerializeField] private LocalizationTable _table;
     [SerializeField] private string _key;
 
+    private readonly LocalizationBinding _localization = new LocalizationBinding();
     private TMP_Text _text;
 
     public string Key => _key;
@@ -20,8 +21,12 @@ public class LocalizedText : MonoBehaviour
 
     private void OnEnable()
     {
-        LocalizationManager.LanguageChanged += Refresh;
-        Refresh();
+        _localization.Connect(Refresh);
+    }
+
+    private void OnDisable()
+    {
+        _localization.Disconnect();
     }
 
     public void SetKey(string key)
@@ -30,12 +35,10 @@ public class LocalizedText : MonoBehaviour
         Refresh();
     }
 
-    // Назначает таблицу и ключ одновременно
     public void SetSource(LocalizationTable table, string key)
     {
         _table = table;
         _key = key;
-
         Refresh();
     }
 
@@ -44,29 +47,6 @@ public class LocalizedText : MonoBehaviour
         if (_text == null)
             _text = GetComponent<TMP_Text>();
 
-        if (string.IsNullOrWhiteSpace(_key))
-        {
-            _text.text = string.Empty;
-            return;
-        }
-
-        if (_table == null)
-        {
-            _text.text = $"[{_key}]";
-            return;
-        }
-
-        LocalizationManager manager = LocalizationManager.Instance;
-
-        GameLanguage language = manager != null
-            ? manager.CurrentLanguage
-            : GameLanguage.Russian;
-
-        _text.text = _table.GetText(_key, language);
-    }
-
-    private void OnDisable()
-    {
-        LocalizationManager.LanguageChanged -= Refresh;
+        _text.text = _localization.Service.GetText(_table, _key);
     }
 }

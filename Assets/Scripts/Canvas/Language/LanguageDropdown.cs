@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -13,31 +13,31 @@ public class LanguageDropdown : MonoBehaviour
         public string DisplayName;
     }
 
-    [SerializeField]
-    private List<LanguageOption> _languages = new List<LanguageOption>
+    [SerializeField] private List<LanguageOption> _languages = new List<LanguageOption>
     {
-        new LanguageOption
-        {
-            Language = GameLanguage.Russian,
-            DisplayName = "Русский"
-        },
-        new LanguageOption
-        {
-            Language = GameLanguage.English,
-            DisplayName = "English"
-        }
+        new LanguageOption { Language = GameLanguage.Russian, DisplayName = "Р СѓСЃСЃРєРёР№" },
+        new LanguageOption { Language = GameLanguage.English, DisplayName = "English" }
     };
 
+    private readonly LocalizationBinding _localization = new LocalizationBinding();
+    private readonly List<GameLanguage> _availableLanguages = new List<GameLanguage>();
     private TMP_Dropdown _dropdown;
 
     private void Awake()
     {
         _dropdown = GetComponent<TMP_Dropdown>();
-
         var options = new List<string>();
+        if (_languages != null)
+        {
+            foreach (LanguageOption option in _languages)
+            {
+                if (option == null || !Enum.IsDefined(typeof(GameLanguage), option.Language) || _availableLanguages.Contains(option.Language))
+                    continue;
 
-        foreach (LanguageOption option in _languages)
-            options.Add(option.DisplayName);
+                _availableLanguages.Add(option.Language);
+                options.Add(string.IsNullOrWhiteSpace(option.DisplayName) ? option.Language.ToString() : option.DisplayName);
+            }
+        }
 
         _dropdown.ClearOptions();
         _dropdown.AddOptions(options);
@@ -46,47 +46,34 @@ public class LanguageDropdown : MonoBehaviour
     private void OnEnable()
     {
         _dropdown.onValueChanged.AddListener(OnLanguageSelected);
-        LocalizationManager.LanguageChanged += Refresh;
-
-        Refresh();
+        _localization.Connect(Refresh);
     }
 
     private void OnDisable()
     {
         _dropdown.onValueChanged.RemoveListener(OnLanguageSelected);
-        LocalizationManager.LanguageChanged -= Refresh;
+        _localization.Disconnect();
     }
 
     private void OnLanguageSelected(int index)
     {
-        if (index < 0 || index >= _languages.Count)
-            return;
-
-        LocalizationManager manager = LocalizationManager.Instance;
-
-        if (manager == null)
-            return;
-
-        manager.SetLanguage(_languages[index].Language);
+        if (index >= 0 && index < _availableLanguages.Count)
+            _localization.Service.SetLanguage(_availableLanguages[index]);
     }
 
     private void Refresh()
     {
-        LocalizationManager manager = LocalizationManager.Instance;
-
-        _dropdown.interactable =
-            manager != null && _languages.Count > 0;
-
-        if (manager == null)
-            return;
-
-        int index = _languages.FindIndex(
-            option => option.Language == manager.CurrentLanguage);
-
+        int index = _availableLanguages.IndexOf(_localization.Service.CurrentLanguage);
+        _dropdown.interactable = _availableLanguages.Count > 0;
         if (index < 0)
-            return;
+        {
+            // Keep the selected value valid even if the Inspector list omits the saved language.
+            index = _availableLanguages.Count;
+            _availableLanguages.Add(_localization.Service.CurrentLanguage);
+            _dropdown.AddOptions(new List<string> { _localization.Service.CurrentLanguage.ToString() });
+            _dropdown.interactable = true;
+        }
 
-        // Обновляем отображение без повторного переключения языка.
         _dropdown.SetValueWithoutNotify(index);
         _dropdown.RefreshShownValue();
     }
