@@ -16,3 +16,9 @@ MonoBehaviour:
   - _npcId: 1
     _dialogueId: 1
     _address: ScriptableObjects/Dialogue/AllDialogues/Police#1
+  - _npcId: 2
+    _dialogueId: 2
+    _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#1
+  - _npcId: 3
+    _dialogueId: 3
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#1

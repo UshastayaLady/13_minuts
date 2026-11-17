@@ -1617,6 +1617,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ch_sister
       objectReference: {fileID: 0}
+    - target: {fileID: 300002530741770427, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4188893501329208922, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
       propertyPath: m_Height
       value: 2
@@ -1686,6 +1690,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 300002530741770427, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1105941857}
+    - targetCorrespondingSourceObject: {fileID: 300002530741770427, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1105941862}
   m_SourcePrefab: {fileID: 100100000, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
 --- !u!4 &321669988 stripped
 Transform:
@@ -1808,7 +1815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   _npcId: 2
-  _currentDialogueId: "\u0412\u0442\u043E\u0440\u043E\u0439 \u0434\u0438\u0430\u043B\u043E\u0433"
+  _currentDialogueId: 2
   _interactive: {fileID: 348061954}
 --- !u!1 &357789023
 GameObject:
@@ -3823,11 +3830,15 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1135916640}
     m_Modifications:
     - target: {fileID: 4477250093513608973, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
       propertyPath: m_Name
       value: ch_wife
+      objectReference: {fileID: 0}
+    - target: {fileID: 4477250093513608973, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8587722189084073158, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3835,7 +3846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8587722189084073158, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0000004172325
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8587722189084073158, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3882,6 +3893,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4477250093513608973, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1274883256}
+    - targetCorrespondingSourceObject: {fileID: 4477250093513608973, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1274883262}
   m_SourcePrefab: {fileID: 100100000, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
 --- !u!1 &832763593
 GameObject:
@@ -4355,7 +4369,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1400.4194
+      value: 1401.2693
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.y
@@ -4363,7 +4377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 700.2097
+      value: 700.63464
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -8768,6 +8782,19 @@ MonoBehaviour:
   _npcId: 3
   _currentDialogueId: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u0430 \u0441 \u0441\u0435\u0439\u0444\u043E\u043C"
   _interactive: {fileID: 1105941857}
+--- !u!114 &1105941862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105941854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb154d7afeb8fc143a71d522434a2090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealityTarget
+  _id: 4
 --- !u!1 &1110728296
 GameObject:
   m_ObjectHideFlags: 0
@@ -9040,6 +9067,7 @@ Transform:
   - {fileID: 776637887}
   - {fileID: 348061951}
   - {fileID: 321669988}
+  - {fileID: 1274883261}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1141115459
@@ -9983,7 +10011,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1256647508
 Transform:
   m_ObjectHideFlags: 0
@@ -10249,9 +10277,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c132bdb0ef42546ad917fc5ee17eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
-  _npcId: 4
-  _currentDialogueId: "\u041E\u0442\u0432\u0430\u043B\u0438"
-  _interactive: {fileID: 0}
+  _npcId: 3
+  _currentDialogueId: 3
+  _interactive: {fileID: 1274883256}
+--- !u!4 &1274883261 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8587722189084073158, guid: 61b8a2cf416166942aa3fd70e657f697, type: 3}
+  m_PrefabInstance: {fileID: 832283034}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1274883262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274883252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb154d7afeb8fc143a71d522434a2090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealityTarget
+  _id: 3
 --- !u!1 &1368579972
 GameObject:
   m_ObjectHideFlags: 0
@@ -16979,4 +17025,3 @@ SceneRoots:
   - {fileID: 1711270098}
   - {fileID: 1538712579}
   - {fileID: 1141115459}
-  - {fileID: 832283034}
