@@ -1,12 +1,6 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
-
-public enum GameLanguage
-{
-    Russian = 0,
-    English = 1
-}
 
 [CreateAssetMenu(fileName = "LocalizationTable", menuName = "UI/LocalizationTable/Table")]
 public class LocalizationTable : ScriptableObject
@@ -15,9 +9,7 @@ public class LocalizationTable : ScriptableObject
     private class Translation
     {
         public GameLanguage Language;
-
-        [TextArea(2, 6)]
-        public string Text;
+        [TextArea(2, 6)] public string Text;
     }
 
     [Serializable]
@@ -29,104 +21,98 @@ public class LocalizationTable : ScriptableObject
 
     [SerializeField] private List<Entry> _entries = new List<Entry>();
 
-    private Dictionary<string, Entry> _lookup;
+    private Dictionary<string, Dictionary<GameLanguage, string>> _lookup;
 
     private void OnEnable()
     {
         _lookup = null;
     }
 
-    private string FindTranslation(Entry entry, GameLanguage language)
+    public bool TryGetText(string key, GameLanguage language, out string text)
     {
-        if (entry.Translations == null)
-            return null;
-
-        foreach (Translation translation in entry.Translations)
-        {
-            if (translation == null)
-                continue;
-
-            if (translation.Language == language
-                && !string.IsNullOrWhiteSpace(translation.Text))
-            {
-                return translation.Text;
-            }
-        }
-
-        return null;
-    }
-
-    private void BuildLookup()
-    {
-        _lookup = new Dictionary<string, Entry>(StringComparer.Ordinal);
-
-        foreach (Entry entry in _entries)
-        {
-            if (entry == null || string.IsNullOrWhiteSpace(entry.Key))
-                continue;
-
-            if (_lookup.ContainsKey(entry.Key))
-            {
-                Debug.LogWarning($"Повторяющийся ключ локализации: {entry.Key}", this);
-
-                continue;
-            }
-
-            _lookup.Add(entry.Key, entry);
-        }
-    }
-    public string GetText(string key, GameLanguage language)
-    {
+        text = null;
         if (string.IsNullOrWhiteSpace(key))
-            return string.Empty;
+            return false;
 
         if (_lookup == null)
             BuildLookup();
 
-        if (!_lookup.TryGetValue(key, out Entry entry))
-            return $"[{key}]";
-
-        string translation = FindTranslation(entry, language);
-
-        // Если нужного перевода нет, используем русский.
-        if (string.IsNullOrWhiteSpace(translation)
-            && language != GameLanguage.Russian)
-        {
-            translation = FindTranslation(entry, GameLanguage.Russian);
-        }
-
-        return string.IsNullOrWhiteSpace(translation)
-            ? $"[{key}]"
-            : translation;
+        return _lookup.TryGetValue(key, out var translations) && translations.TryGetValue(language, out text) && !string.IsNullOrWhiteSpace(text);
     }
 
-    #if UNITY_EDITOR
-    private void OnValidate()
+    private void BuildLookup()
     {
-        _lookup = null;
+        _lookup = new Dictionary<string, Dictionary<GameLanguage, string>>(StringComparer.Ordinal);
+        if (_entries == null)
+            return;
 
         foreach (Entry entry in _entries)
         {
-            if (entry == null || entry.Translations == null)
+            if (entry == null || string.IsNullOrWhiteSpace(entry.Key) || _lookup.ContainsKey(entry.Key))
                 continue;
 
-            var usedLanguages = new HashSet<GameLanguage>();
+            var translations = new Dictionary<GameLanguage, string>();
+            _lookup.Add(entry.Key, translations);
+            if (entry.Translations == null)
+                continue;
 
             foreach (Translation translation in entry.Translations)
             {
-                if (translation == null)
+                if (translation == null || !Enum.IsDefined(typeof(GameLanguage), translation.Language) || string.IsNullOrWhiteSpace(translation.Text) || translations.ContainsKey(translation.Language))
                     continue;
 
-                if (!usedLanguages.Add(translation.Language))
-                {
-                    Debug.LogError(
-                        $"Ключ '{entry.Key}': язык " +
-                        $"'{translation.Language}' указан несколько раз. " +
-                        "Оставь только один перевод для этого языка.",
-                        this);
-                }
+                translations.Add(translation.Language, translation.Text);
             }
         }
     }
-    #endif
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        _lookup = null;
+        ValidateEntries();
+    }
+
+    [ContextMenu("Validate translations")]
+    private void ValidateEntries()
+    {
+        if (_entries == null)
+            return;
+
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Entry entry in _entries)
+        {
+            if (entry == null || string.IsNullOrWhiteSpace(entry.Key))
+            {
+                Debug.LogError("Localization table contains an empty key.", this);
+                continue;
+            }
+
+            if (!keys.Add(entry.Key))
+                Debug.LogError($"Duplicate localization key: {entry.Key}", this);
+
+            var languages = new HashSet<GameLanguage>();
+            if (entry.Translations != null)
+            {
+                foreach (Translation translation in entry.Translations)
+                {
+                    if (translation == null)
+                        continue;
+                    if (!Enum.IsDefined(typeof(GameLanguage), translation.Language))
+                        Debug.LogError($"Key '{entry.Key}' has an invalid language.", this);
+                    if (!languages.Add(translation.Language))
+                        Debug.LogError($"Key '{entry.Key}' repeats language '{translation.Language}'.", this);
+                    if (string.IsNullOrWhiteSpace(translation.Text))
+                        Debug.LogWarning($"Key '{entry.Key}' has an empty translation for '{translation.Language}'.", this);
+                }
+            }
+
+            foreach (GameLanguage language in Enum.GetValues(typeof(GameLanguage)))
+            {
+                if (!languages.Contains(language))
+                    Debug.LogWarning($"Key '{entry.Key}' is missing language '{language}'.", this);
+            }
+        }
+    }
+#endif
 }
