@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,17 +18,17 @@ public enum DialogueEndAction
 [Serializable]
 public class Answer
 {
-    [Tooltip("Событие, необходимое для появления ответа")]
+    [Tooltip("РЎРѕР±С‹С‚РёРµ, РЅРµРѕР±С…РѕРґРёРјРѕРµ РґР»СЏ РїРѕСЏРІР»РµРЅРёСЏ РѕС‚РІРµС‚Р°")]
     [SerializeField] private ItemPastEvent _requiredEvent;
     [SerializeField] private EventCheckScope _eventCheckScope;
 
-    [Tooltip("Предмет, необходимый для появления ответа")]
+    [Tooltip("РџСЂРµРґРјРµС‚, РЅРµРѕР±С…РѕРґРёРјС‹Р№ РґР»СЏ РїРѕСЏРІР»РµРЅРёСЏ РѕС‚РІРµС‚Р°")]
     [SerializeField] private ItemForInventory _requiredItem;
 
-    [Header("Ключ ответа в таблице диалога")]
+    [Header("РљР»СЋС‡ РѕС‚РІРµС‚Р° РІ С‚Р°Р±Р»РёС†Рµ РґРёР°Р»РѕРіР°")]
     [SerializeField] private string _textKey;
 
-    [Header("Действия после выбора")]
+    [Header("Р”РµР№СЃС‚РІРёСЏ РїРѕСЃР»Рµ РІС‹Р±РѕСЂР°")]
     [SerializeField] private List<RealityAction> _events = new();
     [SerializeField] private DialogueEndAction _action;
     [SerializeField] private string _nextDialogueId;
@@ -51,7 +51,7 @@ public class Node
 {
     [SerializeField] private int _idNode;
 
-    [Tooltip("Ключ реплики NPC в таблице диалога.")]
+    [Tooltip("РљР»СЋС‡ СЂРµРїР»РёРєРё NPC РІ С‚Р°Р±Р»РёС†Рµ РґРёР°Р»РѕРіР°.")]
     [SerializeField] private string _npsTextKey;
 
     [SerializeField] private List<Answer> _answers = new();
@@ -61,22 +61,20 @@ public class Node
     public IReadOnlyList<Answer> Answers => _answers;
 }
 
-[CreateAssetMenu(
-    fileName = "Dialogue",
-    menuName = "Game/Dialogue/Dialogue")]
+[CreateAssetMenu(fileName = "Dialogue", menuName = "Game/Dialogue/Dialogue")]
 public class Dialogue : ScriptableObject
 {
-    [Header("Идентификаторы")]
+    [Header("РРґРµРЅС‚РёС„РёРєР°С‚РѕСЂС‹")]
     [SerializeField] private int _npcId;
     [SerializeField] private string _dialogueId;
 
-    [Header("Локализация")]
+    [Header("Р›РѕРєР°Р»РёР·Р°С†РёСЏ")]
     [SerializeField] private LocalizationTable _localizationTable;
 
-    [Tooltip("Ключ имени NPC в таблице.")]
+    [Tooltip("РљР»СЋС‡ РёРјРµРЅРё NPC РІ С‚Р°Р±Р»РёС†Рµ.")]
     [SerializeField] private string _npsNameKey;
 
-    [Header("Узлы")]
+    [Header("РЈР·Р»С‹")]
     [SerializeField] private List<Node> _nodes = new();
     [SerializeField] private int _startNodeId;
 
@@ -87,23 +85,6 @@ public class Dialogue : ScriptableObject
     public LocalizationTable LocalizationTable => _localizationTable;
     public IReadOnlyList<Node> Nodes => _nodes;
     public int StartNodeId => _startNodeId;
-
-    public string GetLocalizedText(string key)
-    {
-        if (string.IsNullOrWhiteSpace(key))
-            return "[Не указан ключ]";
-
-        if (_localizationTable == null)
-            return $"[{key}]";
-
-        LocalizationManager manager = LocalizationManager.Instance;
-
-        GameLanguage language = manager != null
-            ? manager.CurrentLanguage
-            : GameLanguage.Russian;
-
-        return _localizationTable.GetText(key, language);
-    }
 
     public bool TryGetNode(int nodeId, out Node result)
     {
@@ -124,16 +105,16 @@ public class Dialogue : ScriptableObject
     private void OnValidate()
     {
         if (_npcId < 0)
-            Debug.LogError("NPC-ID не может быть отрицательным.", this);
+            Debug.LogError("NPC-ID РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рј.", this);
 
         if (string.IsNullOrWhiteSpace(_dialogueId))
-            Debug.LogError("Не указан идентификатор диалога.", this);
+            Debug.LogError("РќРµ СѓРєР°Р·Р°РЅ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РґРёР°Р»РѕРіР°.", this);
 
         if (_localizationTable == null)
-            Debug.LogError("Не назначена таблица переводов диалога.", this);
+            Debug.LogError("РќРµ РЅР°Р·РЅР°С‡РµРЅР° С‚Р°Р±Р»РёС†Р° РїРµСЂРµРІРѕРґРѕРІ РґРёР°Р»РѕРіР°.", this);
 
         if (string.IsNullOrWhiteSpace(_npsNameKey))
-            Debug.LogError("Не указан ключ имени NPC.", this);
+            Debug.LogError("РќРµ СѓРєР°Р·Р°РЅ РєР»СЋС‡ РёРјРµРЅРё NPC.", this);
 
         var nodeIds = new HashSet<int>();
 
@@ -141,37 +122,29 @@ public class Dialogue : ScriptableObject
         {
             if (node == null)
             {
-                Debug.LogError("В списке узлов есть пустой элемент.", this);
+                Debug.LogError("Р’ СЃРїРёСЃРєРµ СѓР·Р»РѕРІ РµСЃС‚СЊ РїСѓСЃС‚РѕР№ СЌР»РµРјРµРЅС‚.", this);
                 continue;
             }
 
             if (node.IdNode < 0)
             {
-                Debug.LogError(
-                    $"Отрицательный ID узла: {node.IdNode}.",
-                    this);
+                Debug.LogError($"РћС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Р№ ID СѓР·Р»Р°: {node.IdNode}.", this);
             }
 
             if (!nodeIds.Add(node.IdNode))
             {
-                Debug.LogError(
-                    $"Повторяющийся ID узла: {node.IdNode}.",
-                    this);
+                Debug.LogError($"РџРѕРІС‚РѕСЂСЏСЋС‰РёР№СЃСЏ ID СѓР·Р»Р°: {node.IdNode}.", this);
             }
 
             if (string.IsNullOrWhiteSpace(node.NpsTextKey))
             {
-                Debug.LogError(
-                    $"У узла {node.IdNode} не указан ключ реплики.",
-                    this);
+                Debug.LogError($"РЈ СѓР·Р»Р° {node.IdNode} РЅРµ СѓРєР°Р·Р°РЅ РєР»СЋС‡ СЂРµРїР»РёРєРё.", this);
             }
         }
 
         if (!nodeIds.Contains(_startNodeId))
         {
-            Debug.LogError(
-                $"Стартовый узел {_startNodeId} не найден.",
-                this);
+            Debug.LogError($"РЎС‚Р°СЂС‚РѕРІС‹Р№ СѓР·РµР» {_startNodeId} РЅРµ РЅР°Р№РґРµРЅ.", this);
         }
 
         foreach (Node node in _nodes)
@@ -183,34 +156,23 @@ public class Dialogue : ScriptableObject
             {
                 if (answer == null)
                 {
-                    Debug.LogError(
-                        $"В узле {node.IdNode} есть пустой ответ.",
-                        this);
+                    Debug.LogError($"Р’ СѓР·Р»Рµ {node.IdNode} РµСЃС‚СЊ РїСѓСЃС‚РѕР№ РѕС‚РІРµС‚.", this);
                     continue;
                 }
 
                 if (string.IsNullOrWhiteSpace(answer.TextKey))
                 {
-                    Debug.LogError(
-                        $"В узле {node.IdNode} не указан ключ ответа.",
-                        this);
+                    Debug.LogError($"Р’ СѓР·Р»Рµ {node.IdNode} РЅРµ СѓРєР°Р·Р°РЅ РєР»СЋС‡ РѕС‚РІРµС‚Р°.", this);
                 }
 
-                if (answer.Action == DialogueEndAction.ContinueDialogue &&
-                    !nodeIds.Contains(answer.ToNode))
+                if (answer.Action == DialogueEndAction.ContinueDialogue && !nodeIds.Contains(answer.ToNode))
                 {
-                    Debug.LogError(
-                        $"Ответ в узле {node.IdNode} ведёт " +
-                        $"к отсутствующему узлу {answer.ToNode}.",
-                        this);
+                    Debug.LogError($"РћС‚РІРµС‚ РІ СѓР·Р»Рµ {node.IdNode} РІРµРґС‘С‚ " + $"Рє РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‰РµРјСѓ СѓР·Р»Сѓ {answer.ToNode}.", this);
                 }
 
-                if (answer.Action == DialogueEndAction.FinishAndSetNext &&
-                    string.IsNullOrWhiteSpace(answer.NextDialogueId))
+                if (answer.Action == DialogueEndAction.FinishAndSetNext && string.IsNullOrWhiteSpace(answer.NextDialogueId))
                 {
-                    Debug.LogError(
-                        $"В узле {node.IdNode} не указан ID следующего диалога.",
-                        this);
+                    Debug.LogError($"Р’ СѓР·Р»Рµ {node.IdNode} РЅРµ СѓРєР°Р·Р°РЅ ID СЃР»РµРґСѓСЋС‰РµРіРѕ РґРёР°Р»РѕРіР°.", this);
                 }
             }
         }

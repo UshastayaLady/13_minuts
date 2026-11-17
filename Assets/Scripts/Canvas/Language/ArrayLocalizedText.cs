@@ -1,9 +1,9 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class MenuLocalization : MonoBehaviour
+public class ArrayLocalizedText : MonoBehaviour
 {
     [Serializable]
     private class Label
@@ -15,38 +15,29 @@ public class MenuLocalization : MonoBehaviour
     [SerializeField] private LocalizationTable _table;
     [SerializeField] private List<Label> _labels = new List<Label>();
 
+    private readonly LocalizationBinding _localization = new LocalizationBinding();
+
     private void OnEnable()
     {
-        LocalizationManager.LanguageChanged += Refresh;
-        Refresh();
+        _localization.Connect(Refresh);
     }
 
     private void OnDisable()
     {
-        LocalizationManager.LanguageChanged -= Refresh;
+        _localization.Disconnect();
     }
 
     public void Refresh()
     {
-        if (_table == null)
-        {
-            Debug.LogError("Не назначена таблица переводов меню.", this);
-
+        if (_labels == null)
             return;
-        }
-
-        LocalizationManager manager = LocalizationManager.Instance;
-
-        GameLanguage language = manager != null
-            ? manager.CurrentLanguage
-            : GameLanguage.Russian;
 
         foreach (Label label in _labels)
         {
             if (label == null || label.Text == null)
                 continue;
 
-            label.Text.text = _table.GetText(label.Key, language);
+            label.Text.text = _localization.Service.GetText(_table, label.Key);
         }
     }
 }
