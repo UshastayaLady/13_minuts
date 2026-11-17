@@ -93,8 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 1a91597b508d64b48b874039049bcba4, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 3f086a9de55c1b34ba7873aab15553d0, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -4267,30 +4267,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5106662344613581348, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7115874287635554960, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -4365,7 +4341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421091022330184287, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 492.6319
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 7421091022330184287, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4385,27 +4361,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 1400.4194
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 700.2097
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -264
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8803,8 +8779,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c132bdb0ef42546ad917fc5ee17eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
-  _npcId: 3
-  _currentDialogueId: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u0430 \u0441 \u0441\u0435\u0439\u0444\u043E\u043C"
+  _npcId: 4
+  _currentDialogueId: 4
   _interactive: {fileID: 1105941857}
 --- !u!114 &1105941862
 MonoBehaviour:
@@ -16967,7 +16943,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2127355424}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1

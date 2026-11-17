@@ -150,3 +150,7 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E. "
+  - Key: Sister#1_Name
+    Translations:
+    - Language: 0
+      Text: "\u0414\u043E\u0440\u043E\u0442\u0438 \u041B\u0443\u0447\u0430\u043D\u043E"

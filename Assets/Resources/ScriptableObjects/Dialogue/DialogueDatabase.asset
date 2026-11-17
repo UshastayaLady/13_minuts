@@ -22,3 +22,6 @@ MonoBehaviour:
   - _npcId: 3
     _dialogueId: 3
     _address: ScriptableObjects/Dialogue/AllDialogues/Wife#1
+  - _npcId: 4
+    _dialogueId: 4
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#1
