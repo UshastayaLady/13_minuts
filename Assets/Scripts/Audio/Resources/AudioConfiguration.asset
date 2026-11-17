@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1ac79cd15564bf4bb0618710273e42f, type: 3}
+  m_Name: AudioConfiguration
+  m_EditorClassIdentifier: 
+  Music: {fileID: 11400000, guid: 03f52f1cf7aa45f995cdd4a55fc28468, type: 2}
+  ButtonClick: {fileID: 11400000, guid: 9a518b2d6ad4427f9b9d387de8efdbc1, type: 2}
+  ItemReceived: {fileID: 11400000, guid: 4929868af6374ac1b5d7b19800d4581e, type: 2}
+  Death: {fileID: 11400000, guid: eacf78f5ecd14a018094d69ebe54d1c9, type: 2}
+  TimerWarning: {fileID: 11400000, guid: 11ae7aa474824c22938936cf0db72e65, type: 2}
+  TimeExpired: {fileID: 11400000, guid: a1910c201ee044dc998ef6cfd6d35022, type: 2}
+  Respawn: {fileID: 11400000, guid: 931ebf3ff19b4c35bcac9b3aeea7cf49, type: 2}
+  PoolSize: 24
+  AutomaticallyAttachButtonSounds: 1
