@@ -93,8 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 1a91597b508d64b48b874039049bcba4, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 3f086a9de55c1b34ba7873aab15553d0, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -4369,7 +4369,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1401.0886
+      value: 1400.4194
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.y
@@ -4377,7 +4377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 700.5443
+      value: 700.2097
       objectReference: {fileID: 0}
     - target: {fileID: 8071881846490828878, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -16943,7 +16943,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2127355424}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
