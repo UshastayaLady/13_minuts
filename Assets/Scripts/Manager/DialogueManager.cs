@@ -1,10 +1,12 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(LoaderDialogue))]
 public class DialogueManager : MonoBehaviour
 {
+    private readonly LocalizationBinding _localization = new LocalizationBinding();
+
     [SerializeField] private ViewDealogue _view;
     [SerializeField] private UIWindow _window;
 
@@ -38,8 +40,7 @@ public class DialogueManager : MonoBehaviour
         if (_view != null)
             _view.AnswerSelected += OnAnswerSelected;
 
-        LocalizationManager.LanguageChanged += RefreshLanguage;
-        RefreshLanguage();
+        _localization.Connect(RefreshLanguage);
     }
 
     private void OnDisable()
@@ -47,7 +48,7 @@ public class DialogueManager : MonoBehaviour
         if (_view != null)
             _view.AnswerSelected -= OnAnswerSelected;
 
-        LocalizationManager.LanguageChanged -= RefreshLanguage;
+        _localization.Disconnect();
     }
 
     public bool StartDialogue(Dialogue dialogue)
@@ -57,25 +58,19 @@ public class DialogueManager : MonoBehaviour
 
         if (_view == null || _window == null)
         {
-            Debug.LogError("Не назначены View или Window диалога.", this);
+            Debug.LogError("РќРµ РЅР°Р·РЅР°С‡РµРЅС‹ View РёР»Рё Window РґРёР°Р»РѕРіР°.", this);
             return false;
         }
 
         if (dialogue.LocalizationTable == null)
         {
-            Debug.LogError(
-                "Не назначена таблица переводов диалога.",
-                dialogue);
+            Debug.LogError("РќРµ РЅР°Р·РЅР°С‡РµРЅР° С‚Р°Р±Р»РёС†Р° РїРµСЂРµРІРѕРґРѕРІ РґРёР°Р»РѕРіР°.", dialogue);
             return false;
         }
 
-        if (!dialogue.TryGetNode(
-            dialogue.StartNodeId,
-            out Node startNode))
+        if (!dialogue.TryGetNode(dialogue.StartNodeId, out Node startNode))
         {
-            Debug.LogError(
-                $"Начальный узел {dialogue.StartNodeId} не найден.",
-                dialogue);
+            Debug.LogError($"РќР°С‡Р°Р»СЊРЅС‹Р№ СѓР·РµР» {dialogue.StartNodeId} РЅРµ РЅР°Р№РґРµРЅ.", dialogue);
             return false;
         }
 
@@ -83,13 +78,13 @@ public class DialogueManager : MonoBehaviour
 
         if (windows == null)
         {
-            Debug.LogError("UIWindowsManager не найден.", this);
+            Debug.LogError("UIWindowsManager РЅРµ РЅР°Р№РґРµРЅ.", this);
             return false;
         }
 
         if (!windows.TryOpen(_window))
         {
-            Debug.LogError("Не удалось открыть окно диалога.", this);
+            Debug.LogError("РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ РѕРєРЅРѕ РґРёР°Р»РѕРіР°.", this);
             return false;
         }
 
@@ -121,35 +116,24 @@ public class DialogueManager : MonoBehaviour
         if (!IsRunning || _currentNode == null || _view == null)
             return;
 
-        _view.Show(
-            _currentDialogue.GetLocalizedText(
-                _currentDialogue.NpsNameKey),
-            _currentDialogue.GetLocalizedText(
-                _currentNode.NpsTextKey),
-            _availableAnswers,
-            GetAnswerText);
+        _view.Show(_localization.Service.GetText(_currentDialogue.LocalizationTable, _currentDialogue.NpsNameKey), _localization.Service.GetText(_currentDialogue.LocalizationTable, _currentNode.NpsTextKey), _availableAnswers, GetAnswerText);
     }
 
     private string GetAnswerText(Answer answer)
     {
-        return _currentDialogue.GetLocalizedText(answer.TextKey);
+        return _localization.Service.GetText(_currentDialogue.LocalizationTable, answer.TextKey);
     }
 
     private void OnAnswerSelected(Answer answer)
     {
-        if (!IsRunning ||
-            answer == null ||
-            !_availableAnswers.Contains(answer))
+        if (!IsRunning || answer == null || !_availableAnswers.Contains(answer))
         {
             return;
         }
 
         UIWindowsManager windows = UIWindowsManager.Instance;
 
-        if (windows == null ||
-            windows.IsOverlayOpen ||
-            _window == null ||
-            !_window.IsOpen)
+        if (windows == null || windows.IsOverlayOpen || _window == null || !_window.IsOpen)
         {
             return;
         }
@@ -164,18 +148,14 @@ public class DialogueManager : MonoBehaviour
         {
             case DialogueEndAction.ContinueDialogue:
                 {
-                    if (_currentDialogue.TryGetNode(
-                        answer.ToNode,
-                        out Node nextNode))
+                    if (_currentDialogue.TryGetNode(answer.ToNode, out Node nextNode))
                     {
                         ExecuteAnswerEvents(answer);
                         ShowNode(nextNode);
                     }
                     else
                     {
-                        Debug.LogError(
-                            $"Узел {answer.ToNode} не найден.",
-                            _currentDialogue);
+                        Debug.LogError($"РЈР·РµР» {answer.ToNode} РЅРµ РЅР°Р№РґРµРЅ.", _currentDialogue);
                     }
 
                     break;
@@ -214,7 +194,7 @@ public class DialogueManager : MonoBehaviour
 
         if (windows == null || !windows.Complete(_window))
         {
-            Debug.LogError("Не удалось закрыть окно диалога.", this);
+            Debug.LogError("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РєСЂС‹С‚СЊ РѕРєРЅРѕ РґРёР°Р»РѕРіР°.", this);
             return false;
         }
 
@@ -236,8 +216,7 @@ public class DialogueManager : MonoBehaviour
         {
             InventoryManager inventory = InventoryManager.Instance;
 
-            if (inventory == null ||
-                !inventory.FindFromIventory(answer.RequiredItem))
+            if (inventory == null || !inventory.FindFromIventory(answer.RequiredItem))
             {
                 return false;
             }
@@ -254,10 +233,7 @@ public class DialogueManager : MonoBehaviour
         switch (answer.EventCheckScope)
         {
             case EventCheckScope.CurrentLoop:
-                return diary.TryGetStatus(
-                    answer.RequiredEvent,
-                    out var status)
-                    && status == IventPastEventStatus.Completed;
+                return diary.TryGetStatus(answer.RequiredEvent, out var status) && status == IventPastEventStatus.Completed;
 
             case EventCheckScope.EverCompleted:
                 return diary.WasEverCompleted(answer.RequiredEvent);
@@ -273,15 +249,13 @@ public class DialogueManager : MonoBehaviour
         {
             if (action == null)
             {
-                Debug.LogError("В ответе не назначено действие.", this);
+                Debug.LogError("Р’ РѕС‚РІРµС‚Рµ РЅРµ РЅР°Р·РЅР°С‡РµРЅРѕ РґРµР№СЃС‚РІРёРµ.", this);
                 return false;
             }
 
             if (!action.Execute())
             {
-                Debug.LogWarning(
-                    $"Не удалось выполнить действие {action.name}.",
-                    action);
+                Debug.LogWarning($"РќРµ СѓРґР°Р»РѕСЃСЊ РІС‹РїРѕР»РЅРёС‚СЊ РґРµР№СЃС‚РІРёРµ {action.name}.", action);
                 return false;
             }
         }

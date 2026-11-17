@@ -1,29 +1,26 @@
-using System;
-using System.Collections.Generic;
-using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
+пїњusing UnityEngine;
 
 [DefaultExecutionOrder(-1000)]
 public class LocalizationManager : MonoBehaviour
 {
-    private const string LanguageSaveKey = "Settings.Language";
+    [SerializeField] private GameLanguage _defaultLanguage = GameLanguage.Russian;
+
+    private static ILocalizationService _service;
 
     public static LocalizationManager Instance { get; private set; }
+    public static ILocalizationService Service => _service ??= CreateService(GameLanguage.Russian);
+    public GameLanguage CurrentLanguage => Service.CurrentLanguage;
 
-    public static event Action LanguageChanged;
-
-    [SerializeField]
-    private GameLanguage _defaultLanguage =
-        GameLanguage.Russian;
-
-    public GameLanguage CurrentLanguage { get; private set; }
-
-    [RuntimeInitializeOnLoadMethod(
-        RuntimeInitializeLoadType.SubsystemRegistration)]
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         Instance = null;
-        LanguageChanged = null;
+        _service = null;
+    }
+
+    private static ILocalizationService CreateService(GameLanguage defaultLanguage)
+    {
+        return new LocalizationService(new PlayerPrefsLanguageSettings(), defaultLanguage);
     }
 
     private void Awake()
@@ -36,52 +33,12 @@ public class LocalizationManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        int savedLanguage = PlayerPrefs.GetInt(
-            LanguageSaveKey,
-            (int)_defaultLanguage);
-
-        CurrentLanguage = Enum.IsDefined(
-            typeof(GameLanguage), savedLanguage)
-                ? (GameLanguage)savedLanguage
-                : _defaultLanguage;
-
-        LanguageChanged?.Invoke();
+        _service ??= CreateService(_defaultLanguage);
     }
 
     public void SetLanguage(GameLanguage language)
     {
-        if (!Enum.IsDefined(typeof(GameLanguage), language))
-            return;
-
-        if (CurrentLanguage == language)
-            return;
-
-        CurrentLanguage = language;
-
-        PlayerPrefs.SetInt(LanguageSaveKey, (int)language);
-        PlayerPrefs.Save();
-
-        LanguageChanged?.Invoke();
-    }
-
-    // ƒл€ Dropdown: 0 Ч русский, 1 Ч английский.
-    public void SetLanguageByIndex(int index)
-    {
-        if (!Enum.IsDefined(typeof(GameLanguage), index))
-            return;
-
-        SetLanguage((GameLanguage)index);
-    }
-
-    public void UseRussian()
-    {
-        SetLanguage(GameLanguage.Russian);
-    }
-
-    public void UseEnglish()
-    {
-        SetLanguage(GameLanguage.English);
+        Service.SetLanguage(language);
     }
 
     private void OnDestroy()

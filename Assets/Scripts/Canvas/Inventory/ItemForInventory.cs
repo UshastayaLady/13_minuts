@@ -1,9 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "ItemForInventory", menuName = "Game/ItemForInventory")]
 public class ItemForInventory : ScriptableObject
 {
-    public string NameObject;
     public Sprite Icon;
-    public string Description;
+
+    [Header("Локализация")]
+    public LocalizationTable Localization;
+    public string NameKey;
+    public string DescriptionKey;
 }
