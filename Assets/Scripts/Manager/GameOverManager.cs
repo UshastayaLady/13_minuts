@@ -11,6 +11,9 @@ public class GameOverManager : MonoBehaviour
     }
     private void GameEnd()
     {
+        if (DiaryPastEvents.Instance != null)
+            DiaryPastEvents.Instance.ResetLoop();
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

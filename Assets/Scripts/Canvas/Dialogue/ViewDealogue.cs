@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ViewDealogue : MonoBehaviour
 {
@@ -20,7 +19,8 @@ public class ViewDealogue : MonoBehaviour
     {
         foreach (AnswerButtonDialogue button in _buttons)
         {
-            button.gameObject.SetActive(false);
+            if (button != null)
+                button.gameObject.SetActive(false);
         }
     }
 
@@ -37,7 +37,11 @@ public class ViewDealogue : MonoBehaviour
         _textNps.text = string.Empty;
     }
 
-    public void Show(string npcName, string replica, IReadOnlyList<Answer> availableAnswers)
+    public void Show(
+        string npcName,
+        string replica,
+        IReadOnlyList<Answer> availableAnswers,
+        Func<Answer, string> getAnswerText)
     {
         ClearAnswers();
 
@@ -48,15 +52,17 @@ public class ViewDealogue : MonoBehaviour
         {
             if (i >= _buttons.Count)
             {
-                AnswerButtonDialogue button = Instantiate(_answerPrefab, _answersContainer);
+                AnswerButtonDialogue button =
+                    Instantiate(_answerPrefab, _answersContainer);
 
                 button.Selected += OnAnswerSelected;
                 _buttons.Add(button);
             }
 
+            Answer answer = availableAnswers[i];
             AnswerButtonDialogue currentButton = _buttons[i];
 
-            currentButton.Initialize(availableAnswers[i]);
+            currentButton.Initialize(answer, getAnswerText(answer));
             currentButton.gameObject.SetActive(true);
         }
     }
