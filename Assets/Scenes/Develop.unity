@@ -166,6 +166,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 1
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
@@ -662,6 +664,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Answer
       objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7892241690159574378, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
       propertyPath: m_Type
       value: 1
@@ -687,11 +713,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
---- !u!224 &217645421 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2711480469648525771, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
-  m_PrefabInstance: {fileID: 217645420}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &232016399
 GameObject:
   m_ObjectHideFlags: 0
@@ -902,13 +923,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 217645421}
+  - {fileID: 395294723}
   m_Father: {fileID: 1064740014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 700.4731, y: -234}
-  m_SizeDelta: {x: 1400.9462, y: 80}
+  m_AnchoredPosition: {x: 700.38525, y: -249}
+  m_SizeDelta: {x: 1400.7705, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &340019134
 MonoBehaviour:
@@ -1126,6 +1147,11 @@ MonoBehaviour:
   _npcId: 2
   _currentDialogueId: "\u0412\u0442\u043E\u0440\u043E\u0439 \u0434\u0438\u0430\u043B\u043E\u0433"
   _interactive: {fileID: 348061954}
+--- !u!224 &395294723 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5648335677202144616, guid: 547144ba41c6d9c4cbeffa0347e95268, type: 3}
+  m_PrefabInstance: {fileID: 217645420}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &404966689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1951,7 +1977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   _npcId: 1
-  _currentDialogueId: "\u041F\u0435\u0440\u0432\u044B\u0439 \u0434\u0438\u0430\u043B\u043E\u0433"
+  _currentDialogueId: 1
   _interactive: {fileID: 824534133}
 --- !u!1001 &832283034
 PrefabInstance:
@@ -2110,6 +2136,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 1
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
@@ -6439,6 +6467,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 1
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
@@ -7127,6 +7157,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 1
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
@@ -11199,6 +11231,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 1
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
@@ -11327,6 +11361,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f30da8820742dda4faa21b0f9a5803f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectionObjectInteractive
+  _inspectionCamera: {fileID: 0}
+  _inspectionUI: {fileID: 0}
   _distanseForViewObject: 3
   _minDistanseForZoom: 2
   _maxDistanseForZoom: 5
