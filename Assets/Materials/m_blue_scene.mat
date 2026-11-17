@@ -148,9 +148,9 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _LightColor: {r: 0.65881985, g: 0.990566, b: 0.78265536, a: 1}
     - _LightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
-    - _PaintInk: {r: 0.13725491, g: 0.17254902, b: 0.18823531, a: 1}
+    - _PaintInk: {r: 0.14324494, g: 0.28572994, b: 0.3490566, a: 1}
     - _PaintLight: {r: 0.34020114, g: 0.48313454, b: 0.5188679, a: 1}
-    - _PaintLightDir: {r: 0.3, g: 0.8, b: 0.3, a: 0}
+    - _PaintLightDir: {r: 0.42, g: 0.8, b: 0.3, a: 0}
     - _PaintLightDirection: {r: 0.5, g: 0.8, b: 0.3, a: 0}
     - _PaintMid: {r: 0.19793521, g: 0.27878642, b: 0.3018868, a: 1}
     - _PaintShadow: {r: 0.07058824, g: 0.098039225, b: 0.1254902, a: 1}
