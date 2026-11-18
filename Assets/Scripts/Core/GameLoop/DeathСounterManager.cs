@@ -1,11 +1,20 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class DeathСounterManager : MonoBehaviour
 {
+    [Serializable]
+    private class DeathEvent
+    {
+        [Min(1)] public int RequiredDeaths = 1;
+        public ItemPastEvent Event;
+    }
+
+    [SerializeField] private List<DeathEvent> _deathEvents = new();
     private int _countDeath;
-    private TimerManager _timer;
     public static DeathСounterManager Instance { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -13,57 +22,26 @@ public class DeathСounterManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        _countDeath = 0;
     }
 
-    private void OnEnable()
-    {
-        if (Instance != this) return;
-        SceneManager.sceneLoaded += OnSceneLoaded;
-        BindTimer();
-    }
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        BindTimer();
-    }
-    private void BindTimer()
-    {
-        UnbindTimer();
-
-        _timer = TimerManager.Instance;
-
-        if (_timer != null)
-            _timer.TimeUp += GameEnd;
-    }
-
-    private void UnbindTimer()
-    {
-        // ReferenceEquals позволяет отписаться от C#-события, даже если Unity уже уничтожила объект таймера
-        if (!ReferenceEquals(_timer, null))
-            _timer.TimeUp -= GameEnd;
-
-        _timer = null;
-    }
-
-
-    private void GameEnd()
+    public void RegisterDeath()
     {
         _countDeath++;
-        Debug.Log(_countDeath);
-    }
+        DiaryPastEvents diary = DiaryPastEvents.Instance;
+        if (diary == null) diary = new GameObject("DiaryPastEvents").AddComponent<DiaryPastEvents>();
 
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        UnbindTimer();
+        foreach (DeathEvent entry in _deathEvents)
+        {
+            if (entry == null || entry.Event == null || _countDeath < entry.RequiredDeaths || diary.WasEverCompleted(entry.Event)) continue;
+            diary.RegisterEvent(entry.Event);
+            diary.SetStatus(entry.Event, IventPastEventStatus.Completed);
+        }
     }
 
     private void OnDestroy()
     {
-        if (Instance == this)
-            Instance = null;
+        if (Instance == this) Instance = null;
     }
 }

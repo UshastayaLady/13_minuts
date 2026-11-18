@@ -460,6 +460,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 95103262}
+  - component: {fileID: 95103263}
   m_Layer: 0
   m_Name: ===PLAYER===
   m_TagString: Untagged
@@ -483,6 +484,21 @@ Transform:
   - {fileID: 1821668462}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &95103263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 95103261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d351d7be8fe9265438f107046a5e40fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::Death\u0421ounterManager"
+  _deathEvents:
+  - RequiredDeaths: 0
+    Event: {fileID: 0}
 --- !u!1 &121862511
 GameObject:
   m_ObjectHideFlags: 0
@@ -1240,6 +1256,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseSensitivitySlider
   _valueText: {fileID: 800000000000001003}
+--- !u!1 &623439041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623439042}
+  - component: {fileID: 623439043}
+  m_Layer: 0
+  m_Name: DiaryPastEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &623439042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623439041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1199516319}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &623439043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623439041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8282dcbddf0444e8138172bf154c99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiaryPastEvents
+  _events:
+  - {fileID: 11400000, guid: c20b53a3721a61248aaaf8625ad7a85a, type: 2}
+  - {fileID: 11400000, guid: c20b53a3721a61248aaaf8625ad7a85a, type: 2}
+  - {fileID: 11400000, guid: c20b53a3721a61248aaaf8625ad7a85a, type: 2}
 --- !u!1 &631066296
 GameObject:
   m_ObjectHideFlags: 0
@@ -2579,17 +2643,6 @@ MonoBehaviour:
   _onClosed:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1167527410 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7629736190172962399, guid: dbe9c2d21fb136c4e9ba52f7e03a5b4f, type: 3}
-  m_PrefabInstance: {fileID: 2732965303068787429}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1167527402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1199516317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2621,6 +2674,7 @@ Transform:
   m_Children:
   - {fileID: 1142570872}
   - {fileID: 1627958817}
+  - {fileID: 623439042}
   m_Father: {fileID: 257937026}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1274453996
@@ -3552,6 +3606,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1627958817}
+  - component: {fileID: 1627958818}
   m_Layer: 0
   m_Name: "Death\u0421ounterManager"
   m_TagString: Untagged
@@ -3574,6 +3629,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1199516319}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1627958818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627958816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d351d7be8fe9265438f107046a5e40fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::Death\u0421ounterManager"
+  _deathEvents:
+  - RequiredDeaths: 3
+    Event: {fileID: 11400000, guid: c20b53a3721a61248aaaf8625ad7a85a, type: 2}
 --- !u!1 &1648231989
 GameObject:
   m_ObjectHideFlags: 0
