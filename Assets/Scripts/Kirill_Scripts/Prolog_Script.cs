@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
-public class Rrolog_Script : MonoBehaviour
+public class Prolog_Script : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI text;
     [SerializeField] private List<string> my_text = new List<string>();
