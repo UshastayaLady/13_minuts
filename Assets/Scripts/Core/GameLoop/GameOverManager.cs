@@ -24,6 +24,7 @@ public class GameOverManager : MonoBehaviour
     {
         if (_ending) return;
         _ending = true;
+        if (DeathСounterManager.Instance != null) DeathСounterManager.Instance.RegisterDeath();
         GameAudio.GameAudioEvents.NotifyLoopEnded(reason);
 
         if (DiaryPastEvents.Instance != null)

@@ -14,7 +14,7 @@ public enum IventPastEventStatus
 public class DiaryPastEvents : MonoBehaviour
 {
 
-    [SerializeField] private HashSet<ItemPastEvent> _events = new();
+    [SerializeField] private List<ItemPastEvent> _events = new();
 
     private readonly Dictionary<ItemPastEvent, IventPastEventStatus> _pastEvents = new();
     private readonly HashSet<ItemPastEvent> _everCompleted = new();
@@ -37,6 +37,13 @@ public class DiaryPastEvents : MonoBehaviour
             if (item != null)
                 _pastEvents.TryAdd(item, IventPastEventStatus.WaitingCompletion);
         }
+    }
+
+    public void RegisterEvent(ItemPastEvent item)
+    {
+        if (item == null) return;
+        if (!_events.Contains(item)) _events.Add(item);
+        _pastEvents.TryAdd(item, IventPastEventStatus.WaitingCompletion);
     }
 
     public bool SetStatus(ItemPastEvent item, IventPastEventStatus status)
