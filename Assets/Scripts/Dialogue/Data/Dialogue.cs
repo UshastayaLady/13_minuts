@@ -2,16 +2,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Определяет, за какой период проверять выполнение необходимого события.</summary>
 public enum EventCheckScope
 {
+    /// <summary>Событие должно иметь статус Completed в текущем цикле.</summary>
     CurrentLoop,
+    /// <summary>Событие должно быть выполнено хотя бы один раз за все циклы.</summary>
     EverCompleted
 }
 
+/// <summary>Определяет действие после выбора ответа.</summary>
 public enum DialogueEndAction
 {
+    /// <summary>Перейти к указанному узлу текущего диалога.</summary>
     ContinueDialogue,
+    /// <summary>Завершить текущий диалог.</summary>
     Finish,
+    /// <summary>Завершить текущий диалог и запросить назначение следующего диалога NPC.</summary>
     FinishAndSetNext
 }
 
@@ -20,6 +27,7 @@ public class Answer
 {
     [Tooltip("Событие, необходимое для появления ответа")]
     [SerializeField] private ItemPastEvent _requiredEvent;
+    [Tooltip("Проверка необходимого события: CurrentLoop — выполнено в текущем цикле; EverCompleted — выполнено хотя бы раз за все циклы. Если событие не указано, проверка не нужна.")]
     [SerializeField] private EventCheckScope _eventCheckScope;
 
     [Tooltip("Предмет, необходимый для появления ответа")]
@@ -30,8 +38,11 @@ public class Answer
 
     [Header("Действия после выбора")]
     [SerializeField] private List<RealityAction> _events = new();
+    [Tooltip("Действие после выбора ответа: ContinueDialogue — перейти к узлу To Node; Finish — завершить диалог; FinishAndSetNext — завершить диалог и запросить назначение NPC диалога с ID из Next Dialogue Id.")]
     [SerializeField] private DialogueEndAction _action;
+    [Tooltip("ID следующего диалога NPC. Используется только при FinishAndSetNext.")]
     [SerializeField] private string _nextDialogueId;
+    [Tooltip("ID узла для перехода в текущем диалоге. Используется только при ContinueDialogue.")]
     [SerializeField] private int _toNode;
 
     public ItemPastEvent RequiredEvent => _requiredEvent;

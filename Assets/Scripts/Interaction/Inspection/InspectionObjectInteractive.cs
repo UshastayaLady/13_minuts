@@ -16,7 +16,7 @@ public class InspectionObjectInteractive : MonoBehaviour
     //[Header("Oбъекта для просмотра")]
     private StartInspectionObjectInteractive _gameWorldObject;
     private InputPlayerAction _inputMouse;
-    private Vector3 _pointForViewObject;
+    private Vector3 _localInspectionCenter;
     private Vector3 _originalPosition;
     private Quaternion _originalRotation;
     private float _currentInspectDistance;
@@ -46,12 +46,11 @@ public class InspectionObjectInteractive : MonoBehaviour
                 
         _originalPosition = transform.position;
         _originalRotation = transform.rotation;
+        CacheInspectionCenter();
                 
         _currentInspectDistance = Mathf.Clamp(_distanseForViewObject, _minDistanseForZoom, _maxDistanseForZoom);
 
-        Transform cameraTransform = _inspectionCamera.transform;
-
-        transform.position = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
+        PositionInspectionCenter();
 
         MouseManager.Instance.BeginInspection(_inspectionCamera, transform);
 
@@ -65,6 +64,8 @@ public class InspectionObjectInteractive : MonoBehaviour
         //    return;
 
         CloseInteractive();
+        if (!isActiveAndEnabled || _inspectionCamera == null)
+            return;
 
         //if (_isInspecting)
         //{
@@ -94,11 +95,15 @@ public class InspectionObjectInteractive : MonoBehaviour
             var action = _inputMouse.PlayerInteractive.RotateInspect;
             Vector2 input = action.ReadValue<Vector2>();
 
-            float rotationX = input.y * MouseManager.Instance.GetSensitivity(action);
-            float rotationY = -input.x * MouseManager.Instance.GetSensitivity(action);
+            float sensitivity = MouseManager.Instance.GetSensitivity(action);
+            float rotationX = input.y * sensitivity;
+            float rotationY = -input.x * sensitivity;
 
-            transform.Rotate(Vector3.up, rotationY, Space.World);
-            transform.Rotate(Vector3.right, rotationX, Space.World);
+            Vector3 center = transform.TransformPoint(_localInspectionCenter);
+            Transform cameraTransform = _inspectionCamera.transform;
+
+            transform.RotateAround(center, cameraTransform.up, rotationY);
+            transform.RotateAround(center, cameraTransform.right, rotationX);
         }
     }
 
@@ -112,10 +117,42 @@ public class InspectionObjectInteractive : MonoBehaviour
 
         _currentInspectDistance = Mathf.Clamp(_currentInspectDistance + input * MouseManager.Instance.GetZoomSensitivity(action), _minDistanseForZoom, _maxDistanseForZoom);
 
-        Transform cameraTransform = _inspectionCamera.transform;
-
-        transform.position = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
+        PositionInspectionCenter();
     }
+    private void CacheInspectionCenter()
+    {
+        var renderers = GetComponentsInChildren<Renderer>();
+        bool hasBounds = false;
+        Bounds bounds = default;
+
+        foreach (var renderer in renderers)
+        {
+            if (!renderer.enabled)
+                continue;
+
+            if (!hasBounds)
+            {
+                bounds = renderer.bounds;
+                hasBounds = true;
+            }
+            else
+            {
+                bounds.Encapsulate(renderer.bounds);
+            }
+        }
+
+        _localInspectionCenter = hasBounds
+            ? transform.InverseTransformPoint(bounds.center)
+            : Vector3.zero;
+    }
+
+    private void PositionInspectionCenter()
+    {
+        Transform cameraTransform = _inspectionCamera.transform;
+        Vector3 targetCenter = cameraTransform.position + cameraTransform.forward * _currentInspectDistance;
+        transform.position += targetCenter - transform.TransformPoint(_localInspectionCenter);
+    }
+
     private void OnDisable()
     {
         if (MouseManager.Instance != null)

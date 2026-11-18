@@ -6,8 +6,9 @@ using UnityEngine.SceneManagement;
 
 public class Prolog_Script : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI text;
-    [SerializeField] private List<string> my_text = new List<string>();
+    [SerializeField] private TextMeshProUGUI _text;
+    [SerializeField] private LocalizationTable _table;
+    [SerializeField] private List<string> _keysText = new List<string>();
 
 
     void Start()
@@ -17,10 +18,10 @@ public class Prolog_Script : MonoBehaviour
 
     IEnumerator ShowTexts()
     {
-        foreach (string message in my_text)
+        foreach (string key in _keysText)
         {
-            text.text = message;
 
+            _text.text = LocalizationManager.Service.GetText(_table, key);
             yield return new WaitForSeconds(5f);
         }
 
