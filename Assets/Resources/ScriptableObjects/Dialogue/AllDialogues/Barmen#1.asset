@@ -20,7 +20,7 @@ MonoBehaviour:
   - _idNode: 0
     _npsTextKey: Barmen#1.1
     _answers:
-    - _requiredEvent: {fileID: 0}
+    - _requiredEvent: {fileID: 11400000, guid: c20b53a3721a61248aaaf8625ad7a85a, type: 2}
       _eventCheckScope: 0
       _requiredItem: {fileID: 0}
       _textKey: Barmen#1.1.1_answer
