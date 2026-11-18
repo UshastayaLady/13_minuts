@@ -17,6 +17,7 @@ public class TransformPlayer : MonoBehaviour
     {        
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
+        _angleRotation = transform.localEulerAngles.y;
     }
 
     private void Start()
