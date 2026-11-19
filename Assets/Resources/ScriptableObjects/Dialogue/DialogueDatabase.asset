@@ -106,3 +106,9 @@ MonoBehaviour:
   - _npcId: 3
     _dialogueId: 24
     _address: ScriptableObjects/Dialogue/AllDialogues/Wife#6
+  - _npcId: 4
+    _dialogueId: 25
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#4
+  - _npcId: 4
+    _dialogueId: 26
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#5
