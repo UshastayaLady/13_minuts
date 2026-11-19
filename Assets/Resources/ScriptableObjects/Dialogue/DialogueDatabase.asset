@@ -49,7 +49,7 @@ MonoBehaviour:
   - _npcId: 3
     _dialogueId: 13
     _address: ScriptableObjects/Dialogue/AllDialogues/Wife#4
-  - _npcId: 4
+  - _npcId: 5
     _dialogueId: 11
     _address: ScriptableObjects/Dialogue/AllDialogues/Husband#3
   - _npcId: 5

@@ -76,7 +76,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.4_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 4
   - _idNode: 4
@@ -87,7 +87,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.5_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 5
   - _idNode: 5
@@ -98,7 +98,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.6_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 6
   - _idNode: 6
@@ -109,7 +109,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.7_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 7
   - _idNode: 7
@@ -120,7 +120,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.8_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 8
   - _idNode: 8
@@ -131,7 +131,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.9_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 9
   - _idNode: 9
@@ -142,7 +142,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.10_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 10
   - _idNode: 10
@@ -153,7 +153,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.11_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 11
   - _idNode: 11
@@ -164,7 +164,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Husband#4.12_answer
       _events: []
-      _action: 1
+      _action: 0
       _nextDialogueId: 
       _toNode: 12
   - _idNode: 12
