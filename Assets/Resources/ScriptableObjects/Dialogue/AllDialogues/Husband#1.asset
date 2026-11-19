@@ -116,7 +116,7 @@ MonoBehaviour:
       _textKey: Husband#1.8_answer
       _events:
       - {fileID: 11400000, guid: 4d42f827786de4646bcc2445d9df60a2, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 205
       _toNode: 7
   _startNodeId: 0

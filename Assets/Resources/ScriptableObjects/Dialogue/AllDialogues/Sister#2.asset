@@ -69,7 +69,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Sister#2.5_answer
       _events: []
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 204
       _toNode: 4
   _startNodeId: 0

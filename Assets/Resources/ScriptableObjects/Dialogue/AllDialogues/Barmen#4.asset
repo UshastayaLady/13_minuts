@@ -62,7 +62,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 8fc8d33d58c7d0d4399b9faacc473448, type: 2}
       - {fileID: 11400000, guid: de9f4fb2dd6a46841b898e17e00dce83, type: 2}
       - {fileID: 11400000, guid: 76a33fe96aef25f44aa8173ef5c86b9a, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 202
       _toNode: 3
   _startNodeId: 0

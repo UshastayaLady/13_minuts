@@ -58,3 +58,18 @@ MonoBehaviour:
   - _npcId: 5
     _dialogueId: 12
     _address: ScriptableObjects/Dialogue/AllDialogues/Husband#4
+  - _npcId: 1
+    _dialogueId: 201
+    _address: ScriptableObjects/Dialogue/AllDialogues/Police#0
+  - _npcId: 2
+    _dialogueId: 202
+    _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#0
+  - _npcId: 3
+    _dialogueId: 203
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#0
+  - _npcId: 4
+    _dialogueId: 204
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#0
+  - _npcId: 5
+    _dialogueId: 205
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#0

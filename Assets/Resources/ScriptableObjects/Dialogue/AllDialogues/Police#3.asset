@@ -81,7 +81,7 @@ MonoBehaviour:
       _textKey: Police#3.6_answer
       _events:
       - {fileID: 11400000, guid: 4b531a9b4acc672439785d15b4fd40db, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 201
       _toNode: 5
   _startNodeId: 0

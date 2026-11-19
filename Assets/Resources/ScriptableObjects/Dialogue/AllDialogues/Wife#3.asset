@@ -111,7 +111,7 @@ MonoBehaviour:
       _textKey: Wife#3.8_answer
       _events:
       - {fileID: 11400000, guid: baf9a1a2dfc164d4bb59e3dc11950919, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 203
       _toNode: 7
   _startNodeId: 0

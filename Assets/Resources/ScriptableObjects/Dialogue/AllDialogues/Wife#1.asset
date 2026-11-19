@@ -91,7 +91,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Wife#1.7_answer
       _events: []
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 203
       _toNode: 6
   _startNodeId: 0
