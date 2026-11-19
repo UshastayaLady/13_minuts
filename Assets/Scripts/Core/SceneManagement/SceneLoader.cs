@@ -1,13 +1,17 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public void LoadScene(string sceneName)
-    {
-        PlayerPrefs.Save();
-        Time.timeScale = 1f;
+    [SerializeField] private ChangeSceneAction _action;
 
-        SceneManager.LoadScene(sceneName);
+    public void LoadScene()
+    {
+        if (_action == null)
+        {
+            Debug.LogError("Не назначено действие перехода.", this);
+            return;
+        }
+
+        _action.Execute();
     }
 }
