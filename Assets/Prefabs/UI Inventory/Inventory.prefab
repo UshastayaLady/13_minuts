@@ -187,6 +187,8 @@ GameObject:
   - component: {fileID: 7629736190172962399}
   - component: {fileID: 3790784850740011901}
   - component: {fileID: 6689201750961044041}
+  - component: {fileID: 6157206148038112066}
+  - component: {fileID: 1536379615599741045}
   m_Layer: 5
   m_Name: Inventory
   m_TagString: Untagged
@@ -283,6 +285,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemDetailsView
   _image: {fileID: 7737248588516114488}
   _description: {fileID: 7932296360512654221}
+--- !u!114 &6157206148038112066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4182922205598697348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094eec03f1719e34993fc0f64ccaeaee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIWindow
+  _panel: {fileID: 4182922205598697348}
+  _behaviour: {fileID: 11400000, guid: 2d1cfb9157add3f448a42ecf9237c20b, type: 2}
+  _group: 0
+  _onOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  _onClosed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1536379615599741045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4182922205598697348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094eec03f1719e34993fc0f64ccaeaee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIWindow
+  _panel: {fileID: 4182922205598697348}
+  _behaviour: {fileID: 11400000, guid: 2d1cfb9157add3f448a42ecf9237c20b, type: 2}
+  _group: 0
+  _onOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  _onClosed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5218998479203017413
 GameObject:
   m_ObjectHideFlags: 0
