@@ -117,8 +117,8 @@ MonoBehaviour:
       _events:
       - {fileID: 11400000, guid: fe3f891de1ea52149b0debf888009157, type: 2}
       - {fileID: 11400000, guid: f4a5645e0ee2f494582e457251a2f8f5, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 202
       _toNode: 7
     - _requiredEvent: {fileID: 0}
       _eventCheckScope: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
       _events:
       - {fileID: 11400000, guid: fe3f891de1ea52149b0debf888009157, type: 2}
       - {fileID: 11400000, guid: f4a5645e0ee2f494582e457251a2f8f5, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 202
       _toNode: 7
   _startNodeId: 0

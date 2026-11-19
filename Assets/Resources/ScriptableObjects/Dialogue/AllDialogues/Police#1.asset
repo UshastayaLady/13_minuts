@@ -91,7 +91,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Police#1.7_answer
       _events: []
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 201
       _toNode: 0
   _startNodeId: 0

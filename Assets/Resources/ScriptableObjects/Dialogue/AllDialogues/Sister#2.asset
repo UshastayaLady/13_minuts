@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3459448716519d45b61a5a6a7699dbb, type: 3}
+  m_Name: Sister#2
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  _npcId: 4
+  _dialogueId: 10
+  _localizationTable: {fileID: 11400000, guid: 9f2d4d5c03289474eb1a9417c6854bbf, type: 2}
+  _npsNameKey: Sister#2_Name
+  _nodes:
+  - _idNode: 0
+    _npsTextKey: Sister#2.1
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Sister#2.1_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 1
+  - _idNode: 1
+    _npsTextKey: Sister#2.2
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Sister#2.2_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 2
+  - _idNode: 2
+    _npsTextKey: Sister#2.3
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Sister#2.3_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 3
+  - _idNode: 3
+    _npsTextKey: Sister#2.4
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Sister#2.4_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 4
+  - _idNode: 4
+    _npsTextKey: Sister#2.5
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Sister#2.5_answer
+      _events: []
+      _action: 2
+      _nextDialogueId: 204
+      _toNode: 4
+  _startNodeId: 0

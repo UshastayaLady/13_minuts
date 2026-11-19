@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b8c88f26cc24a14c8ea666661e0a3a1, type: 3}
+  m_Name: Newspaper
+  m_EditorClassIdentifier: Assembly-CSharp::ItemForInventory
+  Icon: {fileID: 21300000, guid: 71f72beb49f44444890109dcb8b772f4, type: 3}
+  Localization: {fileID: 11400000, guid: e965d100b76450d498e06cc19655c957, type: 2}
+  NameKey: Name
+  DescriptionKey: Description

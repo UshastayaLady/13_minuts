@@ -147,7 +147,7 @@ MonoBehaviour:
       _textKey: Sister#1.12_answer
       _events:
       - {fileID: 11400000, guid: 35376e8e2abb2e948bb6e3e833266a37, type: 2}
-      _action: 1
-      _nextDialogueId: 
+      _action: 2
+      _nextDialogueId: 204
       _toNode: 11
   _startNodeId: 0
