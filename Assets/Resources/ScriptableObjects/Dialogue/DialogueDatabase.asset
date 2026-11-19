@@ -28,3 +28,33 @@ MonoBehaviour:
   - _npcId: 2
     _dialogueId: 5
     _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#2
+  - _npcId: 5
+    _dialogueId: 5
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#1
+  - _npcId: 103
+    _dialogueId: 6
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#2
+  - _npcId: 3
+    _dialogueId: 7
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#3
+  - _npcId: 1
+    _dialogueId: 8
+    _address: ScriptableObjects/Dialogue/AllDialogues/Police#3
+  - _npcId: 2
+    _dialogueId: 9
+    _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#4
+  - _npcId: 4
+    _dialogueId: 10
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#2
+  - _npcId: 3
+    _dialogueId: 13
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#4
+  - _npcId: 4
+    _dialogueId: 11
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#3
+  - _npcId: 5
+    _dialogueId: 51
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#3_1
+  - _npcId: 5
+    _dialogueId: 12
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#4

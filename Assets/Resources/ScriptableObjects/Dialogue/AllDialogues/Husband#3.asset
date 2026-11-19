@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3459448716519d45b61a5a6a7699dbb, type: 3}
+  m_Name: Husband#3
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  _npcId: 5
+  _dialogueId: 11
+  _localizationTable: {fileID: 11400000, guid: 0e4f22b764b3acc48aee641bc2e2f47c, type: 2}
+  _npsNameKey: Husband#3_Name
+  _nodes:
+  - _idNode: 0
+    _npsTextKey: Husband#3.1
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.1_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 1
+  - _idNode: 1
+    _npsTextKey: Husband#3.2
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.2_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 2
+  - _idNode: 2
+    _npsTextKey: Husband#3.3
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.3_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 3
+  - _idNode: 3
+    _npsTextKey: Husband#3.4
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.4_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 4
+  - _idNode: 4
+    _npsTextKey: Husband#3.5
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.5_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 5
+  - _idNode: 5
+    _npsTextKey: Husband#3.6
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.6_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 6
+  - _idNode: 6
+    _npsTextKey: Husband#3.7
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.7_answer
+      _events: []
+      _action: 0
+      _nextDialogueId: 
+      _toNode: 7
+  - _idNode: 7
+    _npsTextKey: Husband#3.8
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Husband#3.8_answer
+      _events:
+      - {fileID: 11400000, guid: 66c1322308b94d648bc916bf22d036f0, type: 2}
+      _action: 2
+      _nextDialogueId: 51
+      _toNode: 7
+  _startNodeId: 0
