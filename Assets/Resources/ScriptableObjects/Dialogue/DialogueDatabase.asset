@@ -73,3 +73,9 @@ MonoBehaviour:
   - _npcId: 5
     _dialogueId: 205
     _address: ScriptableObjects/Dialogue/AllDialogues/Husband#0
+  - _npcId: 1
+    _dialogueId: 14
+    _address: ScriptableObjects/Dialogue/AllDialogues/Police#4
+  - _npcId: 4
+    _dialogueId: 15
+    _address: ScriptableObjects/Dialogue/AllDialogues/Sister#3
