@@ -190,15 +190,27 @@ public class Outline : MonoBehaviour {
         continue;
       }
 
-      // Retrieve or generate smooth normals
-      var index = bakeKeys.IndexOf(meshFilter.sharedMesh);
-      var smoothNormals = (index >= 0) ? bakeValues[index].data : SmoothNormals(meshFilter.sharedMesh);
+        // Retrieve or generate smooth normals
+        var mesh = meshFilter.sharedMesh;
+        var index = bakeKeys.IndexOf(mesh);
 
-      // Store smooth normals in UV3
-      meshFilter.sharedMesh.SetUVs(3, smoothNormals);
+        List<Vector3> smoothNormals = null;
 
-      // Combine submeshes
-      var renderer = meshFilter.GetComponent<Renderer>();
+        if (index >= 0 && index < bakeValues.Count)
+        {
+            smoothNormals = bakeValues[index]?.data;
+        }
+
+        // Если сохранённые данные не подходят — вычисляем заново.
+        if (smoothNormals == null || smoothNormals.Count != mesh.vertexCount)
+        {
+            smoothNormals = SmoothNormals(mesh);
+        }
+
+        mesh.SetUVs(3, smoothNormals);
+
+        // Combine submeshes
+        var renderer = meshFilter.GetComponent<Renderer>();
 
       if (renderer != null) {
         CombineSubmeshes(meshFilter.sharedMesh, renderer.sharedMaterials);
@@ -222,6 +234,10 @@ public class Outline : MonoBehaviour {
   }
 
   List<Vector3> SmoothNormals(Mesh mesh) {
+
+    if (mesh.normals.Length != mesh.vertexCount) {
+      mesh.RecalculateNormals();
+    }
 
     // Group vertices by location
     var groups = mesh.vertices.Select((vertex, index) => new KeyValuePair<Vector3, int>(vertex, index)).GroupBy(pair => pair.Key);
