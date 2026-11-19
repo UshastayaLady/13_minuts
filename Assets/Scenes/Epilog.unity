@@ -263,8 +263,8 @@ MonoBehaviour:
     \u0418 \u043B\u0443\u0447\u0448\u0435 \u0431\u044B \u044F \u0435\u0451 \u043D\u0435
     \u0447\u0438\u0442\u0430\u043B...\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
+  m_sharedMaterial: {fileID: 81329455458337496, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
