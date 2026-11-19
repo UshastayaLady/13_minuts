@@ -72,7 +72,7 @@ MonoBehaviour:
       _action: 0
       _nextDialogueId: 
       _toNode: 5
-  - _idNode: 4
+  - _idNode: 5
     _npsTextKey: Barmen#6.6
     _answers:
     - _requiredEvent: {fileID: 0}

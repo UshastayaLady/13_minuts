@@ -112,3 +112,18 @@ MonoBehaviour:
   - _npcId: 4
     _dialogueId: 26
     _address: ScriptableObjects/Dialogue/AllDialogues/Sister#5
+  - _npcId: 2
+    _dialogueId: 27
+    _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#6
+  - _npcId: 1
+    _dialogueId: 28
+    _address: ScriptableObjects/Dialogue/AllDialogues/Police#5
+  - _npcId: 3
+    _dialogueId: 29
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#7
+  - _npcId: 6
+    _dialogueId: 30
+    _address: ScriptableObjects/Dialogue/AllDialogues/Father#1
+  - _npcId: 3
+    _dialogueId: 31
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#8
