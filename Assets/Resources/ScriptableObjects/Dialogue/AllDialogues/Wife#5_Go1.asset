@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3459448716519d45b61a5a6a7699dbb, type: 3}
+  m_Name: Wife#5_Go1
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  _npcId: 501
+  _dialogueId: 19
+  _localizationTable: {fileID: 11400000, guid: d1cc995a805884a479168ef318d7cb6c, type: 2}
+  _npsNameKey: Wife#5_Go1_Name
+  _nodes:
+  - _idNode: 0
+    _npsTextKey: Wife#5_Go1
+    _answers:
+    - _requiredEvent: {fileID: 0}
+      _eventCheckScope: 0
+      _requiredItem: {fileID: 0}
+      _textKey: Wife#5_answer_Go1
+      _events:
+      - {fileID: 11400000, guid: 5502bc70f200ebb468b08d8fa57096ee, type: 2}
+      - {fileID: 11400000, guid: 4bf22903ea70111418dd6e4143435ea7, type: 2}
+      _action: 1
+      _nextDialogueId: 
+      _toNode: 0
+  _startNodeId: 0

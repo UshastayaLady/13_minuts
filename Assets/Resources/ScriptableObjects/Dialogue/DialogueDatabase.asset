@@ -79,3 +79,30 @@ MonoBehaviour:
   - _npcId: 4
     _dialogueId: 15
     _address: ScriptableObjects/Dialogue/AllDialogues/Sister#3
+  - _npcId: 5
+    _dialogueId: 16
+    _address: ScriptableObjects/Dialogue/AllDialogues/Husband#5
+  - _npcId: 2
+    _dialogueId: 17
+    _address: ScriptableObjects/Dialogue/AllDialogues/Barmen#5
+  - _npcId: 3
+    _dialogueId: 18
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5
+  - _npcId: 501
+    _dialogueId: 19
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5_Go1
+  - _npcId: 502
+    _dialogueId: 20
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5_Go2
+  - _npcId: 503
+    _dialogueId: 21
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5_Go3
+  - _npcId: 504
+    _dialogueId: 22
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5_Go4
+  - _npcId: 505
+    _dialogueId: 23
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#5_Go5
+  - _npcId: 3
+    _dialogueId: 24
+    _address: ScriptableObjects/Dialogue/AllDialogues/Wife#6
