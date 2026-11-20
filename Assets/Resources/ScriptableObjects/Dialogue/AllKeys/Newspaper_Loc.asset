@@ -17,6 +17,8 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u0413\u0430\u0437\u0435\u0442\u0430"
+    - Language: 1
+      Text: "Newspaper"
   - Key: Description
     Translations:
     - Language: 0
@@ -36,3 +38,5 @@ MonoBehaviour:
         \u043E\u0442 \u0441\u0435\u043C\u044C\u0438, \u0435\u0441\u043B\u0438 \u043E\u0442\u0435\u0446
         \u0435\u0451 \u043D\u0435 \u043F\u0440\u0438\u043C\u0435\u0442. \u0414\u0435\u0432\u0443\u0448\u043A\u0435
         \u0442\u043E\u0433\u0434\u0430 \u0431\u044B\u043B\u043E 15 \u043B\u0435\u0442. "
+    - Language: 1
+      Text: "May 18, 1910.\n\nA dispute has erupted in the Luciano family over Carlo Luciano's son's bride-to-be. She turned out to be from the rival Castilia family and bore the brunt of Carlo's anger. The young woman is now in the hospital. Pietro Luciano has vowed to disown his family if his father refuses to accept her. She was 15 years old at the time."

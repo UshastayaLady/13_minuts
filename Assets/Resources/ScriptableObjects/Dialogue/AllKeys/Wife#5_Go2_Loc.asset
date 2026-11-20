@@ -19,11 +19,17 @@ MonoBehaviour:
       Text: "\u041D\u0443 \u0434\u0430\u0432\u0430\u0439 \u0436\u0435 \u0440\u0430\u0437\u0432\u043B\u0435\u043A\u0438
         \u043C\u0435\u043D\u044F. \u0414\u0432\u0438\u0433\u0430\u0439\u0441\u044F
         \u0431\u044B\u0441\u0442\u0440\u0435\u0435. "
+    - Language: 1
+      Text: "Come on, entertain me. Move faster."
   - Key: Wife#5_answer_Go2
     Translations:
     - Language: 0
       Text: "\u0414\u0430 \u043A\u0430\u043A \u0442\u044B \u044D\u0442\u043E \u0434\u0435\u043B\u0430\u0435\u0448\u044C?! "
+    - Language: 1
+      Text: "How are you doing that?!"
   - Key: Wife#5_Go2_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

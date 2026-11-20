@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b8c88f26cc24a14c8ea666661e0a3a1, type: 3}
   m_Name: StartItemInventoryNull
   m_EditorClassIdentifier: Assembly-CSharp::ItemForInventory
+  Localization: {fileID: 11400000, guid: 61847f613e1a295468e1baecdea7a750, type: 2}
+  NameKey: Inventory.EmptySelection
+  DescriptionKey: Inventory.EmptySelection
   NameObject: 
   Icon: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
   Description: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442"

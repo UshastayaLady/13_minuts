@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab5d924fc90ff61489846ad2b4e30de2, type: 3}
   m_Name: DeathPlayer3
   m_EditorClassIdentifier: Assembly-CSharp::ItemPastEvent
+  _itemPastEventEnglish: Die 3 times
   _itemPastEvent: "\u0423\u043C\u0435\u0440\u0435\u0442\u044C 3 \u0440\u0430\u0437\u0430"

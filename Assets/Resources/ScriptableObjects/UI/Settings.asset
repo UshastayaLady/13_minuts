@@ -19,19 +19,19 @@ MonoBehaviour:
     - Language: 0
       Text: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
     - Language: 1
-      Text: Settings
+      Text: "Settings"
   - Key: "\u042F\u0437\u044B\u043A"
     Translations:
     - Language: 0
       Text: "\u042F\u0437\u044B\u043A"
     - Language: 1
-      Text: Language
+      Text: "Language"
   - Key: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C \u0433\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u0438"
     Translations:
     - Language: 0
       Text: "\u041E\u0431\u0449\u0430\u044F \u0433\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C"
     - Language: 1
-      Text: Overall volume
+      Text: "Master volume"
   - Key: "\u0427\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C
       \u043C\u044B\u0448\u0438"
     Translations:
@@ -39,10 +39,10 @@ MonoBehaviour:
       Text: "\u0427\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C
         \u043C\u044B\u0448\u0438"
     - Language: 1
-      Text: Mouse sensitivity
+      Text: "Mouse sensitivity"
   - Key: "\u041D\u0430\u0437\u0430\u0434"
     Translations:
     - Language: 0
       Text: "\u041D\u0430\u0437\u0430\u0434"
     - Language: 1
-      Text: Back
+      Text: "Back"

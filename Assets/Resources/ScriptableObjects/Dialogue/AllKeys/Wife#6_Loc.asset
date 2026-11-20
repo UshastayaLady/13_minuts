@@ -19,12 +19,16 @@ MonoBehaviour:
       Text: "\u0412\u0438\u0436\u0443 \u0442\u0432\u043E\u044E \u0440\u0435\u0448\u0438\u043C\u043E\u0441\u0442\u044C.
         \u0411\u043E\u043B\u044C\u0448\u0435 \u044F \u0431\u0435\u0433\u0430\u0442\u044C
         \u043D\u0435 \u0431\u0443\u0434\u0443. "
+    - Language: 1
+      Text: "I can see you're determined. I won't run anymore."
   - Key: Wife#6.2
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E \u0437\u043D\u0430\u0447\u0438\u0442 \u043F\u043E\u0431\u0435\u0434\u0430?
         \u0415\u0441\u043B\u0438 \u0437\u043B\u043E \u0435\u0449\u0451 \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C
         \u0432 \u0427\u0438\u043A\u0430\u0433\u043E. "
+    - Language: 1
+      Text: "What does victory mean when evil still lives in Chicago?"
   - Key: Wife#6.3
     Translations:
     - Language: 0
@@ -33,6 +37,8 @@ MonoBehaviour:
         \u043E\u0442 \u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442. \u0418 \u044F
         \u0445\u043E\u0447\u0443 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043E\u0431\u0440\u0430
         \u0434\u043B\u044F \u043D\u0435\u0451."
+    - Language: 1
+      Text: "My name is Lilith. I'm a separate personality from Margaret. And I only want what's best for her."
   - Key: Wife#6.4
     Translations:
     - Language: 0
@@ -40,12 +46,16 @@ MonoBehaviour:
         \u0434\u043B\u044F \u043C\u0435\u043D\u044F. \u0422\u043E\u0433\u0434\u0430
         \u0433\u043D\u0435\u0432 \u0438 \u0441\u0442\u0440\u0430\u0445 \u0443\u0439\u0434\u0451\u0442,
         \u0438  \u044F \u0442\u043E\u0436\u0435 \u0441\u043C\u043E\u0433\u0443 \u0443\u0439\u0442\u0438. "
+    - Language: 1
+      Text: "It is a way out for me. The anger and fear will be gone, and then I can go too."
   - Key: Wife#6.5
     Translations:
     - Language: 0
       Text: "\u041A \u044D\u0442\u043E\u0439 \u043F\u0440\u043E\u0433\u043D\u0438\u0432\u0448\u0435\u0439
         \u043C\u0430\u0444\u0438\u043E\u0437\u043D\u043E\u0439 \u0441\u0435\u043C\u044C\u0435
         \u0438 \u0435\u0451 \u043A\u0430\u0441\u0442\u043E\u0432\u043E\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435. "
+    - Language: 1
+      Text: "This rotten Mafia family and its caste system."
   - Key: Wife#6.6
     Translations:
     - Language: 0
@@ -54,6 +64,8 @@ MonoBehaviour:
         \u043C\u043E\u0451 \u043C\u0435\u0441\u0442\u043E, \u0430 \u043F\u0435\u0440\u0432\u043E\u0435
         \u0447\u0442\u043E \u044F \u043F\u043E\u043C\u043D\u044E \u043E \u0441\u0432\u043E\u0451\u043C
         \u043E\u0442\u0446\u0435 - \u044D\u0442\u043E \u0435\u0433\u043E \u043A\u0443\u043B\u0430\u043A. "
+    - Language: 1
+      Text: "Since birth, I've been told to know my place. And the first thing I remember about my father is his fist."
   - Key: Wife#6.7
     Translations:
     - Language: 0
@@ -61,6 +73,8 @@ MonoBehaviour:
         \u0432\u0441\u0451 \u0434\u0435\u0442\u0441\u0442\u0432\u043E \u0432 \u0441\u0442\u0440\u0430\u0445\u0435,
         \u043B\u0438\u0448\u044C \u0431\u044B \u0432\u0441\u0451 \u0441\u0434\u0435\u043B\u0430\u0442\u044C
         \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E. "
+    - Language: 1
+      Text: "Margaret spent her whole childhood afraid of doing anything wrong."
   - Key: Wife#6.8
     Translations:
     - Language: 0
@@ -70,17 +84,23 @@ MonoBehaviour:
         \u043C\u0435\u0441\u0442\u043E, \u043E\u043D\u0430 \u0443\u0436\u0435 \u043D\u0435
         \u0441\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C. \u0418 \u0442\u043E\u0433\u0434\u0430
         \u043F\u043E\u044F\u0432\u0438\u043B\u0430\u0441\u044C \u044F - \u041B\u0438\u043B\u0438\u0442. "
+    - Language: 1
+      Text: "And when Pietro's father decided to put her in her place too, she couldn't take it anymore. That's when I appeared: Lilith."
   - Key: Wife#6.9
     Translations:
     - Language: 0
       Text: "\u0418 \u044F \u0441\u0434\u0435\u043B\u0430\u044E \u0432\u0441\u0451,
         \u0447\u0442\u043E\u0431\u044B \u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442
         \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435 \u0441\u0442\u0440\u0430\u0434\u0430\u043B\u0430. "
+    - Language: 1
+      Text: "I'll do whatever it takes to make sure Margaret never suffers again."
   - Key: Wife#6.10
     Translations:
     - Language: 0
       Text: "\u041D\u043E \u0443 \u043C\u0435\u043D\u044F \u0435\u0441\u0442\u044C
         \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435. "
+    - Language: 1
+      Text: "But I have a proposal."
   - Key: Wife#6.11
     Translations:
     - Language: 0
@@ -89,6 +109,8 @@ MonoBehaviour:
         \u0441\u043A\u0430\u0436\u0438 \u043C\u043D\u0435, \u043A\u0442\u043E \u0437\u0434\u0435\u0441\u044C
         \u043D\u0430 \u0441\u0430\u043C\u043E\u043C \u0434\u0435\u043B\u0435 \u043C\u043E\u043D\u0441\u0442\u0440.
         \u042F \u0438\u043B\u0438 \u043E\u043D. "
+    - Language: 1
+      Text: "I'll stop the bomb's timer. But first, tell me who the real monster is here. Me or him?"
   - Key: Wife#6.12
     Translations:
     - Language: 0
@@ -96,6 +118,8 @@ MonoBehaviour:
         \u043F\u0440\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u0430 \u0441\u0435\u043C\u044C\u0438.
         \u042D\u0442\u043E \u043D\u0435 \u0437\u0430\u0439\u043C\u0451\u0442 \u043C\u043D\u043E\u0433\u043E
         \u0432\u0440\u0435\u043C\u0435\u043D\u0438. "
+    - Language: 1
+      Text: "Go ask the others about the family's rules. It won't take long."
   - Key: Wife#6.13
     Translations:
     - Language: 0
@@ -103,61 +127,91 @@ MonoBehaviour:
         \u0433\u043E\u0442\u043E\u0432 \u0441\u043E\u043E\u0431\u0449\u0438\u0442\u044C
         \u043C\u043D\u0435 \u0441\u0432\u043E\u0451 \u0440\u0435\u0448\u0435\u043D\u0438\u0435,
         \u043F\u0440\u0438\u0445\u043E\u0434\u0438. "
+    - Language: 1
+      Text: "Come back when you're ready to tell me your decision."
   - Key: Wife#6.1_answer
     Translations:
     - Language: 0
       Text: "\u042F \u043F\u043E\u0431\u0435\u0434\u0438\u043B? "
+    - Language: 1
+      Text: "Did I win?"
   - Key: Wife#6.2_answer
     Translations:
     - Language: 0
       Text: "\u042F \u0442\u0435\u0431\u044F \u043D\u0435 \u043F\u043E\u043D\u0438\u043C\u0430\u044E. "
+    - Language: 1
+      Text: "I don't understand you."
   - Key: Wife#6.3_answer
     Translations:
     - Language: 0
       Text: "\u041D\u043E \u0432\u0437\u0440\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0435\u0445
         \u044D\u0442\u043E \u043D\u0435 \u0432\u044B\u0445\u043E\u0434? "
+    - Language: 1
+      Text: "But blowing everyone up isn't the answer, is it?"
   - Key: Wife#6.4_answer
     Translations:
     - Language: 0
       Text: "\u041A \u0447\u0435\u043C\u0443 \u0442\u044B \u0442\u0430\u043A \u043F\u0438\u0442\u0430\u0435\u0448\u044C
         \u0437\u043B\u043E\u0431\u0443? "
+    - Language: 1
+      Text: "What makes you so angry?"
   - Key: Wife#6.5_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.6_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.7_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.8_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.9_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.10_answer
     Translations:
     - Language: 0
       Text: "\u041A\u0430\u043A\u043E\u0435? "
+    - Language: 1
+      Text: "What is it?"
   - Key: Wife#6.11_answer
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E? "
+    - Language: 1
+      Text: "What?"
   - Key: Wife#6.12_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#6.13_answer
     Translations:
     - Language: 0
       Text: "\u0425\u043E\u0440\u043E\u0448\u043E."
+    - Language: 1
+      Text: "All right."
   - Key: Wife#6_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

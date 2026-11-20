@@ -17,6 +17,8 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u041E\u0447\u043A\u0438"
+    - Language: 1
+      Text: "Glasses"
   - Key: Description
     Translations:
     - Language: 0
@@ -26,3 +28,5 @@ MonoBehaviour:
         \u0441\u0442\u043E\u0439\u043A\u0435. \u041A\u0430\u0436\u0435\u0442\u0441\u044F,
         \u0432 \u043D\u0438\u0445 \u0442\u0430\u0438\u0442\u0441\u044F \u043D\u0435\u0447\u0442\u043E
         \u043C\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435\u2026"
+    - Language: 1
+      Text: "Strange glasses left on the bar by one of the guests. There seems to be something mystical about them..."

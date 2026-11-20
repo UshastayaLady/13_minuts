@@ -3653,6 +3653,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 700000000000000001}
   - component: {fileID: 1648231990}
   - component: {fileID: 1648231992}
   - component: {fileID: 1648231991}
@@ -5937,6 +5938,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 700000000000000002}
   - component: {fileID: 800000000000000024}
   - component: {fileID: 800000000000000026}
   - component: {fileID: 800000000000000025}
@@ -8676,6 +8678,34 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
+--- !u!114 &700000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648231989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94653d996d21bef43b5854cc7ac55031, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _table: {fileID: 11400000, guid: 9239c610c5744b87a5edc15e2ec0d9c6, type: 2}
+  _key: "Inspection.Instructions"
+--- !u!114 &700000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800000000000000023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94653d996d21bef43b5854cc7ac55031, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _table: {fileID: 11400000, guid: 9239c610c5744b87a5edc15e2ec0d9c6, type: 2}
+  _key: "Settings.SelectLanguage"
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

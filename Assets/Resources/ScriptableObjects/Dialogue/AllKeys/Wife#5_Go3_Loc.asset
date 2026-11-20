@@ -18,11 +18,17 @@ MonoBehaviour:
     - Language: 0
       Text: "\u0410 \u0432\u0440\u0435\u043C\u044F \u0432\u0441\u0451 \u043C\u0435\u043D\u044C\u0448\u0435
         \u0438 \u043C\u0435\u043D\u044C\u0448\u0435. "
+    - Language: 1
+      Text: "And time is running out."
   - Key: Wife#5_answer_Go3
     Translations:
     - Language: 0
       Text: "\u042F \u0442\u0435\u0431\u044F \u043F\u043E\u0439\u043C\u0430\u044E!"
+    - Language: 1
+      Text: "I'll catch you!"
   - Key: Wife#5_Go3_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

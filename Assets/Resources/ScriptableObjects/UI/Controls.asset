@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4de49872ba96d9846a7dff608c6c1842, type: 3}
+  m_Name: Controls
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationTable
+  _entries:
+  - Key: Controls.Interact
+    Translations:
+    - Language: 0
+      Text: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442"
+    - Language: 1
+      Text: Interact
+  - Key: Controls.Inventory
+    Translations:
+    - Language: 0
+      Text: "\u0418\u043D\u0432\u0435\u043D\u0442\u0430\u0440\u044C"
+    - Language: 1
+      Text: Inventory
+  - Key: Inspection.Rotate
+    Translations:
+    - Language: 0
+      Text: "\u0412\u0440\u0430\u0449\u0430\u0442\u044C"
+    - Language: 1
+      Text: Rotate
+  - Key: Inspection.Exit
+    Translations:
+    - Language: 0
+      Text: "\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C \u043E\u0441\u043C\u043E\u0442\u0440"
+    - Language: 1
+      Text: Finish inspection
+  - Key: Inspection.MouseWheel
+    Translations:
+    - Language: 0
+      Text: "\u041A\u043E\u043B\u0435\u0441\u043E \u043C\u044B\u0448\u0438"
+    - Language: 1
+      Text: Mouse wheel
+  - Key: Inspection.RightMouse
+    Translations:
+    - Language: 0
+      Text: "\u041F\u041A\u041C"
+    - Language: 1
+      Text: RMB
+  - Key: Inspection.LeftMouseDrag
+    Translations:
+    - Language: 0
+      Text: "\u041B\u041A\u041C + \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435"
+    - Language: 1
+      Text: LMB + drag
+  - Key: Inspection.Zoom
+    Translations:
+    - Language: 0
+      Text: "\u041F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u044C/\u043E\u0442\u0434\u0430\u043B\u0438\u0442\u044C"
+    - Language: 1
+      Text: Zoom in/out
+  - Key: Inspection.Instructions
+    Translations:
+    - Language: 0
+      Text: "\u041B\u041A\u041C + \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435
+        \u043C\u044B\u0448\u0438 - \u0432\u0440\u0430\u0449\u0430\u0442\u044C\n\u041A\u043E\u043B\u0435\u0441\u043E
+        \u043C\u044B\u0448\u0438 - \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u044C
+        / \u043E\u0442\u0434\u0430\u043B\u0438\u0442\u044C\n\u041F\u041A\u041C -
+        \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u044C \u043E\u0441\u043C\u043E\u0442\u0440"
+    - Language: 1
+      Text: 'LMB + drag - rotate
+
+        Mouse wheel - zoom in/out
+
+        RMB
+        - finish inspection'
+  - Key: Settings.SelectLanguage
+    Translations:
+    - Language: 0
+      Text: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u044F\u0437\u044B\u043A"
+    - Language: 1
+      Text: Select a language

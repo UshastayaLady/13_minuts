@@ -18,11 +18,17 @@ MonoBehaviour:
     - Language: 0
       Text: "\u0422\u044B \u0448\u0443\u0441\u0442\u0440\u044B\u0439, \u043D\u043E
         \u044F \u0431\u044B\u0441\u0442\u0440\u0435\u0435."
+    - Language: 1
+      Text: "You're quick, but I'm quicker."
   - Key: Wife#5_answer_Go1
     Translations:
     - Language: 0
       Text: "\u041A\u0430\u043A?"
+    - Language: 1
+      Text: "How?"
   - Key: Wife#5_Go1_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

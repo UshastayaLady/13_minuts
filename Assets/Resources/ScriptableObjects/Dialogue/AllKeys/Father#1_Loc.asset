@@ -19,11 +19,15 @@ MonoBehaviour:
       Text: "\u0414\u043E\u0431\u0440\u044B\u0439 \u0432\u0435\u0447\u0435\u0440,
         \u0434\u0435\u0442\u0435\u043A\u0442\u0438\u0432. \u0414\u0430, \u043C\u043D\u0435
         \u043E \u0432\u0430\u0441 \u0443\u0436\u0435 \u0434\u043E\u043B\u043E\u0436\u0438\u043B\u0438. "
+    - Language: 1
+      Text: "Good evening, Detective. Yes, I've already been told about you."
   - Key: Father#1.2
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E \u0432\u044B \u043E\u0442 \u043C\u0435\u043D\u044F
         \u0445\u043E\u0442\u0438\u0442\u0435? "
+    - Language: 1
+      Text: "What do you want from me?"
   - Key: Father#1.3
     Translations:
     - Language: 0
@@ -31,6 +35,8 @@ MonoBehaviour:
         \u0431\u043E\u043C\u0431\u0430, \u0430 \u0432\u044B \u0437\u0430\u0434\u0430\u0451\u0442\u0435
         \u043C\u043D\u0435 \u0442\u0430\u043A\u0438\u0435 \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435
         \u0432\u043E\u043F\u0440\u043E\u0441\u044B. "
+    - Language: 1
+      Text: "There's a bomb in my club, and you're asking me these strange questions."
   - Key: Father#1.4
     Translations:
     - Language: 0
@@ -40,6 +46,8 @@ MonoBehaviour:
         \u0432\u044B\u0436\u0438\u0432\u0438\u0442\u0435, \u044F \u0432\u0430\u0441
         \u043D\u0430\u0439\u0434\u0443 \u0438 \u044D\u0442\u043E \u0431\u0443\u0434\u0435\u0442
         \u0445\u0443\u0436\u0435 \u0441\u043C\u0435\u0440\u0442\u0438. "
+    - Language: 1
+      Text: "Fine. But if that bomb goes off, even if you survive, I'll find you. And what follows will be worse than death."
   - Key: Father#1.5
     Translations:
     - Language: 0
@@ -49,6 +57,8 @@ MonoBehaviour:
         \u0435\u0441\u0442\u044C \u043C\u0438\u043D\u0443\u0441\u044B. \u041D\u043E
         \u0437\u043D\u0430\u0447\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u0431\u043E\u043B\u044C\u0448\u0435
         \u043F\u043B\u044E\u0441\u043E\u0432. "
+    - Language: 1
+      Text: "As for your question, I think the system has its drawbacks. But the benefits far outweigh them."
   - Key: Father#1.6
     Translations:
     - Language: 0
@@ -58,6 +68,8 @@ MonoBehaviour:
         \u043A 1 \u0446\u0435\u043B\u0438, \u0431\u0435\u0437 \u043A\u0430\u043A\u0438\u0445
         \u043B\u0438\u0431\u043E \u0432\u043E\u0437\u0440\u0430\u0436\u0435\u043D\u0438\u0439
         \u0438 \u0441\u043F\u043E\u0440\u043E\u0432. "
+    - Language: 1
+      Text: "It lets us direct the efforts of many people toward a single goal, without objections or arguments."
   - Key: Father#1.7
     Translations:
     - Language: 0
@@ -67,6 +79,8 @@ MonoBehaviour:
         \u0432 \u0410\u043C\u0435\u0440\u0438\u043A\u0438. \u0418\u043D\u0430\u0447\u0435
         \u0431\u044B \u043C\u044B \u0442\u0430\u043A \u0438 \u043D\u0435 \u043F\u0440\u0438\u0448\u043B\u0438
         \u043A \u0435\u0434\u0438\u043D\u043E\u043C\u0443 \u043C\u043D\u0435\u043D\u0438\u044E. "
+    - Language: 1
+      Text: "This system is the only reason our Italian family survived in America. Without it, we would never have agreed on anything."
   - Key: Father#1.8
     Translations:
     - Language: 0
@@ -76,11 +90,15 @@ MonoBehaviour:
         \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0441\u043F\u043E\u0441\u043E\u0431\u0430
         \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043A\u0442\u043E \u0442\u0443\u0442
         \u0441\u0430\u043C\u044B\u0439 \u0433\u043B\u0430\u0432\u043D\u044B\u0439. "
+    - Language: 1
+      Text: "Yes, the system requires violence. It's the quickest way to show who's in charge."
   - Key: Father#1.9
     Translations:
     - Language: 0
       Text: "\u041D\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442
         \u043A\u0443\u0434\u0430 \u0432\u0430\u0436\u043D\u0435\u0435 \u043C\u0435\u0442\u043E\u0434\u043E\u0432. "
+    - Language: 1
+      Text: "But the result matters far more than the methods."
   - Key: Father#1.10
     Translations:
     - Language: 0
@@ -92,6 +110,8 @@ MonoBehaviour:
         \u043D\u0443\u0436\u043D\u043E \u0438\u043C, \u0447\u0442\u043E\u0431\u044B
         \u043E\u043D\u0438 \u043C\u043E\u0433\u043B\u0438 \u0432\u044B\u0436\u0438\u0442\u044C
         \u0432 \u0427\u0438\u043A\u0430\u0433\u043E. "
+    - Language: 1
+      Text: "They're the easiest to handle. It only takes a little force. That kind of discipline is what they need to survive in Chicago."
   - Key: Father#1.11
     Translations:
     - Language: 0
@@ -101,6 +121,8 @@ MonoBehaviour:
         \u043C\u043E\u0433 \u0436\u0438\u0442\u044C \u0431\u0435\u0437 \u043F\u043E\u0441\u0442\u043E\u044F\u043D\u043D\u043E\u0433\u043E
         \u043D\u0430\u0434\u0437\u043E\u0440\u0430, \u0438 \u044D\u0442\u0430 \u0441\u0438\u0441\u0442\u0435\u043C\u0430
         \u0440\u0435\u0430\u043B\u0438\u0437\u0443\u0435\u0442 \u044D\u0442\u043E. "
+    - Language: 1
+      Text: "Every parent's goal is to raise a child who can live without constant supervision. This system makes that possible."
   - Key: Father#1.12
     Translations:
     - Language: 0
@@ -109,6 +131,8 @@ MonoBehaviour:
         \u043D\u043E \u044D\u0442\u043E\u0442 \u0441\u0442\u0440\u0430\u0445 \u043F\u043E\u043C\u043E\u0433\u0430\u0435\u0442
         \u0438\u043C \u043D\u0435 \u0441\u043E\u0432\u0435\u0440\u0448\u0430\u0442\u044C
         \u043E\u0448\u0438\u0431\u043A\u0438."
+    - Language: 1
+      Text: "Yes, they've feared me since childhood. But that fear keeps them from making mistakes."
   - Key: Father#1.13
     Translations:
     - Language: 0
@@ -116,62 +140,92 @@ MonoBehaviour:
         \u043F\u043E\u0431\u044B\u0441\u0442\u0440\u0435\u0435 \u0441 \u0431\u043E\u043C\u0431\u043E\u0439,
         \u043D\u0435 \u0445\u043E\u0447\u0435\u0442\u0441\u044F \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C
         \u043A\u043B\u0443\u0431. "
+    - Language: 1
+      Text: "That's how I see it. Deal with the bomb quickly. I'd hate to lose the club."
   - Key: Father#1.1_answer
     Translations:
     - Language: 0
       Text: "\u0417\u043D\u0430\u0447\u0438\u0442 \u0440\u0430\u0437\u0433\u043E\u0432\u043E\u0440
         \u0431\u0443\u0434\u0435\u0442 \u0431\u044B\u0441\u0442\u0440\u044B\u043C. "
+    - Language: 1
+      Text: "Then this won't take long."
   - Key: Father#1.2_answer
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E \u0432\u044B \u0434\u0443\u043C\u0430\u0435\u0442\u0435
         \u043E \u043A\u0430\u0441\u0442\u043E\u0432\u043E\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
         \u0432 \u0432\u0430\u0448\u0435\u0439 \u0441\u0435\u043C\u044C\u0435? "
+    - Language: 1
+      Text: "What do you think of the caste system in your family?"
   - Key: Father#1.3_answer
     Translations:
     - Language: 0
       Text: "\u0422\u0430\u043A\u0438\u0435 \u043E\u0431\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u0441\u0442\u0432\u0430. "
+    - Language: 1
+      Text: "That's what the circumstances call for."
   - Key: Father#1.4_answer
     Translations:
     - Language: 0
       Text: "\u0425\u043E\u0440\u043E\u0448\u043E. "
+    - Language: 1
+      Text: "All right."
   - Key: Father#1.5_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.6_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.7_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.8_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.9_answer
     Translations:
     - Language: 0
       Text: "\u0410 \u0447\u0442\u043E \u043D\u0430\u0441\u0447\u0451\u0442 \u0434\u0435\u0442\u0435\u0439? "
+    - Language: 1
+      Text: "What about the children?"
   - Key: Father#1.10_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.11_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.12_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1.13_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Father#1_Name
     Translations:
     - Language: 0
       Text: "\u041A\u0430\u0440\u043B\u043E \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Carlo Luciano"

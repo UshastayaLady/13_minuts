@@ -17,11 +17,17 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u042F \u043F\u043E\u043A\u0430 \u0437\u0430\u043D\u044F\u0442. "
+    - Language: 1
+      Text: "I'm busy right now."
   - Key: Barmen#0.1_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Barmen#0_Name
     Translations:
     - Language: 0
       Text: "\u0413\u0435\u043D\u0440\u0438 \u0414\u0436\u043E\u043D\u0441\u043E\u043D"
+    - Language: 1
+      Text: "Henry Johnson"

@@ -4,6 +4,10 @@ using UnityEngine;
 public class ItemPastEvent : ScriptableObject
 {
     [SerializeField] private string _itemPastEvent;
+    [SerializeField] private string _itemPastEventEnglish;
 
-    public string Description => _itemPastEvent;
+    public string Description => LocalizationManager.Service.CurrentLanguage == GameLanguage.English
+        && !string.IsNullOrWhiteSpace(_itemPastEventEnglish)
+            ? _itemPastEventEnglish
+            : _itemPastEvent;
 }

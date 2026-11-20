@@ -17,11 +17,17 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u042F \u043F\u043E\u043A\u0430 \u0437\u0430\u043D\u044F\u0442\u0430. "
+    - Language: 1
+      Text: "I'm busy right now."
   - Key: Wife#0.1_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#0_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

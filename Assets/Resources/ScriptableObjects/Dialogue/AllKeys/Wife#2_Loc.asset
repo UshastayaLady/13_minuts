@@ -18,39 +18,57 @@ MonoBehaviour:
     - Language: 0
       Text: "\u041D\u0435\u0442, \u043D\u0435 \u0445\u043E\u0434\u0438\u043C \u0441
         \u043D\u0438\u043C. "
+    - Language: 1
+      Text: "No, don't go with him."
   - Key: Wife#2.2
     Translations:
     - Language: 0
       Text: "\u0415\u0441\u043B\u0438 \u0442\u044B \u043F\u043E\u0439\u0434\u0451\u0448\u044C
         \u0441 \u043D\u0438\u043C, \u043E\u043D\u0430 \u0442\u0435\u0431\u044F \u0443\u0431\u044C\u0451\u0442. "
+    - Language: 1
+      Text: "If you go with him, she'll kill you."
   - Key: Wife#2.3
     Translations:
     - Language: 0
       Text: "\u042F \u0442\u0435\u0431\u044F \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0434\u0438\u043B\u0430.
         \u041D\u0435 \u043C\u0435\u0448\u0430\u0439 \u0435\u0439 \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u0442\u044C
         \u0441\u0432\u043E\u044E \u043C\u0435\u0441\u0442\u044C."
+    - Language: 1
+      Text: "I've warned you. Don't get in the way of her revenge."
   - Key: Wife#2.4
     Translations:
     - Language: 0
       Text: "\u042F \u0432\u0441\u0451 \u0441\u043A\u0430\u0437\u0430\u043B\u0430.
         \u041E\u0442\u0441\u0442\u0430\u043D\u044C! "
+    - Language: 1
+      Text: "I've said all I have to say. Leave me alone!"
   - Key: Wife#2.1_answer
     Translations:
     - Language: 0
       Text: "\u041F\u043E\u0447\u0435\u043C\u0443? "
+    - Language: 1
+      Text: "Why?"
   - Key: Wife#2.2_answer
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E? "
+    - Language: 1
+      Text: "What?"
   - Key: Wife#2.3_answer
     Translations:
     - Language: 0
       Text: "\u041A\u0442\u043E \u043E\u043D\u0430? "
+    - Language: 1
+      Text: "Who is she?"
   - Key: Wife#2.4_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Wife#2_Name
     Translations:
     - Language: 0
       Text: "\u041C\u0430\u0440\u0433\u0430\u0440\u0435\u0442 \u041B\u0443\u0447\u0430\u043D\u043E"
+    - Language: 1
+      Text: "Margaret Luciano"

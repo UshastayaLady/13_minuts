@@ -17,25 +17,37 @@ MonoBehaviour:
     Translations:
     - Language: 0
       Text: "\u0427\u0442\u043E \u0432\u044B \u0445\u043E\u0442\u0438\u0442\u0435? "
+    - Language: 1
+      Text: "What do you want?"
   - Key: Barmen#5.2
     Translations:
     - Language: 0
       Text: "\u041D\u0435\u0442, \u0432\u044B \u043E\u0448\u0438\u0431\u043B\u0438\u0441\u044C,
         \u0434\u0435\u0442\u0435\u043A\u0442\u0438\u0432..."
+    - Language: 1
+      Text: "No, you've got it wrong, Detective..."
   - Key: Barmen#5.1.1_answer
     Translations:
     - Language: 0
       Text: "\u042F \u0434\u0443\u043C\u0430\u044E \u044D\u0442\u043E \u0432\u044B
         \u0437\u0430\u043B\u043E\u0436\u0438\u043B\u0438 \u0431\u043E\u043C\u0431\u0443. "
+    - Language: 1
+      Text: "I think you planted the bomb."
   - Key: Barmen#5.1.2_answer
     Translations:
     - Language: 0
       Text: "\u041D\u0438\u0447\u0435\u0433\u043E. "
+    - Language: 1
+      Text: "Nothing."
   - Key: Barmen#5.2_answer
     Translations:
     - Language: 0
       Text: ...
+    - Language: 1
+      Text: "..."
   - Key: Barmen#5_Name
     Translations:
     - Language: 0
       Text: "\u0413\u0435\u043D\u0440\u0438 \u0414\u0436\u043E\u043D\u0441\u043E\u043D"
+    - Language: 1
+      Text: "Henry Johnson"
