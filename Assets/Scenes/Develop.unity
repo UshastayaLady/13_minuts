@@ -943,7 +943,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UIWindow, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &127202246
@@ -8766,7 +8766,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1320.6001
+      value: 1321.4758
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.y
@@ -8774,7 +8774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 708.30005
+      value: 708.7379
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -12546,7 +12546,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1533805915
@@ -15617,7 +15617,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1414213709}
@@ -15629,7 +15629,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1800640850
@@ -18014,7 +18014,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1414213709}
@@ -18026,7 +18026,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1975132826
@@ -18927,7 +18927,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1964934249}
@@ -18939,7 +18939,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "GlavMenu"
+          m_StringArgument: GlavMenu
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2119877747
