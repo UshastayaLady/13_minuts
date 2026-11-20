@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2c36676a7a74c741ae1caccd8900a14, type: 3}
   m_Name: Death
   m_EditorClassIdentifier: 
-  Clips: []
+  Clips:
+  - {fileID: 8300000, guid: 9c8edcb75d12b194ea749d9d03106b3f, type: 3}
   Bus: 2
   Output: {fileID: 0}
-  Volume: 1
+  Volume: 0.2
   PitchRange: {x: 1, y: 1}
   SpatialBlend: 0
   MinDistance: 1
