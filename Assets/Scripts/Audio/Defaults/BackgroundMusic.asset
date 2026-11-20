@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8a676fd4e8cdb64a8361bb4d8a8e9e4, type: 3}
   m_Name: BackgroundMusic
   m_EditorClassIdentifier: 
-  Tracks: []
+  Tracks:
+  - {fileID: 8300000, guid: 89ca108d2b35cbd4b95a39229a88a265, type: 3}
+  - {fileID: 8300000, guid: 025f4a61b38cd9a4596c9f449c54b7b7, type: 3}
+  - {fileID: 8300000, guid: 89794943d263aad41869bb209772fb30, type: 3}
   Repeat: 1
-  Volume: 0.6
+  Volume: 0.08
   FadeSeconds: 1
   Output: {fileID: 0}
