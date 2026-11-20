@@ -442,10 +442,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ch_sister
       objectReference: {fileID: 0}
-    - target: {fileID: 3368909105247418977, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6496981056070493505, guid: 7c9cbe9d8e6198b49b4e0d40d406dc9c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.11625042
