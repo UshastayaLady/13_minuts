@@ -90,7 +90,8 @@ MonoBehaviour:
       _eventCheckScope: 0
       _requiredItem: {fileID: 0}
       _textKey: Police#1.7_answer
-      _events: []
+      _events:
+      - {fileID: 11400000, guid: 7b5a72f194b57f44092c4781d92ea652, type: 2}
       _action: 2
       _nextDialogueId: 201
       _toNode: 0
