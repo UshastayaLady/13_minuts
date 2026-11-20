@@ -290,7 +290,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "Prolog"
+          m_StringArgument: Prolog
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &126978423
@@ -1432,7 +1432,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "Prolog"
+          m_StringArgument: Prolog
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 2049016117}
@@ -1444,7 +1444,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "Prolog"
+          m_StringArgument: Prolog
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1409460337
@@ -2477,7 +2477,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &611230270539606598
 GameObject:
   m_ObjectHideFlags: 0
@@ -2684,7 +2684,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "Prolog"
+          m_StringArgument: Prolog
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 506877482361806489}
@@ -2696,7 +2696,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "Prolog"
+          m_StringArgument: Prolog
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!222 &1137729680286326814
@@ -3022,7 +3022,7 @@ RectTransform:
   m_Father: {fileID: 2079802275386127102}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.2, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0.000030517578, y: -0.00002861023}
   m_SizeDelta: {x: 0, y: -28.1346}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3970,22 +3970,22 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
+  m_sharedMaterial: {fileID: 81329455458337496, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 1
+  m_colorMode: 2
   m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+    topLeft: {r: 0.94509804, g: 0.8784314, b: 0.80784315, a: 1}
+    topRight: {r: 0.94509804, g: 0.8784314, b: 0.80784315, a: 1}
+    bottomLeft: {r: 0.62352943, g: 0.4509804, b: 0.24705882, a: 1}
+    bottomRight: {r: 0.62352943, g: 0.4509804, b: 0.24705882, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
@@ -4404,8 +4404,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4812,7 +4812,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -4822,8 +4822,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 97ca872d75f1842469d307d914f4aea3, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -4845,10 +4845,10 @@ MonoBehaviour:
   m_Options:
     m_Options:
     - m_Text: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
-      m_Image: {fileID: 0}
+      m_Image: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: English
-      m_Image: {fileID: 0}
+      m_Image: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5009,8 +5009,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2079802275386127102}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2, y: 0}
-  m_AnchorMax: {x: 0.2, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: -0.000019073486}
   m_SizeDelta: {x: 34.8277, y: -6}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5051,7 +5051,7 @@ RectTransform:
   m_Father: {fileID: 8203062036292907302}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0.000061035156, y: 0}
   m_SizeDelta: {x: 0.000061035, y: -25.6237}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5261,8 +5261,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8203062036292907302}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -1.8672333, y: 0.000009536743}
   m_SizeDelta: {x: 40.1505, y: -6}
   m_Pivot: {x: 0.5, y: 0.5}
