@@ -42,7 +42,7 @@ MonoBehaviour:
     - _requiredEvent: {fileID: 0}
       _eventCheckScope: 0
       _requiredItem: {fileID: 0}
-      _textKey: Husband#5.2
+      _textKey: Husband#5.2_answer
       _events:
       - {fileID: 11400000, guid: 0107b269ce7f70542aea67c3eaa3d85d, type: 2}
       _action: 1

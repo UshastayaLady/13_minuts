@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2c36676a7a74c741ae1caccd8900a14, type: 3}
   m_Name: Respawn
   m_EditorClassIdentifier: 
-  Clips: []
+  Clips:
+  - {fileID: 8300000, guid: e44ca1ab222c3604ca3b3abddd38510b, type: 3}
   Bus: 2
   Output: {fileID: 0}
-  Volume: 1
+  Volume: 0.2
   PitchRange: {x: 1, y: 1}
   SpatialBlend: 0
   MinDistance: 1
