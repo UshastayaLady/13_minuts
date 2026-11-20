@@ -37,13 +37,13 @@ public class ViewDealogue : MonoBehaviour
         _textNps.text = string.Empty;
     }
 
-    public void Show(
-        string npcName,
-        string replica,
-        IReadOnlyList<Answer> availableAnswers,
-        Func<Answer, string> getAnswerText)
+    public void Show(string npcName, string replica, IReadOnlyList<Answer> availableAnswers, Func<Answer, string> getAnswerText)
     {
-        ClearAnswers();
+        // Скрываем только лишние кнопки от предыдущей реплики.
+        for (int i = availableAnswers.Count; i < _buttons.Count; i++)
+        {
+            _buttons[i].gameObject.SetActive(false);
+        }
 
         _nameNps.text = npcName;
         _textNps.text = replica;

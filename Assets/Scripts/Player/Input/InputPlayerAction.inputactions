@@ -138,39 +138,6 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Gamepad",
-                    "id": "6136d850-fe77-4c66-86da-9b0ec5f3973f",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCapsul",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "e168938b-3c9b-4ee1-8170-56b4c82833ec",
-                    "path": "<Gamepad>/rightStick/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCapsul",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "16367244-87eb-43da-af22-4d4b80e0189a",
-                    "path": "<Gamepad>/rightStick/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCapsul",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
                     "name": "Mouse",
                     "id": "b2ce9299-4c4c-43df-bea7-d98ada51d368",
                     "path": "1DAxis",
@@ -196,39 +163,6 @@
                     "name": "Positive",
                     "id": "faea8841-2f59-4b86-b52f-7b510a7258fc",
                     "path": "<Mouse>/delta/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCamera",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "GamePad",
-                    "id": "af68e524-49bd-4837-b7b2-be11765de78e",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCamera",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "Negative",
-                    "id": "2d572ee6-fea1-4f32-9144-f94b0098c23b",
-                    "path": "<Gamepad>/rightStick/up",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotationCamera",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Positive",
-                    "id": "b8ea68d7-6207-4d16-8477-666f774b5aa0",
-                    "path": "<Gamepad>/rightStick/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -297,17 +231,6 @@
                 },
                 {
                     "name": "",
-                    "id": "f4c9a07a-aec9-47b9-829f-e87b49c51023",
-                    "path": "<Gamepad>/leftTrigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Inspect",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "4176b823-6c8c-4070-972c-13e8f4601292",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
@@ -319,30 +242,8 @@
                 },
                 {
                     "name": "",
-                    "id": "9cd61ae1-ecd0-4635-92c8-63796f37fa98",
-                    "path": "<Gamepad>/rightTrigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CancelInspect",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "efbb294b-c30f-4e20-82cb-26e13ec3eace",
                     "path": "<Mouse>/delta",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RotateInspect",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "06e4adfe-3704-434d-9119-08c4b8347c7b",
-                    "path": "<Gamepad>/rightStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -382,39 +283,6 @@
                     "action": "ZoomInspect",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "Gamepad",
-                    "id": "c96cdf36-88e9-43f0-832f-098cececa193",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ZoomInspect",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "a1c7b4d1-dadd-49e6-a3ff-69487022e761",
-                    "path": "<Gamepad>/leftStick/up",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ZoomInspect",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "b3a5c375-6b50-4d30-9213-170df2e01fe2",
-                    "path": "<Gamepad>/leftStick/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ZoomInspect",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 }
             ]
         },
@@ -447,7 +315,7 @@
                 {
                     "name": "",
                     "id": "ea52fa31-4973-4054-a31d-8f5c048bd216",
-                    "path": "<Keyboard>/i",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
