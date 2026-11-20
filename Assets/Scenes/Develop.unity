@@ -304,8 +304,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: a39e6afab217e1a4c87f93dd388a479e, type: 3}
-    m_PressedSprite: {fileID: 21300000, guid: 6e2aef47dea662e449584d5a4016ebf0, type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 97ca872d75f1842469d307d914f4aea3, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -327,10 +327,10 @@ MonoBehaviour:
   m_Options:
     m_Options:
     - m_Text: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
-      m_Image: {fileID: 0}
+      m_Image: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: English
-      m_Image: {fileID: 0}
+      m_Image: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -356,7 +356,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a39e6afab217e1a4c87f93dd388a479e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9e7ad977a9f068f479df4acab25c9519, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8766,7 +8766,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1321.4758
+      value: 1320.5222
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_SizeDelta.y
@@ -8774,7 +8774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 708.7379
+      value: 708.2611
       objectReference: {fileID: 0}
     - target: {fileID: 2605989838042359035, guid: 87d55336a94e24f42bf2410833b41c3e, type: 3}
       propertyPath: m_AnchoredPosition.y
