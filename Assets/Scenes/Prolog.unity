@@ -263,8 +263,8 @@ MonoBehaviour:
     \u0418 \u043B\u0443\u0447\u0448\u0435 \u0431\u044B \u044F \u0435\u0451 \u043D\u0435
     \u0447\u0438\u0442\u0430\u043B...\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
-  m_sharedMaterial: {fileID: 81329455458337496, guid: 891bd53ac7eadbf47b51ba7d6eb3c1c4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -475,6 +475,7 @@ GameObject:
   - component: {fileID: 1429938799}
   - component: {fileID: 1429938798}
   - component: {fileID: 1429938802}
+  - component: {fileID: 1429938803}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -577,13 +578,42 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a16e25c94a9f5c246b858a2435356712, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rrolog_Script
+  m_EditorClassIdentifier: Assembly-CSharp::PrologScript
   _text: {fileID: 768326119}
   _table: {fileID: 11400000, guid: 6dbd4efaa87a2b14aa9174089c3f3433, type: 2}
   _keysText:
   - "1 \u0441\u0442\u0440\u043E\u043A\u0430"
   - "2 \u0441\u0442\u0440\u043E\u043A\u0430"
   - "3 \u0441\u0442\u0440\u043E\u043A\u0430"
+  _textDuration: 5
+  _onCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1429938803}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: ""
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1429938803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429938797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb3e960feb582b54db103c7daaace5aa, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  _action: {fileID: 11400000, guid: 291900f5715c481fbe2b7ba9cfa28e4c, type: 2}
 --- !u!1 &2049490733
 GameObject:
   m_ObjectHideFlags: 0
