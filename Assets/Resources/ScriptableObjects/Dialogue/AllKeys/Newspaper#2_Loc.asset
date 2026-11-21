@@ -16,9 +16,9 @@ MonoBehaviour:
   - Key: Name
     Translations:
     - Language: 0
-      Text: "\u0413\u0430\u0437\u0435\u0442\u0430"
+      Text: "\u0412\u0435\u0447\u0435\u0440\u043D\u0438\u0439 \u0427\u0438\u043A\u0430\u0433\u043E"
     - Language: 1
-      Text: "Newspaper"
+      Text: Chicago Evening
   - Key: Description
     Translations:
     - Language: 0
@@ -34,4 +34,10 @@ MonoBehaviour:
         \u043D\u043E\u0432\u044B\u0435 \u0442\u0440\u044E\u043A\u0438 \u043C\u0430\u0444\u0438\u0438.
         \u0412\u0430\u043C\u043F\u0438\u0440\u043E\u0432 \u043D\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442!\xBB"
     - Language: 1
-      Text: "Residents say a gang of vampires is prowling the city: Vinnie \"Vein\" Valenti, Lady Scarlet, and Count Carmine.\n\nPolice Captain Thaddeus Harris commented on the rumors: \"It's just another Mafia trick. Vampires don't exist!\""
+      Text: 'Residents say a gang of vampires is prowling the city: Vinnie "Vein"
+        Valenti, Lady Scarlet, and Count Carmine.
+
+
+        Police Captain Thaddeus
+        Harris commented on the rumors: "It''s just another Mafia trick. Vampires
+        don''t exist!"'

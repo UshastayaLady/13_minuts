@@ -188,7 +188,6 @@ GameObject:
   - component: {fileID: 3790784850740011901}
   - component: {fileID: 6689201750961044041}
   - component: {fileID: 6157206148038112066}
-  - component: {fileID: 1536379615599741045}
   m_Layer: 5
   m_Name: Inventory
   m_TagString: Untagged
@@ -286,27 +285,6 @@ MonoBehaviour:
   _image: {fileID: 7737248588516114488}
   _description: {fileID: 7932296360512654221}
 --- !u!114 &6157206148038112066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4182922205598697348}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 094eec03f1719e34993fc0f64ccaeaee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIWindow
-  _panel: {fileID: 4182922205598697348}
-  _behaviour: {fileID: 11400000, guid: 2d1cfb9157add3f448a42ecf9237c20b, type: 2}
-  _group: 0
-  _onOpened:
-    m_PersistentCalls:
-      m_Calls: []
-  _onClosed:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &1536379615599741045
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -686,8 +664,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 700000000000000001}
   - component: {fileID: 5108185346541786284}
+  - component: {fileID: 700000000000000001}
   - component: {fileID: 2970989972804792091}
   - component: {fileID: 8187753485144984326}
   m_Layer: 5
@@ -716,6 +694,20 @@ RectTransform:
   m_AnchoredPosition: {x: -32.670856, y: 27.283203}
   m_SizeDelta: {x: 270, y: 50}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &700000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9083347753711490458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94653d996d21bef43b5854cc7ac55031, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _table: {fileID: 11400000, guid: 61847f613e1a295468e1baecdea7a750, type: 2}
+  _key: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438\u043D\u0432\u0435\u043D\u0442\u043E\u0440\u044F"
 --- !u!222 &2970989972804792091
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -816,17 +808,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &700000000000000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9083347753711490458}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94653d996d21bef43b5854cc7ac55031, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
-  _table: {fileID: 11400000, guid: 61847f613e1a295468e1baecdea7a750, type: 2}
-  _key: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0438\u043d\u0432\u0435\u043d\u0442\u043e\u0440\u044f"
