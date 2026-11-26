@@ -30,7 +30,6 @@ public class MouseManager : MonoBehaviour
     private MouseView _mouseView;
     private IInteractive _currentInteractive;
     private bool _isFreeCursor;
-    private bool _restorePlayerMovement;
     private bool _interactiveNeedsCursor;
 
     private Camera _inspectionCamera;
@@ -199,28 +198,21 @@ public class MouseManager : MonoBehaviour
             Instance = null;
     }
 
+    private void OnDisable()
+    {
+        if (InputManagerTransformPlayer.Instance != null)
+            InputManagerTransformPlayer.Instance.SetBlocked(this, false);
+    }
+
     public void ApplyFreeCursor(bool isFree)
     {
-        if (_isFreeCursor == isFree)
-            return;
-
         var inputManager = InputManagerTransformPlayer.Instance;
-
         if (inputManager == null || _mouseView == null)
             return;
 
-        var playerMap = inputManager.Actions.PlayerTransform;
-
-        if (isFree)
-        {
-            _restorePlayerMovement = playerMap.enabled;
-            playerMap.Disable();
-        }
-        else if (_restorePlayerMovement)
-        {
-            playerMap.Enable();
-            _restorePlayerMovement = false;
-        }
+        inputManager.SetBlocked(this, isFree);
+        if (_isFreeCursor == isFree)
+            return;
 
         _isFreeCursor = isFree;
         _mouseView.SetFreeCursor(isFree);
