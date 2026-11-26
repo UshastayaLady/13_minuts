@@ -5,6 +5,7 @@ public class TransformPlayer : MonoBehaviour
 {
     [Header("Скорость")]
     [SerializeField] private float _speed;
+    [SerializeField] private float _startRotate;
 
     private Rigidbody _rigidbody;
     private InputPlayerAction _inputMove;
@@ -14,10 +15,16 @@ public class TransformPlayer : MonoBehaviour
     private float _angleRotation;
 
     void Awake()
-    {        
+    {
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
-        _angleRotation = transform.localEulerAngles.y;
+
+        Vector3 angles = transform.localEulerAngles;
+        angles.y = _startRotate;
+        transform.localEulerAngles = angles;
+
+        _angleRotation = _startRotate;
+
     }
 
     private void Start()
@@ -26,13 +33,23 @@ public class TransformPlayer : MonoBehaviour
     }
     private void Update()
     {
+        if (_inputMove == null || !_inputMove.PlayerTransform.enabled)
+        {
+            _directionMove = Vector2.zero;
+            _directionRotation = 0f;
+            return;
+        }
+
         TakeInputData();
-        Rotation();        
+        Rotation();
     }
 
     void FixedUpdate()
-    {        
-        Move();        
+    {
+        if (_inputMove == null || !_inputMove.PlayerTransform.enabled)
+            return;
+
+        Move();
     }
 
     private void TakeInputData()
@@ -53,6 +70,6 @@ public class TransformPlayer : MonoBehaviour
         _angleRotation += _directionRotation * MouseManager.Instance.GetSensitivity(action);
         transform.localRotation = Quaternion.Euler(0, _angleRotation, 0);
 
-    }   
-    
+    }
+
 }

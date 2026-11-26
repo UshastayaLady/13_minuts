@@ -5,18 +5,57 @@ public class StartDialogueOnGameStart : MonoBehaviour
 {
     [SerializeField] private LoaderDialogue _loader;
     [SerializeField] private NpcDialogue _npc;
+    [SerializeField] private InputManagerTransformPlayer _input;
+
+    private bool _finished;
+
+    private void Awake()
+    {
+        if (_input == null)
+            _input = FindAnyObjectByType<InputManagerTransformPlayer>();
+
+        if (_input == null)
+        {
+            Debug.LogError("РќРµ РЅР°Р№РґРµРЅ InputManagerTransformPlayer.", this);
+            enabled = false;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (!_finished && _input != null)
+            _input.SetBlocked(this, true);
+    }
 
     private IEnumerator Start()
     {
-        // Даём остальным объектам сцены выполнить Start.
+        // NPC РґРѕР»Р¶РЅС‹ Р·Р°РІРµСЂС€РёС‚СЊ Start; РІРІРѕРґ СѓР¶Рµ Р·Р°Р±Р»РѕРєРёСЂРѕРІР°РЅ РІ OnEnable.
         yield return null;
 
-        if (_loader == null || _npc == null)
+        if (_loader == null || !_loader.isActiveAndEnabled || _npc == null)
         {
-            Debug.LogError("Не назначены загрузчик диалогов или NPC.", this);
+            OnDialogueLoaded(false);
             yield break;
         }
 
-        _loader.StartDialogue(_npc);
+        _loader.StartDialogue(_npc, OnDialogueLoaded);
+    }
+
+    private void OnDialogueLoaded(bool started)
+    {
+        _finished = true;
+        if (_input != null)
+            _input.SetBlocked(this, false);
+
+        if (!started)
+            Debug.LogError("РЎС‚Р°СЂС‚РѕРІС‹Р№ РґРёР°Р»РѕРі РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ.", this);
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        _finished = true;
+        if (_input != null)
+            _input.SetBlocked(this, false);
     }
 }

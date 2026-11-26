@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 
@@ -8,10 +9,12 @@ public class LoaderDialogue : MonoBehaviour
 
     private NpcDialogue _activeNpc;
     private bool _isLoading;
+    private Action<bool> _onCompleted;
 
     private void OnEnable()
     {
-        _controller.NextDialogueRequested += OnNextDialogueRequested;
+        if (_controller != null)
+            _controller.NextDialogueRequested += OnNextDialogueRequested;
     }
 
     private void OnNextDialogueRequested(int npcId, string dialogueId)
@@ -36,73 +39,66 @@ public class LoaderDialogue : MonoBehaviour
         {
             Debug.LogError($"Не удалось загрузить диалог по адресу '{address}'.", this);
 
-            _isLoading = false;
+            CompleteLoading(false);
             yield break;
         }
 
-        if (dialogue.NpcId != npcId ||
-            dialogue.DialogueId != dialogueId)
+        if (dialogue.NpcId != npcId || dialogue.DialogueId != dialogueId)
         {
             Debug.LogError($"Ключи загруженного диалога не совпадают с запросом " + $"{npcId}/{dialogueId}.", dialogue);
 
-            _isLoading = false;
+            CompleteLoading(false);
             yield break;
         }
 
-        if (npc != null)
+        bool started = false;
+
+        if (npc != null && _controller != null)
         {
             _activeNpc = npc;
 
-            bool started = _controller.StartDialogue(dialogue);
+            started = _controller.StartDialogue(dialogue);
 
             if (!started)
                 _activeNpc = null;
         }
 
-        _isLoading = false;
+        CompleteLoading(started);
     }
 
-    public void StartDialogue(NpcDialogue npc)
+    public void StartDialogue(NpcDialogue npc, Action<bool> onCompleted = null)
     {
-        if (_isLoading)
+        if (!isActiveAndEnabled || _isLoading || npc == null || !npc.CanStartDialogue || _controller == null || _controller.IsRunning || _database == null)
         {
-            Debug.LogWarning("Загрузчик уже занят.", this);
-            return;
-        }
-
-        if (npc == null)
-        {
-            Debug.LogError("Не передан NPC.", this);
-            return;
-        }
-
-        if (!npc.CanStartDialogue)
-            return;
-
-        if (_controller == null)
-        {
-            Debug.LogError("Не назначен менеджер диалога.", this);
-            return;
-        }
-
-        if (_controller.IsRunning)
-        {
-            Debug.LogWarning("Менеджер считает, что диалог уже запущен.", this);
+            onCompleted?.Invoke(false);
             return;
         }
 
         if (!_database.TryGetAddress(npc.NpcId, npc.CurrentDialogueId, out string address))
         {
-            Debug.LogError($"Диалог {npc.NpcId}/{npc.CurrentDialogueId} " + "не найден в каталоге.", npc);
-
+            Debug.LogError($"Dialogue {npc.NpcId}/{npc.CurrentDialogueId} was not found.", npc);
+            onCompleted?.Invoke(false);
             return;
         }
 
+        _onCompleted = onCompleted;
         StartCoroutine(LoadAndStart(npc, npc.NpcId, npc.CurrentDialogueId, address));
+    }
+
+    private void CompleteLoading(bool started)
+    {
+        _isLoading = false;
+        var callback = _onCompleted;
+        _onCompleted = null;
+        callback?.Invoke(started);
     }
 
     private void OnDisable()
     {
-        _controller.NextDialogueRequested -= OnNextDialogueRequested;
+        if (_controller != null)
+            _controller.NextDialogueRequested -= OnNextDialogueRequested;
+
+        StopAllCoroutines();
+        CompleteLoading(false);
     }
 }

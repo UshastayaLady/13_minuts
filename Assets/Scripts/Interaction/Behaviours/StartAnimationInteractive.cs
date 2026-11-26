@@ -15,6 +15,7 @@ public class StartAnimationInteractive : Interactive
     [SerializeField] private bool _loop;
 
     private bool _isShowAnimation;
+    private bool _keepMovementBlocked;
 
     public override MouseVariant CursorVariant => MouseVariant.Interactive;
 
@@ -23,7 +24,8 @@ public class StartAnimationInteractive : Interactive
         if (_isShowAnimation)
             return;
 
-        InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Disable();
+        _keepMovementBlocked = false;
+        InputManagerTransformPlayer.Instance.SetBlocked(this, true);
         HideInteractive();
 
         _isShowAnimation = true;
@@ -47,6 +49,21 @@ public class StartAnimationInteractive : Interactive
         AnimationFinished(); // is better to call via the clip
     }
 
+    protected new void OnDisable()
+    {
+        base.OnDisable();
+        if (!_keepMovementBlocked && InputManagerTransformPlayer.Instance != null)
+            InputManagerTransformPlayer.Instance.SetBlocked(this, false);
+    }
+
+    protected new void OnDestroy()
+    {
+        if (InputManagerTransformPlayer.Instance != null)
+            InputManagerTransformPlayer.Instance.SetBlocked(this, false);
+
+        base.OnDestroy();
+    }
+
     private void AnimationFinished()
     {
         if (!_isShowAnimation)
@@ -56,8 +73,9 @@ public class StartAnimationInteractive : Interactive
 
         if (stateInfo.IsName(_animation.name) && stateInfo.normalizedTime >= 1f)
         {
+            _keepMovementBlocked = !_returmMovePlayer;
             if (_returmMovePlayer)
-                InputManagerTransformPlayer.Instance.Actions.PlayerTransform.Enable();
+                InputManagerTransformPlayer.Instance.SetBlocked(this, false);
 
             Debug.Log("Анимация закончилась");
 
