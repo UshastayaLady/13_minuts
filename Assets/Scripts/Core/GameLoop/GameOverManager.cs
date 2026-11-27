@@ -1,8 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using System.Collections;
 
 public class GameOverManager : MonoBehaviour
 {
+    [SerializeField] private Image _uiGameOver;
+    [SerializeField] private float _duration = 1f;
     private TimerManager timer;
     private bool _ending;
     private void OnEnable()
@@ -30,7 +34,12 @@ public class GameOverManager : MonoBehaviour
         if (DiaryPastEvents.Instance != null)
             DiaryPastEvents.Instance.ResetLoop();
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (InputManagerTransformPlayer.Instance != null)
+            InputManagerTransformPlayer.Instance.SetBlocked(this, true);
+
+        _uiGameOver.gameObject.SetActive(true);
+
+        StartCoroutine("RestartScene");        
     }
 
     private void OnDisable()
@@ -44,6 +53,12 @@ public class GameOverManager : MonoBehaviour
     public void KillPlayer()
     {
         EndLoop(GameAudio.LoopEndReason.Death);
+    }
+
+    private IEnumerator RestartScene()
+    {
+        yield return new WaitForSeconds(_duration);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
 }
