@@ -17,7 +17,8 @@ public class TransformPlayer : MonoBehaviour
     void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
-        _rigidbody.constraints = RigidbodyConstraints.FreezeRotationX| RigidbodyConstraints.FreezeRotationZ;
+        // Rotation is controlled by input, never by physics (including while input is blocked).
+        _rigidbody.constraints |= RigidbodyConstraints.FreezeRotation;
 
         Vector3 angles = transform.localEulerAngles;
         angles.y = _startRotate;
