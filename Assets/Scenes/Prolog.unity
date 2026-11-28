@@ -585,7 +585,7 @@ MonoBehaviour:
   - "1 \u0441\u0442\u0440\u043E\u043A\u0430"
   - "2 \u0441\u0442\u0440\u043E\u043A\u0430"
   - "3 \u0441\u0442\u0440\u043E\u043A\u0430"
-  _textDuration: 5
+  _textDuration: 7
   _onCompleted:
     m_PersistentCalls:
       m_Calls:

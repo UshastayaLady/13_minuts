@@ -115,6 +115,8 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Barmen#1.7.1_answer
       _events:
+      - {fileID: 11400000, guid: 5f8ea2efbe519074e9b15ff1d6351afe, type: 2}
+      - {fileID: 11400000, guid: be60920c0751a0f4bb54cf255f19cf84, type: 2}
       - {fileID: 11400000, guid: fe3f891de1ea52149b0debf888009157, type: 2}
       - {fileID: 11400000, guid: f4a5645e0ee2f494582e457251a2f8f5, type: 2}
       _action: 2
@@ -125,6 +127,8 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Barmen#1.7.2_answer
       _events:
+      - {fileID: 11400000, guid: 5f8ea2efbe519074e9b15ff1d6351afe, type: 2}
+      - {fileID: 11400000, guid: be60920c0751a0f4bb54cf255f19cf84, type: 2}
       - {fileID: 11400000, guid: fe3f891de1ea52149b0debf888009157, type: 2}
       - {fileID: 11400000, guid: f4a5645e0ee2f494582e457251a2f8f5, type: 2}
       _action: 2

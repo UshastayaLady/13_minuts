@@ -37,6 +37,7 @@ MonoBehaviour:
       _textKey: Wife#7.2_answer
       _events:
       - {fileID: 11400000, guid: d862de254245ea14bb5286b8f3e15744, type: 2}
+      - {fileID: 11400000, guid: dd6725cbf1bb5b046aa16c76e7fc5eae, type: 2}
       _action: 2
       _nextDialogueId: 203
       _toNode: 1

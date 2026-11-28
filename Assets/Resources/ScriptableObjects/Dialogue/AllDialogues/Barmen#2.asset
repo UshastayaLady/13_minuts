@@ -100,6 +100,7 @@ MonoBehaviour:
       _requiredItem: {fileID: 0}
       _textKey: Barmen#2.7_answer
       _events:
+      - {fileID: 11400000, guid: 9caec240eee118942a0d69135989cfe3, type: 2}
       - {fileID: 11400000, guid: e894ede979026e64c830344efad881de, type: 2}
       _action: 2
       _nextDialogueId: 202
